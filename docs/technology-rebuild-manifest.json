@@ -1,6 +1,6 @@
 {
   "total": 80,
-  "staged": 6,
+  "staged": 12,
   "plannedComposition": {
     "centred": 52,
     "offset": 20,
@@ -54,42 +54,42 @@
       "answer": "CALCULATOR",
       "path": "assets/images/categories/technology/calculator.webp",
       "plannedComposition": "offset",
-      "status": "pending"
+      "status": "staged-visually-reviewed"
     },
     {
       "id": "technology:camera",
       "answer": "CAMERA",
       "path": "assets/images/categories/technology/camera.webp",
       "plannedComposition": "offset",
-      "status": "pending"
+      "status": "staged-visually-reviewed"
     },
     {
       "id": "technology:cassette-player",
       "answer": "CASSETTEPLAYER",
       "path": "assets/images/categories/technology/cassette-player.webp",
       "plannedComposition": "offset",
-      "status": "pending"
+      "status": "staged-visually-reviewed"
     },
     {
       "id": "technology:cd-player",
       "answer": "CDPLAYER",
       "path": "assets/images/categories/technology/cd-player.webp",
       "plannedComposition": "partial",
-      "status": "pending"
+      "status": "staged-visually-reviewed"
     },
     {
       "id": "technology:charging-station",
       "answer": "CHARGINGSTATION",
       "path": "assets/images/categories/technology/charging-station.webp",
       "plannedComposition": "centred",
-      "status": "pending"
+      "status": "staged-visually-reviewed"
     },
     {
       "id": "technology:circuit-board",
       "answer": "CIRCUITBOARD",
       "path": "assets/images/categories/technology/circuit-board.webp",
       "plannedComposition": "centred",
-      "status": "pending"
+      "status": "staged-visually-reviewed"
     },
     {
       "id": "technology:dash-cam",
