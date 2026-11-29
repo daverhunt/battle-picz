@@ -23,3 +23,13 @@ Apply these rules to every change, including AI-assisted changes, bug fixes, red
 ## Performance and data integrity (existing rules)
 
 When changing a screen or background job, check the requests triggered by opening, refreshing and retrying it. Use a bounded page or a batch for collections. Reuse data already returned by an action when it is still current, and measure request counts with more than one match. Keep balances, inventory, identity and turn permissions scoped to the signed-in player. Preserve server-side checks, failed-write recovery and freshness when sharing reads.
+
+## Picture library quality (mandatory)
+
+- Inspect every new or replacement picture visually at actual mobile game-board size, not just at thumbnail scale. Match its canonical answer; keep subjects recognizable to the intended age group.
+- Use sharp, clean source imagery, ideally at least 384 × 384 pixels after cropping. Never upscale a blurry or low-resolution source and call it fixed.
+- Backgrounds must be seamless and appropriate to the category. Reject inset rectangles, collage seams, letterboxing, unwanted adjacent objects, watermarks, stray text, distorted objects and unintended clipping. Do not change approved images simply to standardize their style.
+- Within each category, target 65% centred/clear, 25% intentionally offset, 10% intentionally partial/trickier, with varied placement. Intentional partial framing is not permission to include another image or a pasted-on background. Check that the object can be identified using the available tile allowance.
+- Deliver square, optimized WebP assets; target 384–512 px and generally below 100 KiB, without visible compression damage. Larger justified exceptions must be documented. Keep IDs, canonical answers and approved category assignments stable unless expressly requested.
+- Before publishing a batch, check actual files for decode failures, dimensions, duplicate images and missing catalogue paths; inspect every image visually for the above defects. Record flagged files and dispositions. Automated metrics are a screening aid, not a substitute for visual QA.
+- Replace poor assets only, not the good ones; use a separate branch, verify catalogue links and preview in the real game. Never overwrite the deployed assets with unreviewed candidates or alter scoring, reveal limits, or gameplay to compensate for image defects.
