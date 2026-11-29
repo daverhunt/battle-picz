@@ -37,8 +37,6 @@ async function run() {
         const chooser=document.getElementById('categoryChooser');
         const options=document.getElementById('categoryOptions');
         const game=document.getElementById('game');
-        assertNothing();
-        function assertNothing() {} // Keep fixture self-contained.
         let chosen;
         const old=window.battlePiczBackend;
         window.battlePiczBackend={
