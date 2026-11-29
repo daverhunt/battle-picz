@@ -1,6 +1,6 @@
 {
   "total": 80,
-  "staged": 12,
+  "staged": 18,
   "plannedComposition": {
     "centred": 52,
     "offset": 20,
@@ -96,42 +96,42 @@
       "answer": "DASHCAM",
       "path": "assets/images/categories/technology/dash-cam.webp",
       "plannedComposition": "centred",
-      "status": "pending"
+      "status": "staged-visually-reviewed"
     },
     {
       "id": "technology:desktop-computer",
       "answer": "DESKTOPCOMPUTER",
       "path": "assets/images/categories/technology/desktop-computer.webp",
       "plannedComposition": "centred",
-      "status": "pending"
+      "status": "staged-visually-reviewed"
     },
     {
       "id": "technology:digital-clock",
       "answer": "DIGITALCLOCK",
       "path": "assets/images/categories/technology/digital-clock.webp",
       "plannedComposition": "centred",
-      "status": "pending"
+      "status": "staged-visually-reviewed"
     },
     {
       "id": "technology:digital-radio",
       "answer": "DIGITALRADIO",
       "path": "assets/images/categories/technology/digital-radio.webp",
       "plannedComposition": "centred",
-      "status": "pending"
+      "status": "staged-visually-reviewed"
     },
     {
       "id": "technology:digital-thermometer",
       "answer": "DIGITALTHERMOMETER",
       "path": "assets/images/categories/technology/digital-thermometer.webp",
       "plannedComposition": "offset",
-      "status": "pending"
+      "status": "staged-visually-reviewed"
     },
     {
       "id": "technology:dishwasher",
       "answer": "DISHWASHER",
       "path": "assets/images/categories/technology/dishwasher.webp",
       "plannedComposition": "offset",
-      "status": "pending"
+      "status": "staged-visually-reviewed"
     },
     {
       "id": "technology:drone",
