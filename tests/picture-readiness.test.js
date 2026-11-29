@@ -2,7 +2,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
+const html=fs.readFileSync(require('node:path').join(__dirname,'../ui/game-engine.js'),'utf8');
 test('next round restores the board and keeps inputs/timer paused until the picture has loaded', async()=>{
   let ready, introRuns=0, removed=[];
   const loaded=new Promise(r=>ready=r);
@@ -13,7 +13,7 @@ test('next round restores the board and keeps inputs/timer paused until the pict
     positionPicture:()=>loaded,grid:()=>{},letters:()=>{},ans:()=>{},saveProgress:()=>{},
     runIntro:()=>{introRuns++},requestAnimationFrame:fn=>fn()};
   vm.createContext(context);
-  const code=html.slice(html.indexOf('      async function startQ(saved)'),html.indexOf('      let resultActions'));
+  const code=html.slice(html.indexOf('      async function startQ(saved)'),html.length);
   vm.runInContext(code,context);
   const pending=context.startQ();
   assert.equal(context.intro,true);

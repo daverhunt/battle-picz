@@ -81,6 +81,29 @@ async function run() {
       assert.equal(result.wordmarks,true,'wordmark assets must load');
       assert.deepEqual(errors,[],'page should not throw JavaScript errors');
       console.log('Browser smoke passed at '+width+'px',JSON.stringify(result));
+      // Exercise the actual extracted category and gameplay handlers without
+      // writing to the live backend or requiring a real player account.
+      const offline = await context.newPage();
+      const gameplayErrors = [];
+      offline.on('pageerror', error => gameplayErrors.push(error.message));
+      await offline.route('**/supabase-config.js', route => route.fulfill({
+        contentType:'text/javascript', body:'window.BATTLE_PICZ_SUPABASE = {};'
+      }));
+      await offline.goto(url, {waitUntil:'domcontentloaded'});
+      await offline.locator('#categoryOptions [data-category="FOOD"]').waitFor({state:'visible'});
+      await offline.locator('#categoryOptions [data-category="FOOD"]').click();
+      await offline.locator('[data-difficulty="easy"]').click();
+      await offline.waitForFunction(()=>document.querySelectorAll('#grid .tile').length===49);
+      await offline.waitForFunction(()=>!document.getElementById('intro').classList.contains('show') && intro === false && !ended, null, {timeout:20000});
+      assert.equal(await offline.locator('#myscore').textContent(),'0');
+      await offline.locator('#grid .tile:not(.open)').first().click();
+      assert.equal(await offline.locator('#reveals').textContent(),'1');
+      await offline.locator('.pause').click();
+      await offline.locator('.pause-dialog[open]').waitFor({state:'visible'});
+      await offline.locator('[data-pause="resume"]').click();
+      assert.equal(await offline.locator('.pause-dialog').evaluate(dialog=>dialog.open),false);
+      assert.deepEqual(gameplayErrors,[],'real offline gameplay should not throw');
+      console.log('Gameplay smoke passed at '+width+'px');
       await context.close();
     }
   } finally { await browser.close(); }

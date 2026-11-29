@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
-const html=fs.readFileSync('index.html','utf8');
+const html=fs.readFileSync('ui/game-engine.js','utf8');
 test('hard limit blocks tile opening and prompts power-ups; Bomb credit does not consume allowance',()=>{
  const code=html.slice(html.indexOf('          b.onclick = () => {',html.indexOf('      function grid()')),html.indexOf('          g.appendChild(b)',html.indexOf('      function grid()')));
  for(const [used,free,blocked] of [[7,0,true],[6,0,false],[10,3,true],[9,3,false]]){

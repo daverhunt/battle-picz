@@ -47,7 +47,7 @@ test("offers the next round only when a later round is actionable", () => {
 
 test("uses an inline coin step and never reloads to advance a round", () => {
   const html = fs.readFileSync(
-    path.join(__dirname, "..", "index.html"),
+    path.join(__dirname, "..", "ui/screens/round-results-screen.js"),
     "utf8",
   );
   assert.match(html, /roundSummary\.insertBefore\(coinReward,\s*seeResult\)/);
@@ -56,7 +56,7 @@ test("uses an inline coin step and never reloads to advance a round", () => {
   assert.match(html, /lobby\.hidden\s*=\s*false/);
   assert.match(html, /showNext\s*\?\s*"1fr 1fr"\s*:\s*"1fr"/);
   assert.match(html, /actions\.style\.visibility\s*=\s*"visible"/);
-  assert.match(html, /reward\.style\.visibility\s*=\s*"visible"/);
+  assert.match(fs.readFileSync(path.join(__dirname, "..", "ui/popups/coin-reward.js"), "utf8"), /reward\.style\.visibility\s*=\s*"visible"/);
   assert.match(html, /visibility:\s*"hidden"/);
   assert.match(
     html,
@@ -79,7 +79,7 @@ test("puts unseen round results in My Turn without waiting for the next round", 
 
 test("uses played pictures and unambiguous player cards", () => {
   const html = fs.readFileSync(
-    path.join(__dirname, "..", "index.html"),
+    path.join(__dirname, "..", "ui/screens/round-results-screen.js"),
     "utf8",
   );
   const ui = fs.readFileSync(
@@ -97,7 +97,7 @@ test("uses played pictures and unambiguous player cards", () => {
 
 test("renders reset scores before a fresh round starts", () => {
   const html = fs.readFileSync(
-    path.join(__dirname, "..", "index.html"),
+    path.join(__dirname, "..", "ui/screens/category-screen.js"),
     "utf8",
   );
   const resetIndex = html.indexOf("my = 0;\n          opp = 0;");
@@ -122,20 +122,21 @@ test("gates first launch behind guest onboarding with honest provider states", (
     "utf8",
   );
 
+  const welcome = fs.readFileSync(path.join(__dirname, "..", "ui/screens/welcome-screen.js"), "utf8");
   assert.match(ui, /battle-picz\.onboarding-complete/);
-  assert.match(ui, /welcome\.className = 'welcome-screen'/);
-  assert.match(ui, /data-auth="guest"/);
-  assert.match(ui, /data-provider="apple"/);
-  assert.match(ui, /data-provider="google"/);
-  assert.match(ui, /MORE SIGN-IN OPTIONS/);
-  assert.match(ui, /await backend\.updateDisplayName\(displayName\)/);
-  assert.match(ui, /localStorage\.setItem\(ONBOARDING_KEY, 'guest'\)/);
+  assert.match(welcome, /welcome\.className = 'welcome-screen'/);
+  assert.match(welcome, /data-auth="guest"/);
+  assert.match(welcome, /data-provider="apple"/);
+  assert.match(welcome, /data-provider="google"/);
+  assert.match(welcome, /MORE SIGN-IN OPTIONS/);
+  assert.match(welcome, /await backend\.updateDisplayName\(displayName\)/);
+  assert.match(welcome, /localStorage\.setItem\(ONBOARDING_KEY, 'guest'\)/);
   assert.match(ui, /authResult = await backend\.completeAuthRedirect\(\)/);
   assert.match(ui, /if \(onboarded\) startApplication\(\)/);
-  assert.match(ui, /welcome-email-form/);
+  assert.match(welcome, /welcome-email-form/);
   assert.match(ui, /showWelcomeScreen\(authError\?\.message \|\| ''\)/);
-  assert.match(ui, /await backend\.sendEmailSignIn\(emailInput\.value\)/);
-  assert.match(ui, /setWelcomeBusy\(false\);\s*setWelcomeStatus\('Email sent/);
+  assert.match(welcome, /await backend\.sendEmailSignIn\(emailInput\.value\)/);
+  assert.match(welcome, /setWelcomeBusy\(false\);\s*setWelcomeStatus\('Email sent/);
   assert.match(css, /\.welcome-apple\{[^}]*background:#111[^}]*color:#fff/);
 });
 
