@@ -96,8 +96,10 @@ async function run() {
       await offline.waitForFunction(()=>document.querySelectorAll('#grid .tile').length===49);
       await offline.waitForFunction(()=>!document.getElementById('intro').classList.contains('show') && intro === false && !ended, null, {timeout:20000});
       assert.equal(await offline.locator('#myscore').textContent(),'0');
+      assert.equal(await offline.locator('#reveals').textContent(),'7');
       await offline.locator('#grid .tile:not(.open)').first().click();
-      assert.equal(await offline.locator('#reveals').textContent(),'1');
+      assert.equal(await offline.locator('#grid .tile.open').count(),1);
+      assert.equal(await offline.locator('#reveals').textContent(),'6');
       await offline.locator('.pause').click();
       await offline.locator('.pause-dialog[open]').waitFor({state:'visible'});
       await offline.locator('[data-pause="resume"]').click();
