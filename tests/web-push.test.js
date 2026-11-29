@@ -89,9 +89,9 @@ test('push notification copy and icons use Pic Rivals branding', async () => {
  const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));
  assert.doesNotMatch(edge,/Battle Picz|battle-picz-game\.vercel\.app/);
  assert.match(edge,/Pic Rivals test alert/);
- assert.match(sw,/app-icon-512\.png\?v=push-brand-3/);
- assert.match(sw,/app-icon-192\.png\?v=push-brand-3/);
- assert.ok(manifest.icons.every(icon=>icon.src.includes('push-brand-3')));
+ assert.match(sw,/app-icon-512\.png\?v=approved-original-4/);
+ assert.match(sw,/app-icon-192\.png\?v=approved-original-4/);
+ assert.ok(manifest.icons.every(icon=>icon.src.includes('approved-original-4')));
  const handlers = {}, shown = [];
  const self = {location:{origin:'https://game.test'}, addEventListener:(n,f)=>handlers[n]=f,
    registration:{showNotification:async (...args)=>shown.push(args)}};
@@ -101,4 +101,21 @@ test('push notification copy and icons use Pic Rivals branding', async () => {
  assert.equal(shown[0][0], 'Pic Rivals test alert');
  assert.equal(shown[0][1].body,'Open Pic Rivals');
  assert.match(shown[0][1].icon,/app-icon-512.png/);
+});
+
+const crypto = require('node:crypto');
+test('approved original icon variants are exact, verified PNG assets', () => {
+ for (const [size, hash] of [[192,'3980a8af1b951824b98f1e12c04e42cc1f77b7efa79cd865f3631ce9cec4b952'],[512,'aee6b2493c1cf4cdc45dc4f6661af4311f758c6113790ffe6505f3998daeb3c4']]) {
+  const file = fs.readFileSync('assets/app-icon-' + size + '.png');
+  assert.equal(file.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(file.readUInt32BE(16),size);
+  assert.equal(file.readUInt32BE(20),size);
+  assert.equal(crypto.createHash('sha256').update(file).digest('hex'),hash);
+ }
+ const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));
+ assert.ok(manifest.icons.every(icon=>icon.src.includes('approved-original-4')));
+ const html = fs.readFileSync('index.html','utf8');
+ assert.match(html,/apple-touch-icon[^>]*approved-original-4/);
+ const sw = fs.readFileSync('sw.js','utf8');
+  assert.ok(sw.includes('app-icon-512.png?v=approved-original-4'));
 });
