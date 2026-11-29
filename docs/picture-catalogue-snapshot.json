@@ -1,0 +1,3551 @@
+{
+  "snapshot": "2026-11-29",
+  "entries": [
+    {
+      "id": "animals:anteater",
+      "category_id": "ANIMALS",
+      "answer": "ANTEATER",
+      "path": "assets/images/categories/animals/anteater-generated-v1.webp"
+    },
+    {
+      "id": "animals:armadillo",
+      "category_id": "ANIMALS",
+      "answer": "ARMADILLO",
+      "path": "assets/images/categories/animals/armadillo-generated-v1.webp"
+    },
+    {
+      "id": "animals:baboon",
+      "category_id": "ANIMALS",
+      "answer": "BABOON",
+      "path": "assets/images/categories/animals/baboon-generated-v1.webp"
+    },
+    {
+      "id": "animals:badger",
+      "category_id": "ANIMALS",
+      "answer": "BADGER",
+      "path": "assets/images/categories/animals/badger-generated-v1.webp"
+    },
+    {
+      "id": "animals:bat",
+      "category_id": "ANIMALS",
+      "answer": "BAT",
+      "path": "assets/images/categories/animals/bat-generated-v1.webp"
+    },
+    {
+      "id": "animals:bear",
+      "category_id": "ANIMALS",
+      "answer": "BEAR",
+      "path": "assets/images/categories/animals/bear-generated-v1.webp"
+    },
+    {
+      "id": "animals:beaver",
+      "category_id": "ANIMALS",
+      "answer": "BEAVER",
+      "path": "assets/images/categories/animals/beaver-generated-v1.webp"
+    },
+    {
+      "id": "animals:bee",
+      "category_id": "ANIMALS",
+      "answer": "BEE",
+      "path": "assets/images/categories/animals/bee-generated-v1.webp"
+    },
+    {
+      "id": "animals:bison",
+      "category_id": "ANIMALS",
+      "answer": "BISON",
+      "path": "assets/images/categories/animals/bison-generated-v1.webp"
+    },
+    {
+      "id": "animals:butterfly",
+      "category_id": "ANIMALS",
+      "answer": "BUTTERFLY",
+      "path": "assets/images/categories/animals/butterfly-generated-v1.webp"
+    },
+    {
+      "id": "animals:camel",
+      "category_id": "ANIMALS",
+      "answer": "CAMEL",
+      "path": "assets/images/categories/animals/camel-generated-v1.webp"
+    },
+    {
+      "id": "animals:cat",
+      "category_id": "ANIMALS",
+      "answer": "CAT",
+      "path": "assets/images/categories/animals/cat-generated-v1.webp"
+    },
+    {
+      "id": "animals:chameleon",
+      "category_id": "ANIMALS",
+      "answer": "CHAMELEON",
+      "path": "assets/images/animals/chameleon.webp"
+    },
+    {
+      "id": "animals:cheetah",
+      "category_id": "ANIMALS",
+      "answer": "CHEETAH",
+      "path": "assets/images/categories/animals/cheetah-generated-v1.webp"
+    },
+    {
+      "id": "animals:chicken",
+      "category_id": "ANIMALS",
+      "answer": "CHICKEN",
+      "path": "assets/images/categories/animals/chicken-generated-v1.webp"
+    },
+    {
+      "id": "animals:chimpanzee",
+      "category_id": "ANIMALS",
+      "answer": "CHIMPANZEE",
+      "path": "assets/images/categories/animals/chimpanzee-generated-v1.webp"
+    },
+    {
+      "id": "animals:chinchilla",
+      "category_id": "ANIMALS",
+      "answer": "CHINCHILLA",
+      "path": "assets/images/categories/animals/chinchilla-generated-v1.webp"
+    },
+    {
+      "id": "animals:cobra",
+      "category_id": "ANIMALS",
+      "answer": "COBRA",
+      "path": "assets/images/categories/animals/cobra-generated-v1.webp"
+    },
+    {
+      "id": "animals:cow",
+      "category_id": "ANIMALS",
+      "answer": "COW",
+      "path": "assets/images/categories/animals/cow-generated-v1.webp"
+    },
+    {
+      "id": "animals:crab",
+      "category_id": "ANIMALS",
+      "answer": "CRAB",
+      "path": "assets/images/categories/animals/crab-generated-v1.webp"
+    },
+    {
+      "id": "animals:crocodile",
+      "category_id": "ANIMALS",
+      "answer": "CROCODILE",
+      "path": "assets/images/categories/animals/crocodile-generated-v1.webp"
+    },
+    {
+      "id": "animals:deer",
+      "category_id": "ANIMALS",
+      "answer": "DEER",
+      "path": "assets/images/categories/animals/deer-generated-v1.webp"
+    },
+    {
+      "id": "animals:dog",
+      "category_id": "ANIMALS",
+      "answer": "DOG",
+      "path": "assets/images/categories/animals/dog-generated-v1.webp"
+    },
+    {
+      "id": "animals:dolphin",
+      "category_id": "ANIMALS",
+      "answer": "DOLPHIN",
+      "path": "assets/images/categories/animals/dolphin-generated-v1.webp"
+    },
+    {
+      "id": "animals:donkey",
+      "category_id": "ANIMALS",
+      "answer": "DONKEY",
+      "path": "assets/images/categories/animals/donkey-generated-v1.webp"
+    },
+    {
+      "id": "animals:duck",
+      "category_id": "ANIMALS",
+      "answer": "DUCK",
+      "path": "assets/images/categories/animals/duck-generated-v1.webp"
+    },
+    {
+      "id": "animals:eagle",
+      "category_id": "ANIMALS",
+      "answer": "EAGLE",
+      "path": "assets/images/categories/animals/eagle-generated-v1.webp"
+    },
+    {
+      "id": "animals:elephant",
+      "category_id": "ANIMALS",
+      "answer": "ELEPHANT",
+      "path": "assets/images/animals/elephant.webp"
+    },
+    {
+      "id": "animals:emu",
+      "category_id": "ANIMALS",
+      "answer": "EMU",
+      "path": "assets/images/categories/animals/emu-generated-v1.webp"
+    },
+    {
+      "id": "animals:ferret",
+      "category_id": "ANIMALS",
+      "answer": "FERRET",
+      "path": "assets/images/categories/animals/ferret-generated-v1.webp"
+    },
+    {
+      "id": "animals:flamingo",
+      "category_id": "ANIMALS",
+      "answer": "FLAMINGO",
+      "path": "assets/images/animals/flamingo.webp"
+    },
+    {
+      "id": "animals:fox",
+      "category_id": "ANIMALS",
+      "answer": "FOX",
+      "path": "assets/images/categories/animals/fox-generated-v1.webp"
+    },
+    {
+      "id": "animals:frog",
+      "category_id": "ANIMALS",
+      "answer": "FROG",
+      "path": "assets/images/categories/animals/frog-generated-v1.webp"
+    },
+    {
+      "id": "animals:giraffe",
+      "category_id": "ANIMALS",
+      "answer": "GIRAFFE",
+      "path": "assets/images/animals/giraffe.webp"
+    },
+    {
+      "id": "animals:goat",
+      "category_id": "ANIMALS",
+      "answer": "GOAT",
+      "path": "assets/images/categories/animals/goat-generated-v1.webp"
+    },
+    {
+      "id": "animals:goose",
+      "category_id": "ANIMALS",
+      "answer": "GOOSE",
+      "path": "assets/images/categories/animals/goose-generated-v1.webp"
+    },
+    {
+      "id": "animals:gorilla",
+      "category_id": "ANIMALS",
+      "answer": "GORILLA",
+      "path": "assets/images/categories/animals/gorilla-generated-v1.webp"
+    },
+    {
+      "id": "animals:guineapig",
+      "category_id": "ANIMALS",
+      "answer": "GUINEAPIG",
+      "path": "assets/images/categories/animals/guineapig-generated-v1.webp"
+    },
+    {
+      "id": "animals:hamster",
+      "category_id": "ANIMALS",
+      "answer": "HAMSTER",
+      "path": "assets/images/categories/animals/hamster-generated-v1.webp"
+    },
+    {
+      "id": "animals:hedgehog",
+      "category_id": "ANIMALS",
+      "answer": "HEDGEHOG",
+      "path": "assets/images/animals/hedgehog.webp"
+    },
+    {
+      "id": "animals:hippopotamus",
+      "category_id": "ANIMALS",
+      "answer": "HIPPOPOTAMUS",
+      "path": "assets/images/categories/animals/hippopotamus-generated-v1.webp"
+    },
+    {
+      "id": "animals:horse",
+      "category_id": "ANIMALS",
+      "answer": "HORSE",
+      "path": "assets/images/categories/animals/horse-generated-v1.webp"
+    },
+    {
+      "id": "animals:humpbackwhale",
+      "category_id": "ANIMALS",
+      "answer": "HUMPBACKWHALE",
+      "path": "assets/images/categories/animals/humpbackwhale-generated-v1.webp"
+    },
+    {
+      "id": "animals:hyena",
+      "category_id": "ANIMALS",
+      "answer": "HYENA",
+      "path": "assets/images/categories/animals/hyena-generated-v1.webp"
+    },
+    {
+      "id": "animals:jellyfish",
+      "category_id": "ANIMALS",
+      "answer": "JELLYFISH",
+      "path": "assets/images/categories/animals/jellyfish-generated-v1.webp"
+    },
+    {
+      "id": "animals:kangaroo",
+      "category_id": "ANIMALS",
+      "answer": "KANGAROO",
+      "path": "assets/images/categories/animals/kangaroo-generated-v1.webp"
+    },
+    {
+      "id": "animals:kingfisher",
+      "category_id": "ANIMALS",
+      "answer": "KINGFISHER",
+      "path": "assets/images/categories/animals/kingfisher-generated-v1.webp"
+    },
+    {
+      "id": "animals:koala",
+      "category_id": "ANIMALS",
+      "answer": "KOALA",
+      "path": "assets/images/categories/animals/koala-generated-v1.webp"
+    },
+    {
+      "id": "animals:lemur",
+      "category_id": "ANIMALS",
+      "answer": "LEMUR",
+      "path": "assets/images/categories/animals/lemur-generated-v1.webp"
+    },
+    {
+      "id": "animals:leopard",
+      "category_id": "ANIMALS",
+      "answer": "LEOPARD",
+      "path": "assets/images/categories/animals/leopard-generated-v1.webp"
+    },
+    {
+      "id": "animals:lion",
+      "category_id": "ANIMALS",
+      "answer": "LION",
+      "path": "assets/images/categories/animals/lion-generated-v1.webp"
+    },
+    {
+      "id": "animals:llama",
+      "category_id": "ANIMALS",
+      "answer": "LLAMA",
+      "path": "assets/images/categories/animals/llama-generated-v1.webp"
+    },
+    {
+      "id": "animals:lobster",
+      "category_id": "ANIMALS",
+      "answer": "LOBSTER",
+      "path": "assets/images/categories/animals/lobster-generated-v1.webp"
+    },
+    {
+      "id": "animals:lynx",
+      "category_id": "ANIMALS",
+      "answer": "LYNX",
+      "path": "assets/images/categories/animals/lynx-generated-v1.webp"
+    },
+    {
+      "id": "animals:manatee",
+      "category_id": "ANIMALS",
+      "answer": "MANATEE",
+      "path": "assets/images/categories/animals/manatee-generated-v1.webp"
+    },
+    {
+      "id": "animals:mandrill",
+      "category_id": "ANIMALS",
+      "answer": "MANDRILL",
+      "path": "assets/images/categories/animals/mandrill-generated-v1.webp"
+    },
+    {
+      "id": "animals:meerkat",
+      "category_id": "ANIMALS",
+      "answer": "MEERKAT",
+      "path": "assets/images/categories/animals/meerkat-generated-v1.webp"
+    },
+    {
+      "id": "animals:moose",
+      "category_id": "ANIMALS",
+      "answer": "MOOSE",
+      "path": "assets/images/categories/animals/moose-generated-v1.webp"
+    },
+    {
+      "id": "animals:mouse",
+      "category_id": "ANIMALS",
+      "answer": "MOUSE",
+      "path": "assets/images/categories/animals/mouse-generated-v1.webp"
+    },
+    {
+      "id": "animals:narwhal",
+      "category_id": "ANIMALS",
+      "answer": "NARWHAL",
+      "path": "assets/images/categories/animals/narwhal-generated-v1.webp"
+    },
+    {
+      "id": "animals:octopus",
+      "category_id": "ANIMALS",
+      "answer": "OCTOPUS",
+      "path": "assets/images/animals/octopus.webp"
+    },
+    {
+      "id": "animals:orangutan",
+      "category_id": "ANIMALS",
+      "answer": "ORANGUTAN",
+      "path": "assets/images/categories/animals/orangutan-generated-v1.webp"
+    },
+    {
+      "id": "animals:orca",
+      "category_id": "ANIMALS",
+      "answer": "ORCA",
+      "path": "assets/images/categories/animals/orca-generated-v1.webp"
+    },
+    {
+      "id": "animals:ostrich",
+      "category_id": "ANIMALS",
+      "answer": "OSTRICH",
+      "path": "assets/images/categories/animals/ostrich-generated-v1.webp"
+    },
+    {
+      "id": "animals:otter",
+      "category_id": "ANIMALS",
+      "answer": "OTTER",
+      "path": "assets/images/categories/animals/otter-generated-v1.webp"
+    },
+    {
+      "id": "animals:owl",
+      "category_id": "ANIMALS",
+      "answer": "OWL",
+      "path": "assets/images/animals/owl.webp"
+    },
+    {
+      "id": "animals:panda",
+      "category_id": "ANIMALS",
+      "answer": "PANDA",
+      "path": "assets/images/categories/animals/panda-generated-v1.webp"
+    },
+    {
+      "id": "animals:parrot",
+      "category_id": "ANIMALS",
+      "answer": "PARROT",
+      "path": "assets/images/categories/animals/parrot-generated-v1.webp"
+    },
+    {
+      "id": "animals:peacock",
+      "category_id": "ANIMALS",
+      "answer": "PEACOCK",
+      "path": "assets/images/categories/animals/peacock-generated-v1.webp"
+    },
+    {
+      "id": "animals:pelican",
+      "category_id": "ANIMALS",
+      "answer": "PELICAN",
+      "path": "assets/images/categories/animals/pelican-generated-v1.webp"
+    },
+    {
+      "id": "animals:penguin",
+      "category_id": "ANIMALS",
+      "answer": "PENGUIN",
+      "path": "assets/images/animals/penguin.webp"
+    },
+    {
+      "id": "animals:pig",
+      "category_id": "ANIMALS",
+      "answer": "PIG",
+      "path": "assets/images/categories/animals/pig-generated-v1.webp"
+    },
+    {
+      "id": "animals:platypus",
+      "category_id": "ANIMALS",
+      "answer": "PLATYPUS",
+      "path": "assets/images/categories/animals/platypus-generated-v1.webp"
+    },
+    {
+      "id": "animals:polarbear",
+      "category_id": "ANIMALS",
+      "answer": "POLARBEAR",
+      "path": "assets/images/categories/animals/polarbear-generated-v1.webp"
+    },
+    {
+      "id": "animals:porcupine",
+      "category_id": "ANIMALS",
+      "answer": "PORCUPINE",
+      "path": "assets/images/categories/animals/porcupine-generated-v1.webp"
+    },
+    {
+      "id": "animals:puffin",
+      "category_id": "ANIMALS",
+      "answer": "PUFFIN",
+      "path": "assets/images/categories/animals/puffin-generated-v1.webp"
+    },
+    {
+      "id": "animals:rabbit",
+      "category_id": "ANIMALS",
+      "answer": "RABBIT",
+      "path": "assets/images/categories/animals/rabbit-generated-v1.webp"
+    },
+    {
+      "id": "animals:raccoon",
+      "category_id": "ANIMALS",
+      "answer": "RACCOON",
+      "path": "assets/images/categories/animals/raccoon-generated-v1.webp"
+    },
+    {
+      "id": "animals:rat",
+      "category_id": "ANIMALS",
+      "answer": "RAT",
+      "path": "assets/images/categories/animals/rat-generated-v1.webp"
+    },
+    {
+      "id": "animals:redpanda",
+      "category_id": "ANIMALS",
+      "answer": "REDPANDA",
+      "path": "assets/images/animals/red-panda.webp"
+    },
+    {
+      "id": "animals:rhinoceros",
+      "category_id": "ANIMALS",
+      "answer": "RHINOCEROS",
+      "path": "assets/images/categories/animals/rhinoceros-generated-v1.webp"
+    },
+    {
+      "id": "animals:robin",
+      "category_id": "ANIMALS",
+      "answer": "ROBIN",
+      "path": "assets/images/categories/animals/robin-generated-v1.webp"
+    },
+    {
+      "id": "animals:seal",
+      "category_id": "ANIMALS",
+      "answer": "SEAL",
+      "path": "assets/images/categories/animals/seal-generated-v1.webp"
+    },
+    {
+      "id": "animals:seaturtle",
+      "category_id": "ANIMALS",
+      "answer": "SEATURTLE",
+      "path": "assets/images/categories/animals/seaturtle-generated-v1.webp"
+    },
+    {
+      "id": "animals:sheep",
+      "category_id": "ANIMALS",
+      "answer": "SHEEP",
+      "path": "assets/images/categories/animals/sheep-generated-v1.webp"
+    },
+    {
+      "id": "animals:skunk",
+      "category_id": "ANIMALS",
+      "answer": "SKUNK",
+      "path": "assets/images/categories/animals/skunk-generated-v1.webp"
+    },
+    {
+      "id": "animals:sloth",
+      "category_id": "ANIMALS",
+      "answer": "SLOTH",
+      "path": "assets/images/categories/animals/sloth-generated-v1.webp"
+    },
+    {
+      "id": "animals:snail",
+      "category_id": "ANIMALS",
+      "answer": "SNAIL",
+      "path": "assets/images/categories/animals/snail-generated-v1.webp"
+    },
+    {
+      "id": "animals:squirrel",
+      "category_id": "ANIMALS",
+      "answer": "SQUIRREL",
+      "path": "assets/images/categories/animals/squirrel-generated-v1.webp"
+    },
+    {
+      "id": "animals:swan",
+      "category_id": "ANIMALS",
+      "answer": "SWAN",
+      "path": "assets/images/categories/animals/swan-generated-v1.webp"
+    },
+    {
+      "id": "animals:tasmaniandevil",
+      "category_id": "ANIMALS",
+      "answer": "TASMANIANDEVIL",
+      "path": "assets/images/categories/animals/tasmaniandevil-generated-v1.webp"
+    },
+    {
+      "id": "animals:tiger",
+      "category_id": "ANIMALS",
+      "answer": "TIGER",
+      "path": "assets/images/animals/tiger.webp"
+    },
+    {
+      "id": "animals:toucan",
+      "category_id": "ANIMALS",
+      "answer": "TOUCAN",
+      "path": "assets/images/categories/animals/toucan-generated-v1.webp"
+    },
+    {
+      "id": "animals:turkey",
+      "category_id": "ANIMALS",
+      "answer": "TURKEY",
+      "path": "assets/images/categories/animals/turkey-generated-v1.webp"
+    },
+    {
+      "id": "animals:vulture",
+      "category_id": "ANIMALS",
+      "answer": "VULTURE",
+      "path": "assets/images/categories/animals/vulture-generated-v1.webp"
+    },
+    {
+      "id": "animals:walrus",
+      "category_id": "ANIMALS",
+      "answer": "WALRUS",
+      "path": "assets/images/categories/animals/walrus-generated-v1.webp"
+    },
+    {
+      "id": "animals:wolf",
+      "category_id": "ANIMALS",
+      "answer": "WOLF",
+      "path": "assets/images/categories/animals/wolf-generated-v1.webp"
+    },
+    {
+      "id": "animals:wombat",
+      "category_id": "ANIMALS",
+      "answer": "WOMBAT",
+      "path": "assets/images/categories/animals/wombat-generated-v1.webp"
+    },
+    {
+      "id": "animals:woodpecker",
+      "category_id": "ANIMALS",
+      "answer": "WOODPECKER",
+      "path": "assets/images/categories/animals/woodpecker-generated-v1.webp"
+    },
+    {
+      "id": "animals:zebra",
+      "category_id": "ANIMALS",
+      "answer": "ZEBRA",
+      "path": "assets/images/categories/animals/zebra-generated-v1.webp"
+    },
+    {
+      "id": "clothing:belt",
+      "category_id": "CLOTHING",
+      "answer": "BELT",
+      "path": "assets/images/categories/clothing/belt.webp"
+    },
+    {
+      "id": "clothing:boot",
+      "category_id": "CLOTHING",
+      "answer": "BOOT",
+      "path": "assets/images/categories/clothing/boot.webp"
+    },
+    {
+      "id": "clothing:dress",
+      "category_id": "CLOTHING",
+      "answer": "DRESS",
+      "path": "assets/images/categories/clothing/dress.webp"
+    },
+    {
+      "id": "clothing:glove",
+      "category_id": "CLOTHING",
+      "answer": "GLOVE",
+      "path": "assets/images/categories/clothing/glove.webp"
+    },
+    {
+      "id": "clothing:hat",
+      "category_id": "CLOTHING",
+      "answer": "HAT",
+      "path": "assets/images/categories/clothing/hat.webp"
+    },
+    {
+      "id": "clothing:jeans",
+      "category_id": "CLOTHING",
+      "answer": "JEANS",
+      "path": "assets/images/categories/clothing/jeans.webp"
+    },
+    {
+      "id": "clothing:necktie",
+      "category_id": "CLOTHING",
+      "answer": "NECKTIE",
+      "path": "assets/images/categories/clothing/necktie.webp"
+    },
+    {
+      "id": "clothing:scarf",
+      "category_id": "CLOTHING",
+      "answer": "SCARF",
+      "path": "assets/images/categories/clothing/scarf.webp"
+    },
+    {
+      "id": "clothing:shoe",
+      "category_id": "CLOTHING",
+      "answer": "SHOE",
+      "path": "assets/images/categories/clothing/shoe.webp"
+    },
+    {
+      "id": "clothing:sock",
+      "category_id": "CLOTHING",
+      "answer": "SOCK",
+      "path": "assets/images/categories/clothing/sock.webp"
+    },
+    {
+      "id": "food:apple",
+      "category_id": "FOOD",
+      "answer": "APPLE",
+      "path": "assets/images/categories/food/apple-generated-v1.webp"
+    },
+    {
+      "id": "food:applepie",
+      "category_id": "FOOD",
+      "answer": "APPLEPIE",
+      "path": "assets/images/categories/food/applepie-generated-v1.webp"
+    },
+    {
+      "id": "food:artichoke",
+      "category_id": "FOOD",
+      "answer": "ARTICHOKE",
+      "path": "assets/images/categories/food/artichoke-generated-v1.webp"
+    },
+    {
+      "id": "food:asparagus",
+      "category_id": "FOOD",
+      "answer": "ASPARAGUS",
+      "path": "assets/images/categories/food/asparagus-generated-v1.webp"
+    },
+    {
+      "id": "food:aubergine",
+      "category_id": "FOOD",
+      "answer": "AUBERGINE",
+      "path": "assets/images/categories/food/aubergine-generated-v1.webp"
+    },
+    {
+      "id": "food:avocado",
+      "category_id": "FOOD",
+      "answer": "AVOCADO",
+      "path": "assets/images/food/avocado.webp"
+    },
+    {
+      "id": "food:bacon",
+      "category_id": "FOOD",
+      "answer": "BACON",
+      "path": "assets/images/categories/food/bacon-generated-v1.webp"
+    },
+    {
+      "id": "food:bagel",
+      "category_id": "FOOD",
+      "answer": "BAGEL",
+      "path": "assets/images/categories/food/bagel-generated-v1.webp"
+    },
+    {
+      "id": "food:baguette",
+      "category_id": "FOOD",
+      "answer": "BAGUETTE",
+      "path": "assets/images/categories/food/baguette-generated-v1.webp"
+    },
+    {
+      "id": "food:bakedbeans",
+      "category_id": "FOOD",
+      "answer": "BAKEDBEANS",
+      "path": "assets/images/categories/food/bakedbeans-generated-v1.webp"
+    },
+    {
+      "id": "food:banana",
+      "category_id": "FOOD",
+      "answer": "BANANA",
+      "path": "assets/images/categories/food/banana-generated-v1.webp"
+    },
+    {
+      "id": "food:blueberry",
+      "category_id": "FOOD",
+      "answer": "BLUEBERRY",
+      "path": "assets/images/categories/food/blueberry-generated-v1.webp"
+    },
+    {
+      "id": "food:broccoli",
+      "category_id": "FOOD",
+      "answer": "BROCCOLI",
+      "path": "assets/images/categories/food/broccoli-generated-v1.webp"
+    },
+    {
+      "id": "food:brownie",
+      "category_id": "FOOD",
+      "answer": "BROWNIE",
+      "path": "assets/images/categories/food/brownie-generated-v1.webp"
+    },
+    {
+      "id": "food:bubbletea",
+      "category_id": "FOOD",
+      "answer": "BUBBLETEA",
+      "path": "assets/images/categories/food/bubbletea-generated-v1.webp"
+    },
+    {
+      "id": "food:burger",
+      "category_id": "FOOD",
+      "answer": "BURGER",
+      "path": "assets/images/food/burger.webp"
+    },
+    {
+      "id": "food:burrito",
+      "category_id": "FOOD",
+      "answer": "BURRITO",
+      "path": "assets/images/categories/food/burrito-generated-v1.webp"
+    },
+    {
+      "id": "food:butter",
+      "category_id": "FOOD",
+      "answer": "BUTTER",
+      "path": "assets/images/categories/food/butter-generated-v1.webp"
+    },
+    {
+      "id": "food:cabbage",
+      "category_id": "FOOD",
+      "answer": "CABBAGE",
+      "path": "assets/images/categories/food/cabbage-generated-v1.webp"
+    },
+    {
+      "id": "food:carrot",
+      "category_id": "FOOD",
+      "answer": "CARROT",
+      "path": "assets/images/categories/food/carrot-generated-v1.webp"
+    },
+    {
+      "id": "food:cauliflower",
+      "category_id": "FOOD",
+      "answer": "CAULIFLOWER",
+      "path": "assets/images/categories/food/cauliflower-generated-v1.webp"
+    },
+    {
+      "id": "food:cheese",
+      "category_id": "FOOD",
+      "answer": "CHEESE",
+      "path": "assets/images/categories/food/cheese-generated-v1.webp"
+    },
+    {
+      "id": "food:cheesecake",
+      "category_id": "FOOD",
+      "answer": "CHEESECAKE",
+      "path": "assets/images/categories/food/cheesecake-generated-v1.webp"
+    },
+    {
+      "id": "food:cherry",
+      "category_id": "FOOD",
+      "answer": "CHERRY",
+      "path": "assets/images/categories/food/cherry-generated-v1.webp"
+    },
+    {
+      "id": "food:chilli",
+      "category_id": "FOOD",
+      "answer": "CHILLI",
+      "path": "assets/images/categories/food/chilli-generated-v1.webp"
+    },
+    {
+      "id": "food:chips",
+      "category_id": "FOOD",
+      "answer": "CHIPS",
+      "path": "assets/images/categories/food/chips-generated-v1.webp"
+    },
+    {
+      "id": "food:chocolate",
+      "category_id": "FOOD",
+      "answer": "CHOCOLATE",
+      "path": "assets/images/categories/food/chocolate-generated-v1.webp"
+    },
+    {
+      "id": "food:coconut",
+      "category_id": "FOOD",
+      "answer": "COCONUT",
+      "path": "assets/images/categories/food/coconut-generated-v1.webp"
+    },
+    {
+      "id": "food:coffee",
+      "category_id": "FOOD",
+      "answer": "COFFEE",
+      "path": "assets/images/categories/food/coffee-generated-v1.webp"
+    },
+    {
+      "id": "food:cola",
+      "category_id": "FOOD",
+      "answer": "COLA",
+      "path": "assets/images/categories/food/cola-generated-v1.webp"
+    },
+    {
+      "id": "food:cornflakes",
+      "category_id": "FOOD",
+      "answer": "CORNFLAKES",
+      "path": "assets/images/categories/food/cornflakes-generated-v1.webp"
+    },
+    {
+      "id": "food:croissant",
+      "category_id": "FOOD",
+      "answer": "CROISSANT",
+      "path": "assets/images/food/croissant.webp"
+    },
+    {
+      "id": "food:crumpet",
+      "category_id": "FOOD",
+      "answer": "CRUMPET",
+      "path": "assets/images/categories/food/crumpet-generated-v1.webp"
+    },
+    {
+      "id": "food:cucumber",
+      "category_id": "FOOD",
+      "answer": "CUCUMBER",
+      "path": "assets/images/categories/food/cucumber-generated-v1.webp"
+    },
+    {
+      "id": "food:cupcake",
+      "category_id": "FOOD",
+      "answer": "CUPCAKE",
+      "path": "assets/images/categories/food/cupcake-generated-v1.webp"
+    },
+    {
+      "id": "food:doughnut",
+      "category_id": "FOOD",
+      "answer": "DOUGHNUT",
+      "path": "assets/images/categories/food/doughnut-generated-v1.webp"
+    },
+    {
+      "id": "food:dragonfruit",
+      "category_id": "FOOD",
+      "answer": "DRAGONFRUIT",
+      "path": "assets/images/categories/food/dragonfruit-generated-v1.webp"
+    },
+    {
+      "id": "food:dumpling",
+      "category_id": "FOOD",
+      "answer": "DUMPLING",
+      "path": "assets/images/categories/food/dumpling-generated-v1.webp"
+    },
+    {
+      "id": "food:egg",
+      "category_id": "FOOD",
+      "answer": "EGG",
+      "path": "assets/images/categories/food/egg-generated-v1.webp"
+    },
+    {
+      "id": "food:fig",
+      "category_id": "FOOD",
+      "answer": "FIG",
+      "path": "assets/images/categories/food/fig-generated-v1.webp"
+    },
+    {
+      "id": "food:fishfingers",
+      "category_id": "FOOD",
+      "answer": "FISHFINGERS",
+      "path": "assets/images/categories/food/fishfingers-generated-v1.webp"
+    },
+    {
+      "id": "food:garlic",
+      "category_id": "FOOD",
+      "answer": "GARLIC",
+      "path": "assets/images/categories/food/garlic-generated-v1.webp"
+    },
+    {
+      "id": "food:grapefruit",
+      "category_id": "FOOD",
+      "answer": "GRAPEFRUIT",
+      "path": "assets/images/categories/food/grapefruit-generated-v1.webp"
+    },
+    {
+      "id": "food:grapes",
+      "category_id": "FOOD",
+      "answer": "GRAPES",
+      "path": "assets/images/categories/food/grapes-generated-v1.webp"
+    },
+    {
+      "id": "food:honey",
+      "category_id": "FOOD",
+      "answer": "HONEY",
+      "path": "assets/images/categories/food/honey-generated-v1.webp"
+    },
+    {
+      "id": "food:hotchocolate",
+      "category_id": "FOOD",
+      "answer": "HOTCHOCOLATE",
+      "path": "assets/images/categories/food/hotchocolate-generated-v1.webp"
+    },
+    {
+      "id": "food:hotdog",
+      "category_id": "FOOD",
+      "answer": "HOTDOG",
+      "path": "assets/images/categories/food/hotdog-generated-v1.webp"
+    },
+    {
+      "id": "food:icecream",
+      "category_id": "FOOD",
+      "answer": "ICECREAM",
+      "path": "assets/images/food/ice-cream.webp"
+    },
+    {
+      "id": "food:jelly",
+      "category_id": "FOOD",
+      "answer": "JELLY",
+      "path": "assets/images/categories/food/jelly-generated-v1.webp"
+    },
+    {
+      "id": "food:kiwi",
+      "category_id": "FOOD",
+      "answer": "KIWI",
+      "path": "assets/images/categories/food/kiwi-generated-v1.webp"
+    },
+    {
+      "id": "food:lasagne",
+      "category_id": "FOOD",
+      "answer": "LASAGNE",
+      "path": "assets/images/categories/food/lasagne-generated-v1.webp"
+    },
+    {
+      "id": "food:leek",
+      "category_id": "FOOD",
+      "answer": "LEEK",
+      "path": "assets/images/categories/food/leek-generated-v1.webp"
+    },
+    {
+      "id": "food:lemon",
+      "category_id": "FOOD",
+      "answer": "LEMON",
+      "path": "assets/images/categories/food/lemon-generated-v1.webp"
+    },
+    {
+      "id": "food:lemonade",
+      "category_id": "FOOD",
+      "answer": "LEMONADE",
+      "path": "assets/images/categories/food/lemonade-generated-v1.webp"
+    },
+    {
+      "id": "food:lime",
+      "category_id": "FOOD",
+      "answer": "LIME",
+      "path": "assets/images/categories/food/lime-generated-v1.webp"
+    },
+    {
+      "id": "food:macaron",
+      "category_id": "FOOD",
+      "answer": "MACARON",
+      "path": "assets/images/categories/food/macaron-generated-v1.webp"
+    },
+    {
+      "id": "food:mango",
+      "category_id": "FOOD",
+      "answer": "MANGO",
+      "path": "assets/images/categories/food/mango-generated-v1.webp"
+    },
+    {
+      "id": "food:marshmallow",
+      "category_id": "FOOD",
+      "answer": "MARSHMALLOW",
+      "path": "assets/images/categories/food/marshmallow-generated-v1.webp"
+    },
+    {
+      "id": "food:meatballs",
+      "category_id": "FOOD",
+      "answer": "MEATBALLS",
+      "path": "assets/images/categories/food/meatballs-generated-v1.webp"
+    },
+    {
+      "id": "food:milk",
+      "category_id": "FOOD",
+      "answer": "MILK",
+      "path": "assets/images/categories/food/milk-generated-v1.webp"
+    },
+    {
+      "id": "food:milkshake",
+      "category_id": "FOOD",
+      "answer": "MILKSHAKE",
+      "path": "assets/images/categories/food/milkshake-generated-v1.webp"
+    },
+    {
+      "id": "food:muffin",
+      "category_id": "FOOD",
+      "answer": "MUFFIN",
+      "path": "assets/images/categories/food/muffin-generated-v1.webp"
+    },
+    {
+      "id": "food:mushroom",
+      "category_id": "FOOD",
+      "answer": "MUSHROOM",
+      "path": "assets/images/categories/food/mushroom-generated-v1.webp"
+    },
+    {
+      "id": "food:nachos",
+      "category_id": "FOOD",
+      "answer": "NACHOS",
+      "path": "assets/images/categories/food/nachos-generated-v1.webp"
+    },
+    {
+      "id": "food:olives",
+      "category_id": "FOOD",
+      "answer": "OLIVES",
+      "path": "assets/images/categories/food/olives-generated-v1.webp"
+    },
+    {
+      "id": "food:onion",
+      "category_id": "FOOD",
+      "answer": "ONION",
+      "path": "assets/images/categories/food/onion-generated-v1.webp"
+    },
+    {
+      "id": "food:onionrings",
+      "category_id": "FOOD",
+      "answer": "ONIONRINGS",
+      "path": "assets/images/categories/food/onionrings-generated-v1.webp"
+    },
+    {
+      "id": "food:orange",
+      "category_id": "FOOD",
+      "answer": "ORANGE",
+      "path": "assets/images/categories/food/orange-generated-v1.webp"
+    },
+    {
+      "id": "food:orangejuice",
+      "category_id": "FOOD",
+      "answer": "ORANGEJUICE",
+      "path": "assets/images/categories/food/orangejuice-generated-v1.webp"
+    },
+    {
+      "id": "food:pancakes",
+      "category_id": "FOOD",
+      "answer": "PANCAKES",
+      "path": "assets/images/food/pancakes.webp"
+    },
+    {
+      "id": "food:papaya",
+      "category_id": "FOOD",
+      "answer": "PAPAYA",
+      "path": "assets/images/categories/food/papaya-generated-v1.webp"
+    },
+    {
+      "id": "food:peach",
+      "category_id": "FOOD",
+      "answer": "PEACH",
+      "path": "assets/images/categories/food/peach-generated-v1.webp"
+    },
+    {
+      "id": "food:pear",
+      "category_id": "FOOD",
+      "answer": "PEAR",
+      "path": "assets/images/categories/food/pear-generated-v1.webp"
+    },
+    {
+      "id": "food:pineapple",
+      "category_id": "FOOD",
+      "answer": "PINEAPPLE",
+      "path": "assets/images/categories/food/pineapple-generated-v1.webp"
+    },
+    {
+      "id": "food:pizza",
+      "category_id": "FOOD",
+      "answer": "PIZZA",
+      "path": "assets/images/food/pizza.webp"
+    },
+    {
+      "id": "food:pomegranate",
+      "category_id": "FOOD",
+      "answer": "POMEGRANATE",
+      "path": "assets/images/categories/food/pomegranate-generated-v1.webp"
+    },
+    {
+      "id": "food:popcorn",
+      "category_id": "FOOD",
+      "answer": "POPCORN",
+      "path": "assets/images/categories/food/popcorn-generated-v1.webp"
+    },
+    {
+      "id": "food:potato",
+      "category_id": "FOOD",
+      "answer": "POTATO",
+      "path": "assets/images/categories/food/potato-generated-v1.webp"
+    },
+    {
+      "id": "food:prawn",
+      "category_id": "FOOD",
+      "answer": "PRAWN",
+      "path": "assets/images/categories/food/prawn-generated-v1.webp"
+    },
+    {
+      "id": "food:pretzel",
+      "category_id": "FOOD",
+      "answer": "PRETZEL",
+      "path": "assets/images/categories/food/pretzel-generated-v1.webp"
+    },
+    {
+      "id": "food:pumpkin",
+      "category_id": "FOOD",
+      "answer": "PUMPKIN",
+      "path": "assets/images/categories/food/pumpkin-generated-v1.webp"
+    },
+    {
+      "id": "food:radish",
+      "category_id": "FOOD",
+      "answer": "RADISH",
+      "path": "assets/images/categories/food/radish-generated-v1.webp"
+    },
+    {
+      "id": "food:raspberry",
+      "category_id": "FOOD",
+      "answer": "RASPBERRY",
+      "path": "assets/images/categories/food/raspberry-generated-v1.webp"
+    },
+    {
+      "id": "food:ravioli",
+      "category_id": "FOOD",
+      "answer": "RAVIOLI",
+      "path": "assets/images/categories/food/ravioli-generated-v1.webp"
+    },
+    {
+      "id": "food:rice",
+      "category_id": "FOOD",
+      "answer": "RICE",
+      "path": "assets/images/categories/food/rice-generated-v1.webp"
+    },
+    {
+      "id": "food:samosa",
+      "category_id": "FOOD",
+      "answer": "SAMOSA",
+      "path": "assets/images/categories/food/samosa-generated-v1.webp"
+    },
+    {
+      "id": "food:sausage",
+      "category_id": "FOOD",
+      "answer": "SAUSAGE",
+      "path": "assets/images/categories/food/sausage-generated-v1.webp"
+    },
+    {
+      "id": "food:slushie",
+      "category_id": "FOOD",
+      "answer": "SLUSHIE",
+      "path": "assets/images/categories/food/slushie-generated-v1.webp"
+    },
+    {
+      "id": "food:smoothie",
+      "category_id": "FOOD",
+      "answer": "SMOOTHIE",
+      "path": "assets/images/categories/food/smoothie-generated-v1.webp"
+    },
+    {
+      "id": "food:spaghetti",
+      "category_id": "FOOD",
+      "answer": "SPAGHETTI",
+      "path": "assets/images/food/spaghetti.webp"
+    },
+    {
+      "id": "food:springroll",
+      "category_id": "FOOD",
+      "answer": "SPRINGROLL",
+      "path": "assets/images/categories/food/springroll-generated-v1.webp"
+    },
+    {
+      "id": "food:steak",
+      "category_id": "FOOD",
+      "answer": "STEAK",
+      "path": "assets/images/categories/food/steak-generated-v1.webp"
+    },
+    {
+      "id": "food:strawberry",
+      "category_id": "FOOD",
+      "answer": "STRAWBERRY",
+      "path": "assets/images/food/strawberry.webp"
+    },
+    {
+      "id": "food:sushi",
+      "category_id": "FOOD",
+      "answer": "SUSHI",
+      "path": "assets/images/food/sushi.webp"
+    },
+    {
+      "id": "food:sweetcorn",
+      "category_id": "FOOD",
+      "answer": "SWEETCORN",
+      "path": "assets/images/categories/food/sweetcorn-generated-v1.webp"
+    },
+    {
+      "id": "food:taco",
+      "category_id": "FOOD",
+      "answer": "TACO",
+      "path": "assets/images/food/taco.webp"
+    },
+    {
+      "id": "food:tea",
+      "category_id": "FOOD",
+      "answer": "TEA",
+      "path": "assets/images/categories/food/tea-generated-v1.webp"
+    },
+    {
+      "id": "food:waffle",
+      "category_id": "FOOD",
+      "answer": "WAFFLE",
+      "path": "assets/images/categories/food/waffle-generated-v1.webp"
+    },
+    {
+      "id": "food:water",
+      "category_id": "FOOD",
+      "answer": "WATER",
+      "path": "assets/images/categories/food/water-generated-v1.webp"
+    },
+    {
+      "id": "food:watermelon",
+      "category_id": "FOOD",
+      "answer": "WATERMELON",
+      "path": "assets/images/categories/food/watermelon-generated-v1.webp"
+    },
+    {
+      "id": "jobs:astronaut",
+      "category_id": "JOBS",
+      "answer": "ASTRONAUT",
+      "path": "assets/images/categories/jobs/astronaut.webp"
+    },
+    {
+      "id": "jobs:baker",
+      "category_id": "JOBS",
+      "answer": "BAKER",
+      "path": "assets/images/categories/jobs/baker.webp"
+    },
+    {
+      "id": "jobs:chef",
+      "category_id": "JOBS",
+      "answer": "CHEF",
+      "path": "assets/images/categories/jobs/chef.webp"
+    },
+    {
+      "id": "jobs:dentist",
+      "category_id": "JOBS",
+      "answer": "DENTIST",
+      "path": "assets/images/categories/jobs/dentist.webp"
+    },
+    {
+      "id": "jobs:farmer",
+      "category_id": "JOBS",
+      "answer": "FARMER",
+      "path": "assets/images/categories/jobs/farmer.webp"
+    },
+    {
+      "id": "jobs:lifeguard",
+      "category_id": "JOBS",
+      "answer": "LIFEGUARD",
+      "path": "assets/images/categories/jobs/lifeguard.webp"
+    },
+    {
+      "id": "jobs:police",
+      "category_id": "JOBS",
+      "answer": "POLICE",
+      "path": "assets/images/categories/jobs/police.webp"
+    },
+    {
+      "id": "jobs:welder",
+      "category_id": "JOBS",
+      "answer": "WELDER",
+      "path": "assets/images/categories/jobs/welder.webp"
+    },
+    {
+      "id": "landmarks:statueofliberty",
+      "category_id": "LANDMARKS",
+      "answer": "STATUEOFLIBERTY",
+      "path": "assets/images/categories/landmarks/statueofliberty.webp"
+    },
+    {
+      "id": "landmarks:stonehenge",
+      "category_id": "LANDMARKS",
+      "answer": "STONEHENGE",
+      "path": "assets/images/categories/landmarks/stonehenge.webp"
+    },
+    {
+      "id": "landmarks:sydneyoperahouse",
+      "category_id": "LANDMARKS",
+      "answer": "SYDNEYOPERAHOUSE",
+      "path": "assets/images/categories/landmarks/sydneyoperahouse.webp"
+    },
+    {
+      "id": "landmarks:tajmahal",
+      "category_id": "LANDMARKS",
+      "answer": "TAJMAHAL",
+      "path": "assets/images/categories/landmarks/tajmahal.webp"
+    },
+    {
+      "id": "landmarks:towerofpisa",
+      "category_id": "LANDMARKS",
+      "answer": "TOWEROFPISA",
+      "path": "assets/images/categories/landmarks/towerofpisa.webp"
+    },
+    {
+      "id": "music:accordion",
+      "category_id": "MUSIC",
+      "answer": "ACCORDION",
+      "path": "assets/images/categories/music/accordion.webp"
+    },
+    {
+      "id": "music:clarinet",
+      "category_id": "MUSIC",
+      "answer": "CLARINET",
+      "path": "assets/images/categories/music/clarinet.webp"
+    },
+    {
+      "id": "music:flute",
+      "category_id": "MUSIC",
+      "answer": "FLUTE",
+      "path": "assets/images/categories/music/flute.webp"
+    },
+    {
+      "id": "music:guitar",
+      "category_id": "MUSIC",
+      "answer": "GUITAR",
+      "path": "assets/images/categories/music/guitar.webp"
+    },
+    {
+      "id": "music:piano",
+      "category_id": "MUSIC",
+      "answer": "PIANO",
+      "path": "assets/images/categories/music/piano.webp"
+    },
+    {
+      "id": "music:saxophone",
+      "category_id": "MUSIC",
+      "answer": "SAXOPHONE",
+      "path": "assets/images/categories/music/saxophone.webp"
+    },
+    {
+      "id": "music:trumpet",
+      "category_id": "MUSIC",
+      "answer": "TRUMPET",
+      "path": "assets/images/categories/music/trumpet.webp"
+    },
+    {
+      "id": "music:violin",
+      "category_id": "MUSIC",
+      "answer": "VIOLIN",
+      "path": "assets/images/categories/music/violin.webp"
+    },
+    {
+      "id": "nature:acorn",
+      "category_id": "NATURE",
+      "answer": "ACORN",
+      "path": "assets/images/categories/nature/acorn.webp"
+    },
+    {
+      "id": "nature:ant",
+      "category_id": "NATURE",
+      "answer": "ANT",
+      "path": "assets/images/categories/nature/ant.webp"
+    },
+    {
+      "id": "nature:arch",
+      "category_id": "NATURE",
+      "answer": "ARCH",
+      "path": "assets/images/categories/nature/arch.webp"
+    },
+    {
+      "id": "nature:aurora",
+      "category_id": "NATURE",
+      "answer": "AURORA",
+      "path": "assets/images/categories/nature/aurora.webp"
+    },
+    {
+      "id": "nature:bark",
+      "category_id": "NATURE",
+      "answer": "BARK",
+      "path": "assets/images/categories/nature/bark.webp"
+    },
+    {
+      "id": "nature:beach",
+      "category_id": "NATURE",
+      "answer": "BEACH",
+      "path": "assets/images/categories/nature/beach.webp"
+    },
+    {
+      "id": "nature:bee",
+      "category_id": "NATURE",
+      "answer": "BEE",
+      "path": "assets/images/categories/nature/bee.webp"
+    },
+    {
+      "id": "nature:beetle",
+      "category_id": "NATURE",
+      "answer": "BEETLE",
+      "path": "assets/images/categories/nature/beetle.webp"
+    },
+    {
+      "id": "nature:berries",
+      "category_id": "NATURE",
+      "answer": "BERRIES",
+      "path": "assets/images/categories/nature/berries.webp"
+    },
+    {
+      "id": "nature:boulder",
+      "category_id": "NATURE",
+      "answer": "BOULDER",
+      "path": "assets/images/categories/nature/boulder.webp"
+    },
+    {
+      "id": "nature:bramble",
+      "category_id": "NATURE",
+      "answer": "BRAMBLE",
+      "path": "assets/images/categories/nature/bramble.webp"
+    },
+    {
+      "id": "nature:branch",
+      "category_id": "NATURE",
+      "answer": "BRANCH",
+      "path": "assets/images/categories/nature/branch.webp"
+    },
+    {
+      "id": "nature:butterfly",
+      "category_id": "NATURE",
+      "answer": "BUTTERFLY",
+      "path": "assets/images/categories/nature/butterfly.webp"
+    },
+    {
+      "id": "nature:canyon",
+      "category_id": "NATURE",
+      "answer": "CANYON",
+      "path": "assets/images/categories/nature/canyon.webp"
+    },
+    {
+      "id": "nature:caterpillar",
+      "category_id": "NATURE",
+      "answer": "CATERPILLAR",
+      "path": "assets/images/categories/nature/caterpillar.webp"
+    },
+    {
+      "id": "nature:cave",
+      "category_id": "NATURE",
+      "answer": "CAVE",
+      "path": "assets/images/categories/nature/cave.webp"
+    },
+    {
+      "id": "nature:chestnut",
+      "category_id": "NATURE",
+      "answer": "CHESTNUT",
+      "path": "assets/images/categories/nature/chestnut.webp"
+    },
+    {
+      "id": "nature:cliff",
+      "category_id": "NATURE",
+      "answer": "CLIFF",
+      "path": "assets/images/categories/nature/cliff.webp"
+    },
+    {
+      "id": "nature:cloud",
+      "category_id": "NATURE",
+      "answer": "CLOUD",
+      "path": "assets/images/categories/nature/cloud.webp"
+    },
+    {
+      "id": "nature:conker",
+      "category_id": "NATURE",
+      "answer": "CONKER",
+      "path": "assets/images/categories/nature/conker.webp"
+    },
+    {
+      "id": "nature:coral-reef",
+      "category_id": "NATURE",
+      "answer": "CORALREEF",
+      "path": "assets/images/categories/nature/coral-reef.webp"
+    },
+    {
+      "id": "nature:creek",
+      "category_id": "NATURE",
+      "answer": "CREEK",
+      "path": "assets/images/categories/nature/creek.webp"
+    },
+    {
+      "id": "nature:desert",
+      "category_id": "NATURE",
+      "answer": "DESERT",
+      "path": "assets/images/categories/nature/desert.webp"
+    },
+    {
+      "id": "nature:dew",
+      "category_id": "NATURE",
+      "answer": "DEW",
+      "path": "assets/images/categories/nature/dew.webp"
+    },
+    {
+      "id": "nature:dragonfly",
+      "category_id": "NATURE",
+      "answer": "DRAGONFLY",
+      "path": "assets/images/categories/nature/dragonfly.webp"
+    },
+    {
+      "id": "nature:forest",
+      "category_id": "NATURE",
+      "answer": "FOREST",
+      "path": "assets/images/categories/nature/forest.webp"
+    },
+    {
+      "id": "nature:geyser",
+      "category_id": "NATURE",
+      "answer": "GEYSER",
+      "path": "assets/images/categories/nature/geyser.webp"
+    },
+    {
+      "id": "nature:glacier",
+      "category_id": "NATURE",
+      "answer": "GLACIER",
+      "path": "assets/images/categories/nature/glacier.webp"
+    },
+    {
+      "id": "nature:grass",
+      "category_id": "NATURE",
+      "answer": "GRASS",
+      "path": "assets/images/categories/nature/grass.webp"
+    },
+    {
+      "id": "nature:heather",
+      "category_id": "NATURE",
+      "answer": "HEATHER",
+      "path": "assets/images/categories/nature/heather.webp"
+    },
+    {
+      "id": "nature:hills",
+      "category_id": "NATURE",
+      "answer": "HILLS",
+      "path": "assets/images/categories/nature/hills.webp"
+    },
+    {
+      "id": "nature:ice",
+      "category_id": "NATURE",
+      "answer": "ICE",
+      "path": "assets/images/categories/nature/ice.webp"
+    },
+    {
+      "id": "nature:iceberg",
+      "category_id": "NATURE",
+      "answer": "ICEBERG",
+      "path": "assets/images/categories/nature/iceberg.webp"
+    },
+    {
+      "id": "nature:island",
+      "category_id": "NATURE",
+      "answer": "ISLAND",
+      "path": "assets/images/categories/nature/island.webp"
+    },
+    {
+      "id": "nature:ivy",
+      "category_id": "NATURE",
+      "answer": "IVY",
+      "path": "assets/images/categories/nature/ivy.webp"
+    },
+    {
+      "id": "nature:ladybird",
+      "category_id": "NATURE",
+      "answer": "LADYBIRD",
+      "path": "assets/images/categories/nature/ladybird.webp"
+    },
+    {
+      "id": "nature:lake",
+      "category_id": "NATURE",
+      "answer": "LAKE",
+      "path": "assets/images/categories/nature/lake.webp"
+    },
+    {
+      "id": "nature:leaf",
+      "category_id": "NATURE",
+      "answer": "LEAF",
+      "path": "assets/images/categories/nature/leaf.webp"
+    },
+    {
+      "id": "nature:lichen",
+      "category_id": "NATURE",
+      "answer": "LICHEN",
+      "path": "assets/images/categories/nature/lichen.webp"
+    },
+    {
+      "id": "nature:lightning",
+      "category_id": "NATURE",
+      "answer": "LIGHTNING",
+      "path": "assets/images/categories/nature/lightning.webp"
+    },
+    {
+      "id": "nature:meadow",
+      "category_id": "NATURE",
+      "answer": "MEADOW",
+      "path": "assets/images/categories/nature/meadow.webp"
+    },
+    {
+      "id": "nature:moon",
+      "category_id": "NATURE",
+      "answer": "MOON",
+      "path": "assets/images/categories/nature/moon.webp"
+    },
+    {
+      "id": "nature:moss",
+      "category_id": "NATURE",
+      "answer": "MOSS",
+      "path": "assets/images/categories/nature/moss.webp"
+    },
+    {
+      "id": "nature:mountain",
+      "category_id": "NATURE",
+      "answer": "MOUNTAIN",
+      "path": "assets/images/categories/nature/mountain.webp"
+    },
+    {
+      "id": "nature:mud",
+      "category_id": "NATURE",
+      "answer": "MUD",
+      "path": "assets/images/categories/nature/mud.webp"
+    },
+    {
+      "id": "nature:mushroom",
+      "category_id": "NATURE",
+      "answer": "MUSHROOM",
+      "path": "assets/images/categories/nature/mushroom.webp"
+    },
+    {
+      "id": "nature:ocean",
+      "category_id": "NATURE",
+      "answer": "OCEAN",
+      "path": "assets/images/categories/nature/ocean.webp"
+    },
+    {
+      "id": "nature:pebble",
+      "category_id": "NATURE",
+      "answer": "PEBBLE",
+      "path": "assets/images/categories/nature/pebble.webp"
+    },
+    {
+      "id": "nature:pine-cone",
+      "category_id": "NATURE",
+      "answer": "PINECONE",
+      "path": "assets/images/categories/nature/pine-cone.webp"
+    },
+    {
+      "id": "nature:puddle",
+      "category_id": "NATURE",
+      "answer": "PUDDLE",
+      "path": "assets/images/categories/nature/puddle.webp"
+    },
+    {
+      "id": "nature:rain",
+      "category_id": "NATURE",
+      "answer": "RAIN",
+      "path": "assets/images/categories/nature/rain.webp"
+    },
+    {
+      "id": "nature:rainbow",
+      "category_id": "NATURE",
+      "answer": "RAINBOW",
+      "path": "assets/images/categories/nature/rainbow.webp"
+    },
+    {
+      "id": "nature:reeds",
+      "category_id": "NATURE",
+      "answer": "REEDS",
+      "path": "assets/images/categories/nature/reeds.webp"
+    },
+    {
+      "id": "nature:river",
+      "category_id": "NATURE",
+      "answer": "RIVER",
+      "path": "assets/images/categories/nature/river.webp"
+    },
+    {
+      "id": "nature:rock",
+      "category_id": "NATURE",
+      "answer": "ROCK",
+      "path": "assets/images/categories/nature/rock.webp"
+    },
+    {
+      "id": "nature:roots",
+      "category_id": "NATURE",
+      "answer": "ROOTS",
+      "path": "assets/images/categories/nature/roots.webp"
+    },
+    {
+      "id": "nature:sand",
+      "category_id": "NATURE",
+      "answer": "SAND",
+      "path": "assets/images/categories/nature/sand.webp"
+    },
+    {
+      "id": "nature:sand-dune",
+      "category_id": "NATURE",
+      "answer": "SANDDUNE",
+      "path": "assets/images/categories/nature/sand-dune.webp"
+    },
+    {
+      "id": "nature:seed",
+      "category_id": "NATURE",
+      "answer": "SEED",
+      "path": "assets/images/categories/nature/seed.webp"
+    },
+    {
+      "id": "nature:snail",
+      "category_id": "NATURE",
+      "answer": "SNAIL",
+      "path": "assets/images/categories/nature/snail.webp"
+    },
+    {
+      "id": "nature:snow",
+      "category_id": "NATURE",
+      "answer": "SNOW",
+      "path": "assets/images/categories/nature/snow.webp"
+    },
+    {
+      "id": "nature:snowflake",
+      "category_id": "NATURE",
+      "answer": "SNOWFLAKE",
+      "path": "assets/images/categories/nature/snowflake.webp"
+    },
+    {
+      "id": "nature:soil",
+      "category_id": "NATURE",
+      "answer": "SOIL",
+      "path": "assets/images/categories/nature/soil.webp"
+    },
+    {
+      "id": "nature:spider",
+      "category_id": "NATURE",
+      "answer": "SPIDER",
+      "path": "assets/images/categories/nature/spider.webp"
+    },
+    {
+      "id": "nature:spider-web",
+      "category_id": "NATURE",
+      "answer": "SPIDERWEB",
+      "path": "assets/images/categories/nature/spider-web.webp"
+    },
+    {
+      "id": "nature:stars",
+      "category_id": "NATURE",
+      "answer": "STARS",
+      "path": "assets/images/categories/nature/stars.webp"
+    },
+    {
+      "id": "nature:stone",
+      "category_id": "NATURE",
+      "answer": "STONE",
+      "path": "assets/images/categories/nature/stone.webp"
+    },
+    {
+      "id": "nature:storm",
+      "category_id": "NATURE",
+      "answer": "STORM",
+      "path": "assets/images/categories/nature/storm.webp"
+    },
+    {
+      "id": "nature:sunbeam",
+      "category_id": "NATURE",
+      "answer": "SUNBEAM",
+      "path": "assets/images/categories/nature/sunbeam.webp"
+    },
+    {
+      "id": "nature:sunset",
+      "category_id": "NATURE",
+      "answer": "SUNSET",
+      "path": "assets/images/categories/nature/sunset.webp"
+    },
+    {
+      "id": "nature:swamp",
+      "category_id": "NATURE",
+      "answer": "SWAMP",
+      "path": "assets/images/categories/nature/swamp.webp"
+    },
+    {
+      "id": "nature:thunderstorm",
+      "category_id": "NATURE",
+      "answer": "THUNDERSTORM",
+      "path": "assets/images/categories/nature/thunderstorm.webp"
+    },
+    {
+      "id": "nature:tornado",
+      "category_id": "NATURE",
+      "answer": "TORNADO",
+      "path": "assets/images/categories/nature/tornado.webp"
+    },
+    {
+      "id": "nature:tree",
+      "category_id": "NATURE",
+      "answer": "TREE",
+      "path": "assets/images/categories/nature/tree.webp"
+    },
+    {
+      "id": "nature:valley",
+      "category_id": "NATURE",
+      "answer": "VALLEY",
+      "path": "assets/images/categories/nature/valley.webp"
+    },
+    {
+      "id": "nature:vine",
+      "category_id": "NATURE",
+      "answer": "VINE",
+      "path": "assets/images/categories/nature/vine.webp"
+    },
+    {
+      "id": "nature:volcano",
+      "category_id": "NATURE",
+      "answer": "VOLCANO",
+      "path": "assets/images/categories/nature/volcano.webp"
+    },
+    {
+      "id": "nature:waterfall",
+      "category_id": "NATURE",
+      "answer": "WATERFALL",
+      "path": "assets/images/categories/nature/waterfall.webp"
+    },
+    {
+      "id": "nature:worm",
+      "category_id": "NATURE",
+      "answer": "WORM",
+      "path": "assets/images/categories/nature/worm.webp"
+    },
+    {
+      "id": "objects:balloon",
+      "category_id": "OBJECTS",
+      "answer": "BALLOON",
+      "path": "assets/images/categories/objects/balloon.webp"
+    },
+    {
+      "id": "objects:bed",
+      "category_id": "OBJECTS",
+      "answer": "BED",
+      "path": "assets/images/categories/objects/bed.webp"
+    },
+    {
+      "id": "objects:binoculars",
+      "category_id": "OBJECTS",
+      "answer": "BINOCULARS",
+      "path": "assets/images/categories/objects/binoculars.webp"
+    },
+    {
+      "id": "objects:book",
+      "category_id": "OBJECTS",
+      "answer": "BOOK",
+      "path": "assets/images/categories/objects/book.webp"
+    },
+    {
+      "id": "objects:bowl",
+      "category_id": "OBJECTS",
+      "answer": "BOWL",
+      "path": "assets/images/categories/objects/bowl.webp"
+    },
+    {
+      "id": "objects:broom",
+      "category_id": "OBJECTS",
+      "answer": "BROOM",
+      "path": "assets/images/categories/objects/broom.webp"
+    },
+    {
+      "id": "objects:bucket",
+      "category_id": "OBJECTS",
+      "answer": "BUCKET",
+      "path": "assets/images/categories/objects/bucket.webp"
+    },
+    {
+      "id": "objects:calculator",
+      "category_id": "OBJECTS",
+      "answer": "CALCULATOR",
+      "path": "assets/images/categories/objects/calculator.webp"
+    },
+    {
+      "id": "objects:calendar",
+      "category_id": "OBJECTS",
+      "answer": "CALENDAR",
+      "path": "assets/images/categories/objects/calendar.webp"
+    },
+    {
+      "id": "objects:camera",
+      "category_id": "OBJECTS",
+      "answer": "CAMERA",
+      "path": "assets/images/categories/objects/camera.webp"
+    },
+    {
+      "id": "objects:candle",
+      "category_id": "OBJECTS",
+      "answer": "CANDLE",
+      "path": "assets/images/categories/objects/candle.webp"
+    },
+    {
+      "id": "objects:chair",
+      "category_id": "OBJECTS",
+      "answer": "CHAIR",
+      "path": "assets/images/categories/objects/chair.webp"
+    },
+    {
+      "id": "objects:clipboard",
+      "category_id": "OBJECTS",
+      "answer": "CLIPBOARD",
+      "path": "assets/images/categories/objects/clipboard.webp"
+    },
+    {
+      "id": "objects:clock",
+      "category_id": "OBJECTS",
+      "answer": "CLOCK",
+      "path": "assets/images/categories/objects/clock.webp"
+    },
+    {
+      "id": "objects:colander",
+      "category_id": "OBJECTS",
+      "answer": "COLANDER",
+      "path": "assets/images/categories/objects/colander.webp"
+    },
+    {
+      "id": "objects:comb",
+      "category_id": "OBJECTS",
+      "answer": "COMB",
+      "path": "assets/images/categories/objects/comb.webp"
+    },
+    {
+      "id": "objects:compass",
+      "category_id": "OBJECTS",
+      "answer": "COMPASS",
+      "path": "assets/images/categories/objects/compass.webp"
+    },
+    {
+      "id": "objects:corkscrew",
+      "category_id": "OBJECTS",
+      "answer": "CORKSCREW",
+      "path": "assets/images/categories/objects/corkscrew.webp"
+    },
+    {
+      "id": "objects:crayon",
+      "category_id": "OBJECTS",
+      "answer": "CRAYON",
+      "path": "assets/images/categories/objects/crayon.webp"
+    },
+    {
+      "id": "objects:curtain",
+      "category_id": "OBJECTS",
+      "answer": "CURTAIN",
+      "path": "assets/images/categories/objects/curtain.webp"
+    },
+    {
+      "id": "objects:cushion",
+      "category_id": "OBJECTS",
+      "answer": "CUSHION",
+      "path": "assets/images/categories/objects/cushion.webp"
+    },
+    {
+      "id": "objects:dice",
+      "category_id": "OBJECTS",
+      "answer": "DICE",
+      "path": "assets/images/categories/objects/dice.webp"
+    },
+    {
+      "id": "objects:domino",
+      "category_id": "OBJECTS",
+      "answer": "DOMINO",
+      "path": "assets/images/categories/objects/domino.webp"
+    },
+    {
+      "id": "objects:doormat",
+      "category_id": "OBJECTS",
+      "answer": "DOORMAT",
+      "path": "assets/images/categories/objects/doormat.webp"
+    },
+    {
+      "id": "objects:duster",
+      "category_id": "OBJECTS",
+      "answer": "DUSTER",
+      "path": "assets/images/categories/objects/duster.webp"
+    },
+    {
+      "id": "objects:dustpan",
+      "category_id": "OBJECTS",
+      "answer": "DUSTPAN",
+      "path": "assets/images/categories/objects/dustpan.webp"
+    },
+    {
+      "id": "objects:egg-cup",
+      "category_id": "OBJECTS",
+      "answer": "EGG CUP",
+      "path": "assets/images/categories/objects/egg-cup.webp"
+    },
+    {
+      "id": "objects:envelope",
+      "category_id": "OBJECTS",
+      "answer": "ENVELOPE",
+      "path": "assets/images/categories/objects/envelope.webp"
+    },
+    {
+      "id": "objects:fork",
+      "category_id": "OBJECTS",
+      "answer": "FORK",
+      "path": "assets/images/categories/objects/fork.webp"
+    },
+    {
+      "id": "objects:funnel",
+      "category_id": "OBJECTS",
+      "answer": "FUNNEL",
+      "path": "assets/images/categories/objects/funnel.webp"
+    },
+    {
+      "id": "objects:glue-stick",
+      "category_id": "OBJECTS",
+      "answer": "GLUE STICK",
+      "path": "assets/images/categories/objects/glue-stick.webp"
+    },
+    {
+      "id": "objects:grater",
+      "category_id": "OBJECTS",
+      "answer": "GRATER",
+      "path": "assets/images/categories/objects/grater.webp"
+    },
+    {
+      "id": "objects:hairdryer",
+      "category_id": "OBJECTS",
+      "answer": "HAIRDRYER",
+      "path": "assets/images/categories/objects/hairdryer.webp"
+    },
+    {
+      "id": "objects:hammock",
+      "category_id": "OBJECTS",
+      "answer": "HAMMOCK",
+      "path": "assets/images/categories/objects/hammock.webp"
+    },
+    {
+      "id": "objects:hanger",
+      "category_id": "OBJECTS",
+      "answer": "HANGER",
+      "path": "assets/images/categories/objects/hanger.webp"
+    },
+    {
+      "id": "objects:headphones",
+      "category_id": "OBJECTS",
+      "answer": "HEADPHONES",
+      "path": "assets/images/categories/objects/headphones.webp"
+    },
+    {
+      "id": "objects:iron",
+      "category_id": "OBJECTS",
+      "answer": "IRON",
+      "path": "assets/images/categories/objects/iron.webp"
+    },
+    {
+      "id": "objects:jigsaw",
+      "category_id": "OBJECTS",
+      "answer": "JIGSAW",
+      "path": "assets/images/categories/objects/jigsaw.webp"
+    },
+    {
+      "id": "objects:jug",
+      "category_id": "OBJECTS",
+      "answer": "JUG",
+      "path": "assets/images/categories/objects/jug.webp"
+    },
+    {
+      "id": "objects:kettle",
+      "category_id": "OBJECTS",
+      "answer": "KETTLE",
+      "path": "assets/images/categories/objects/kettle.webp"
+    },
+    {
+      "id": "objects:key",
+      "category_id": "OBJECTS",
+      "answer": "KEY",
+      "path": "assets/images/categories/objects/key.webp"
+    },
+    {
+      "id": "objects:keyboard",
+      "category_id": "OBJECTS",
+      "answer": "KEYBOARD",
+      "path": "assets/images/categories/objects/keyboard.webp"
+    },
+    {
+      "id": "objects:kite",
+      "category_id": "OBJECTS",
+      "answer": "KITE",
+      "path": "assets/images/categories/objects/kite.webp"
+    },
+    {
+      "id": "objects:ladle",
+      "category_id": "OBJECTS",
+      "answer": "LADLE",
+      "path": "assets/images/categories/objects/ladle.webp"
+    },
+    {
+      "id": "objects:lamp",
+      "category_id": "OBJECTS",
+      "answer": "LAMP",
+      "path": "assets/images/categories/objects/lamp.webp"
+    },
+    {
+      "id": "objects:laptop",
+      "category_id": "OBJECTS",
+      "answer": "LAPTOP",
+      "path": "assets/images/categories/objects/laptop.webp"
+    },
+    {
+      "id": "objects:microphone",
+      "category_id": "OBJECTS",
+      "answer": "MICROPHONE",
+      "path": "assets/images/categories/objects/microphone.webp"
+    },
+    {
+      "id": "objects:mirror",
+      "category_id": "OBJECTS",
+      "answer": "MIRROR",
+      "path": "assets/images/categories/objects/mirror.webp"
+    },
+    {
+      "id": "objects:mop",
+      "category_id": "OBJECTS",
+      "answer": "MOP",
+      "path": "assets/images/categories/objects/mop.webp"
+    },
+    {
+      "id": "objects:mouse",
+      "category_id": "OBJECTS",
+      "answer": "MOUSE",
+      "path": "assets/images/categories/objects/mouse.webp"
+    },
+    {
+      "id": "objects:mug",
+      "category_id": "OBJECTS",
+      "answer": "MUG",
+      "path": "assets/images/categories/objects/mug.webp"
+    },
+    {
+      "id": "objects:nail-clippers",
+      "category_id": "OBJECTS",
+      "answer": "NAIL CLIPPERS",
+      "path": "assets/images/categories/objects/nail-clippers.webp"
+    },
+    {
+      "id": "objects:padlock",
+      "category_id": "OBJECTS",
+      "answer": "PADLOCK",
+      "path": "assets/images/categories/objects/padlock.webp"
+    },
+    {
+      "id": "objects:paintbrush",
+      "category_id": "OBJECTS",
+      "answer": "PAINTBRUSH",
+      "path": "assets/images/categories/objects/paintbrush.webp"
+    },
+    {
+      "id": "objects:paperclip",
+      "category_id": "OBJECTS",
+      "answer": "PAPERCLIP",
+      "path": "assets/images/categories/objects/paperclip.webp"
+    },
+    {
+      "id": "objects:peeler",
+      "category_id": "OBJECTS",
+      "answer": "PEELER",
+      "path": "assets/images/categories/objects/peeler.webp"
+    },
+    {
+      "id": "objects:peg",
+      "category_id": "OBJECTS",
+      "answer": "PEG",
+      "path": "assets/images/categories/objects/peg.webp"
+    },
+    {
+      "id": "objects:pen",
+      "category_id": "OBJECTS",
+      "answer": "PEN",
+      "path": "assets/images/categories/objects/pen.webp"
+    },
+    {
+      "id": "objects:pencil",
+      "category_id": "OBJECTS",
+      "answer": "PENCIL",
+      "path": "assets/images/categories/objects/pencil.webp"
+    },
+    {
+      "id": "objects:picnic-basket",
+      "category_id": "OBJECTS",
+      "answer": "PICNIC BASKET",
+      "path": "assets/images/categories/objects/picnic-basket.webp"
+    },
+    {
+      "id": "objects:pillow",
+      "category_id": "OBJECTS",
+      "answer": "PILLOW",
+      "path": "assets/images/categories/objects/pillow.webp"
+    },
+    {
+      "id": "objects:plant-pot",
+      "category_id": "OBJECTS",
+      "answer": "PLANT POT",
+      "path": "assets/images/categories/objects/plant-pot.webp"
+    },
+    {
+      "id": "objects:plate",
+      "category_id": "OBJECTS",
+      "answer": "PLATE",
+      "path": "assets/images/categories/objects/plate.webp"
+    },
+    {
+      "id": "objects:plunger",
+      "category_id": "OBJECTS",
+      "answer": "PLUNGER",
+      "path": "assets/images/categories/objects/plunger.webp"
+    },
+    {
+      "id": "objects:radio",
+      "category_id": "OBJECTS",
+      "answer": "RADIO",
+      "path": "assets/images/categories/objects/radio.webp"
+    },
+    {
+      "id": "objects:razor",
+      "category_id": "OBJECTS",
+      "answer": "RAZOR",
+      "path": "assets/images/categories/objects/razor.webp"
+    },
+    {
+      "id": "objects:rolling-pin",
+      "category_id": "OBJECTS",
+      "answer": "ROLLING PIN",
+      "path": "assets/images/categories/objects/rolling-pin.webp"
+    },
+    {
+      "id": "objects:rubber-band",
+      "category_id": "OBJECTS",
+      "answer": "RUBBER BAND",
+      "path": "assets/images/categories/objects/rubber-band.webp"
+    },
+    {
+      "id": "objects:rug",
+      "category_id": "OBJECTS",
+      "answer": "RUG",
+      "path": "assets/images/categories/objects/rug.webp"
+    },
+    {
+      "id": "objects:ruler",
+      "category_id": "OBJECTS",
+      "answer": "RULER",
+      "path": "assets/images/categories/objects/ruler.webp"
+    },
+    {
+      "id": "objects:scissors",
+      "category_id": "OBJECTS",
+      "answer": "SCISSORS",
+      "path": "assets/images/categories/objects/scissors.webp"
+    },
+    {
+      "id": "objects:sharpener",
+      "category_id": "OBJECTS",
+      "answer": "SHARPENER",
+      "path": "assets/images/categories/objects/sharpener.webp"
+    },
+    {
+      "id": "objects:sieve",
+      "category_id": "OBJECTS",
+      "answer": "SIEVE",
+      "path": "assets/images/categories/objects/sieve.webp"
+    },
+    {
+      "id": "objects:soap",
+      "category_id": "OBJECTS",
+      "answer": "SOAP",
+      "path": "assets/images/categories/objects/soap.webp"
+    },
+    {
+      "id": "objects:sofa",
+      "category_id": "OBJECTS",
+      "answer": "SOFA",
+      "path": "assets/images/categories/objects/sofa.webp"
+    },
+    {
+      "id": "objects:spinning-top",
+      "category_id": "OBJECTS",
+      "answer": "SPINNING TOP",
+      "path": "assets/images/categories/objects/spinning-top.webp"
+    },
+    {
+      "id": "objects:sponge",
+      "category_id": "OBJECTS",
+      "answer": "SPONGE",
+      "path": "assets/images/categories/objects/sponge.webp"
+    },
+    {
+      "id": "objects:spoon",
+      "category_id": "OBJECTS",
+      "answer": "SPOON",
+      "path": "assets/images/categories/objects/spoon.webp"
+    },
+    {
+      "id": "objects:stamp",
+      "category_id": "OBJECTS",
+      "answer": "STAMP",
+      "path": "assets/images/categories/objects/stamp.webp"
+    },
+    {
+      "id": "objects:stapler",
+      "category_id": "OBJECTS",
+      "answer": "STAPLER",
+      "path": "assets/images/categories/objects/stapler.webp"
+    },
+    {
+      "id": "objects:stool",
+      "category_id": "OBJECTS",
+      "answer": "STOOL",
+      "path": "assets/images/categories/objects/stool.webp"
+    },
+    {
+      "id": "objects:tablet",
+      "category_id": "OBJECTS",
+      "answer": "TABLET",
+      "path": "assets/images/categories/objects/tablet.webp"
+    },
+    {
+      "id": "objects:teapot",
+      "category_id": "OBJECTS",
+      "answer": "TEAPOT",
+      "path": "assets/images/categories/objects/teapot.webp"
+    },
+    {
+      "id": "objects:teddy-bear",
+      "category_id": "OBJECTS",
+      "answer": "TEDDY BEAR",
+      "path": "assets/images/categories/objects/teddy-bear.webp"
+    },
+    {
+      "id": "objects:telephone",
+      "category_id": "OBJECTS",
+      "answer": "TELEPHONE",
+      "path": "assets/images/categories/objects/telephone.webp"
+    },
+    {
+      "id": "objects:tent",
+      "category_id": "OBJECTS",
+      "answer": "TENT",
+      "path": "assets/images/categories/objects/tent.webp"
+    },
+    {
+      "id": "objects:toaster",
+      "category_id": "OBJECTS",
+      "answer": "TOASTER",
+      "path": "assets/images/categories/objects/toaster.webp"
+    },
+    {
+      "id": "objects:toilet-roll",
+      "category_id": "OBJECTS",
+      "answer": "TOILET ROLL",
+      "path": "assets/images/categories/objects/toilet-roll.webp"
+    },
+    {
+      "id": "objects:tongs",
+      "category_id": "OBJECTS",
+      "answer": "TONGS",
+      "path": "assets/images/categories/objects/tongs.webp"
+    },
+    {
+      "id": "objects:toothbrush",
+      "category_id": "OBJECTS",
+      "answer": "TOOTHBRUSH",
+      "path": "assets/images/categories/objects/toothbrush.webp"
+    },
+    {
+      "id": "objects:toothpaste",
+      "category_id": "OBJECTS",
+      "answer": "TOOTHPASTE",
+      "path": "assets/images/categories/objects/toothpaste.webp"
+    },
+    {
+      "id": "objects:torch",
+      "category_id": "OBJECTS",
+      "answer": "TORCH",
+      "path": "assets/images/categories/objects/torch.webp"
+    },
+    {
+      "id": "objects:towel",
+      "category_id": "OBJECTS",
+      "answer": "TOWEL",
+      "path": "assets/images/categories/objects/towel.webp"
+    },
+    {
+      "id": "objects:tweezers",
+      "category_id": "OBJECTS",
+      "answer": "TWEEZERS",
+      "path": "assets/images/categories/objects/tweezers.webp"
+    },
+    {
+      "id": "objects:umbrella",
+      "category_id": "OBJECTS",
+      "answer": "UMBRELLA",
+      "path": "assets/images/categories/objects/umbrella.webp"
+    },
+    {
+      "id": "objects:vase",
+      "category_id": "OBJECTS",
+      "answer": "VASE",
+      "path": "assets/images/categories/objects/vase.webp"
+    },
+    {
+      "id": "objects:washing-machine",
+      "category_id": "OBJECTS",
+      "answer": "WASHING MACHINE",
+      "path": "assets/images/categories/objects/washing-machine.webp"
+    },
+    {
+      "id": "objects:watering-can",
+      "category_id": "OBJECTS",
+      "answer": "WATERING CAN",
+      "path": "assets/images/categories/objects/watering-can.webp"
+    },
+    {
+      "id": "objects:whisk",
+      "category_id": "OBJECTS",
+      "answer": "WHISK",
+      "path": "assets/images/categories/objects/whisk.webp"
+    },
+    {
+      "id": "objects:yo-yo",
+      "category_id": "OBJECTS",
+      "answer": "YO-YO",
+      "path": "assets/images/categories/objects/yo-yo.webp"
+    },
+    {
+      "id": "plants:bamboo",
+      "category_id": "PLANTS",
+      "answer": "BAMBOO",
+      "path": "assets/images/categories/plants/bamboo.webp"
+    },
+    {
+      "id": "plants:cactus",
+      "category_id": "PLANTS",
+      "answer": "CACTUS",
+      "path": "assets/images/categories/plants/cactus.webp"
+    },
+    {
+      "id": "plants:daffodil",
+      "category_id": "PLANTS",
+      "answer": "DAFFODIL",
+      "path": "assets/images/categories/plants/daffodil.webp"
+    },
+    {
+      "id": "plants:dandelion",
+      "category_id": "PLANTS",
+      "answer": "DANDELION",
+      "path": "assets/images/categories/plants/dandelion.webp"
+    },
+    {
+      "id": "plants:fern",
+      "category_id": "PLANTS",
+      "answer": "FERN",
+      "path": "assets/images/categories/plants/fern.webp"
+    },
+    {
+      "id": "plants:orchid",
+      "category_id": "PLANTS",
+      "answer": "ORCHID",
+      "path": "assets/images/categories/plants/orchid.webp"
+    },
+    {
+      "id": "plants:rose",
+      "category_id": "PLANTS",
+      "answer": "ROSE",
+      "path": "assets/images/categories/plants/rose.webp"
+    },
+    {
+      "id": "plants:tulip",
+      "category_id": "PLANTS",
+      "answer": "TULIP",
+      "path": "assets/images/categories/plants/tulip.webp"
+    },
+    {
+      "id": "space:comet",
+      "category_id": "SPACE",
+      "answer": "COMET",
+      "path": "assets/images/categories/space/comet.webp"
+    },
+    {
+      "id": "space:eclipse",
+      "category_id": "SPACE",
+      "answer": "ECLIPSE",
+      "path": "assets/images/categories/space/eclipse.webp"
+    },
+    {
+      "id": "space:galaxy",
+      "category_id": "SPACE",
+      "answer": "GALAXY",
+      "path": "assets/images/categories/space/galaxy.webp"
+    },
+    {
+      "id": "space:jupiter",
+      "category_id": "SPACE",
+      "answer": "JUPITER",
+      "path": "assets/images/categories/space/jupiter.webp"
+    },
+    {
+      "id": "space:mars",
+      "category_id": "SPACE",
+      "answer": "MARS",
+      "path": "assets/images/categories/space/mars.webp"
+    },
+    {
+      "id": "space:moon",
+      "category_id": "SPACE",
+      "answer": "MOON",
+      "path": "assets/images/categories/space/moon.webp"
+    },
+    {
+      "id": "space:spaceshuttle",
+      "category_id": "SPACE",
+      "answer": "SPACESHUTTLE",
+      "path": "assets/images/categories/space/spaceshuttle.webp"
+    },
+    {
+      "id": "sport:archery",
+      "category_id": "SPORT",
+      "answer": "ARCHERY",
+      "path": "assets/images/categories/sport/archery.webp"
+    },
+    {
+      "id": "sport:badminton",
+      "category_id": "SPORT",
+      "answer": "BADMINTON",
+      "path": "assets/images/sport/badminton.webp"
+    },
+    {
+      "id": "sport:baseball",
+      "category_id": "SPORT",
+      "answer": "BASEBALL",
+      "path": "assets/images/categories/sport/baseball.webp"
+    },
+    {
+      "id": "sport:basketball",
+      "category_id": "SPORT",
+      "answer": "BASKETBALL",
+      "path": "assets/images/sport/basketball.webp"
+    },
+    {
+      "id": "sport:beach-volleyball",
+      "category_id": "SPORT",
+      "answer": "BEACH VOLLEYBALL",
+      "path": "assets/images/categories/sport/beach-volleyball.webp"
+    },
+    {
+      "id": "sport:bmx",
+      "category_id": "SPORT",
+      "answer": "BMX",
+      "path": "assets/images/categories/sport/bmx.webp"
+    },
+    {
+      "id": "sport:bowling",
+      "category_id": "SPORT",
+      "answer": "BOWLING",
+      "path": "assets/images/sport/bowling.webp"
+    },
+    {
+      "id": "sport:boxing",
+      "category_id": "SPORT",
+      "answer": "BOXING",
+      "path": "assets/images/sport/boxing.webp"
+    },
+    {
+      "id": "sport:breakdancing",
+      "category_id": "SPORT",
+      "answer": "BREAKDANCING",
+      "path": "assets/images/categories/sport/breakdancing.webp"
+    },
+    {
+      "id": "sport:canoeing",
+      "category_id": "SPORT",
+      "answer": "CANOEING",
+      "path": "assets/images/categories/sport/canoeing.webp"
+    },
+    {
+      "id": "sport:cheerleading",
+      "category_id": "SPORT",
+      "answer": "CHEERLEADING",
+      "path": "assets/images/categories/sport/cheerleading.webp"
+    },
+    {
+      "id": "sport:clay-shooting",
+      "category_id": "SPORT",
+      "answer": "CLAY SHOOTING",
+      "path": "assets/images/categories/sport/clay-shooting.webp"
+    },
+    {
+      "id": "sport:climbing",
+      "category_id": "SPORT",
+      "answer": "CLIMBING",
+      "path": "assets/images/categories/sport/climbing.webp"
+    },
+    {
+      "id": "sport:cricket",
+      "category_id": "SPORT",
+      "answer": "CRICKET",
+      "path": "assets/images/sport/cricket.webp"
+    },
+    {
+      "id": "sport:cross-country",
+      "category_id": "SPORT",
+      "answer": "CROSS COUNTRY",
+      "path": "assets/images/categories/sport/cross-country.webp"
+    },
+    {
+      "id": "sport:curling",
+      "category_id": "SPORT",
+      "answer": "CURLING",
+      "path": "assets/images/categories/sport/curling.webp"
+    },
+    {
+      "id": "sport:cycling",
+      "category_id": "SPORT",
+      "answer": "CYCLING",
+      "path": "assets/images/categories/sport/cycling.webp"
+    },
+    {
+      "id": "sport:darts",
+      "category_id": "SPORT",
+      "answer": "DARTS",
+      "path": "assets/images/categories/sport/darts.webp"
+    },
+    {
+      "id": "sport:disc-golf",
+      "category_id": "SPORT",
+      "answer": "DISC GOLF",
+      "path": "assets/images/categories/sport/disc-golf.webp"
+    },
+    {
+      "id": "sport:discus",
+      "category_id": "SPORT",
+      "answer": "DISCUS",
+      "path": "assets/images/categories/sport/discus.webp"
+    },
+    {
+      "id": "sport:diving",
+      "category_id": "SPORT",
+      "answer": "DIVING",
+      "path": "assets/images/categories/sport/diving.webp"
+    },
+    {
+      "id": "sport:dodgeball",
+      "category_id": "SPORT",
+      "answer": "DODGEBALL",
+      "path": "assets/images/categories/sport/dodgeball.webp"
+    },
+    {
+      "id": "sport:fencing",
+      "category_id": "SPORT",
+      "answer": "FENCING",
+      "path": "assets/images/categories/sport/fencing.webp"
+    },
+    {
+      "id": "sport:football",
+      "category_id": "SPORT",
+      "answer": "FOOTBALL",
+      "path": "assets/images/sport/football.webp"
+    },
+    {
+      "id": "sport:golf",
+      "category_id": "SPORT",
+      "answer": "GOLF",
+      "path": "assets/images/sport/golf.webp"
+    },
+    {
+      "id": "sport:gymnastics",
+      "category_id": "SPORT",
+      "answer": "GYMNASTICS",
+      "path": "assets/images/categories/sport/gymnastics.webp"
+    },
+    {
+      "id": "sport:handball",
+      "category_id": "SPORT",
+      "answer": "HANDBALL",
+      "path": "assets/images/categories/sport/handball.webp"
+    },
+    {
+      "id": "sport:high-jump",
+      "category_id": "SPORT",
+      "answer": "HIGH JUMP",
+      "path": "assets/images/categories/sport/high-jump.webp"
+    },
+    {
+      "id": "sport:hockey",
+      "category_id": "SPORT",
+      "answer": "HOCKEY",
+      "path": "assets/images/categories/sport/hockey.webp"
+    },
+    {
+      "id": "sport:horse-racing",
+      "category_id": "SPORT",
+      "answer": "HORSE RACING",
+      "path": "assets/images/categories/sport/horse-racing.webp"
+    },
+    {
+      "id": "sport:horse-riding",
+      "category_id": "SPORT",
+      "answer": "HORSE RIDING",
+      "path": "assets/images/categories/sport/horse-riding.webp"
+    },
+    {
+      "id": "sport:hurdles",
+      "category_id": "SPORT",
+      "answer": "HURDLES",
+      "path": "assets/images/categories/sport/hurdles.webp"
+    },
+    {
+      "id": "sport:ice-hockey",
+      "category_id": "SPORT",
+      "answer": "ICE HOCKEY",
+      "path": "assets/images/categories/sport/ice-hockey.webp"
+    },
+    {
+      "id": "sport:ice-skating",
+      "category_id": "SPORT",
+      "answer": "ICE SKATING",
+      "path": "assets/images/categories/sport/ice-skating.webp"
+    },
+    {
+      "id": "sport:javelin",
+      "category_id": "SPORT",
+      "answer": "JAVELIN",
+      "path": "assets/images/categories/sport/javelin.webp"
+    },
+    {
+      "id": "sport:judo",
+      "category_id": "SPORT",
+      "answer": "JUDO",
+      "path": "assets/images/categories/sport/judo.webp"
+    },
+    {
+      "id": "sport:karate",
+      "category_id": "SPORT",
+      "answer": "KARATE",
+      "path": "assets/images/categories/sport/karate.webp"
+    },
+    {
+      "id": "sport:kayaking",
+      "category_id": "SPORT",
+      "answer": "KAYAKING",
+      "path": "assets/images/categories/sport/kayaking.webp"
+    },
+    {
+      "id": "sport:kitesurfing",
+      "category_id": "SPORT",
+      "answer": "KITESURFING",
+      "path": "assets/images/categories/sport/kitesurfing.webp"
+    },
+    {
+      "id": "sport:lacrosse",
+      "category_id": "SPORT",
+      "answer": "LACROSSE",
+      "path": "assets/images/categories/sport/lacrosse.webp"
+    },
+    {
+      "id": "sport:lawn-bowls",
+      "category_id": "SPORT",
+      "answer": "LAWN BOWLS",
+      "path": "assets/images/categories/sport/lawn-bowls.webp"
+    },
+    {
+      "id": "sport:long-jump",
+      "category_id": "SPORT",
+      "answer": "LONG JUMP",
+      "path": "assets/images/categories/sport/long-jump.webp"
+    },
+    {
+      "id": "sport:marathon",
+      "category_id": "SPORT",
+      "answer": "MARATHON",
+      "path": "assets/images/categories/sport/marathon.webp"
+    },
+    {
+      "id": "sport:mountain-biking",
+      "category_id": "SPORT",
+      "answer": "MOUNTAIN BIKING",
+      "path": "assets/images/categories/sport/mountain-biking.webp"
+    },
+    {
+      "id": "sport:netball",
+      "category_id": "SPORT",
+      "answer": "NETBALL",
+      "path": "assets/images/categories/sport/netball.webp"
+    },
+    {
+      "id": "sport:padel",
+      "category_id": "SPORT",
+      "answer": "PADEL",
+      "path": "assets/images/categories/sport/padel.webp"
+    },
+    {
+      "id": "sport:parkour",
+      "category_id": "SPORT",
+      "answer": "PARKOUR",
+      "path": "assets/images/categories/sport/parkour.webp"
+    },
+    {
+      "id": "sport:pickleball",
+      "category_id": "SPORT",
+      "answer": "PICKLEBALL",
+      "path": "assets/images/categories/sport/pickleball.webp"
+    },
+    {
+      "id": "sport:pole-vault",
+      "category_id": "SPORT",
+      "answer": "POLE VAULT",
+      "path": "assets/images/categories/sport/pole-vault.webp"
+    },
+    {
+      "id": "sport:pool",
+      "category_id": "SPORT",
+      "answer": "POOL",
+      "path": "assets/images/categories/sport/pool.webp"
+    },
+    {
+      "id": "sport:rowing",
+      "category_id": "SPORT",
+      "answer": "ROWING",
+      "path": "assets/images/categories/sport/rowing.webp"
+    },
+    {
+      "id": "sport:rugby",
+      "category_id": "SPORT",
+      "answer": "RUGBY",
+      "path": "assets/images/sport/rugby.webp"
+    },
+    {
+      "id": "sport:sailing",
+      "category_id": "SPORT",
+      "answer": "SAILING",
+      "path": "assets/images/categories/sport/sailing.webp"
+    },
+    {
+      "id": "sport:shot-put",
+      "category_id": "SPORT",
+      "answer": "SHOT PUT",
+      "path": "assets/images/categories/sport/shot-put.webp"
+    },
+    {
+      "id": "sport:skateboard",
+      "category_id": "SPORT",
+      "answer": "SKATEBOARD",
+      "path": "assets/images/sport/skateboard.webp"
+    },
+    {
+      "id": "sport:skiing",
+      "category_id": "SPORT",
+      "answer": "SKIING",
+      "path": "assets/images/categories/sport/skiing.webp"
+    },
+    {
+      "id": "sport:snooker",
+      "category_id": "SPORT",
+      "answer": "SNOOKER",
+      "path": "assets/images/categories/sport/snooker.webp"
+    },
+    {
+      "id": "sport:snowboarding",
+      "category_id": "SPORT",
+      "answer": "SNOWBOARDING",
+      "path": "assets/images/categories/sport/snowboarding.webp"
+    },
+    {
+      "id": "sport:squash",
+      "category_id": "SPORT",
+      "answer": "SQUASH",
+      "path": "assets/images/categories/sport/squash.webp"
+    },
+    {
+      "id": "sport:sumo",
+      "category_id": "SPORT",
+      "answer": "SUMO",
+      "path": "assets/images/categories/sport/sumo.webp"
+    },
+    {
+      "id": "sport:surfing",
+      "category_id": "SPORT",
+      "answer": "SURFING",
+      "path": "assets/images/categories/sport/surfing.webp"
+    },
+    {
+      "id": "sport:swimming",
+      "category_id": "SPORT",
+      "answer": "SWIMMING",
+      "path": "assets/images/categories/sport/swimming.webp"
+    },
+    {
+      "id": "sport:table-tennis",
+      "category_id": "SPORT",
+      "answer": "TABLE TENNIS",
+      "path": "assets/images/categories/sport/table-tennis.webp"
+    },
+    {
+      "id": "sport:taekwondo",
+      "category_id": "SPORT",
+      "answer": "TAEKWONDO",
+      "path": "assets/images/categories/sport/taekwondo.webp"
+    },
+    {
+      "id": "sport:tennis",
+      "category_id": "SPORT",
+      "answer": "TENNIS",
+      "path": "assets/images/sport/tennis.webp"
+    },
+    {
+      "id": "sport:trampolining",
+      "category_id": "SPORT",
+      "answer": "TRAMPOLINING",
+      "path": "assets/images/categories/sport/trampolining.webp"
+    },
+    {
+      "id": "sport:triathlon",
+      "category_id": "SPORT",
+      "answer": "TRIATHLON",
+      "path": "assets/images/categories/sport/triathlon.webp"
+    },
+    {
+      "id": "sport:ultimate-frisbee",
+      "category_id": "SPORT",
+      "answer": "ULTIMATE FRISBEE",
+      "path": "assets/images/categories/sport/ultimate-frisbee.webp"
+    },
+    {
+      "id": "sport:volleyball",
+      "category_id": "SPORT",
+      "answer": "VOLLEYBALL",
+      "path": "assets/images/categories/sport/volleyball.webp"
+    },
+    {
+      "id": "sport:water-polo",
+      "category_id": "SPORT",
+      "answer": "WATER POLO",
+      "path": "assets/images/categories/sport/water-polo.webp"
+    },
+    {
+      "id": "sport:water-skiing",
+      "category_id": "SPORT",
+      "answer": "WATER SKIING",
+      "path": "assets/images/categories/sport/water-skiing.webp"
+    },
+    {
+      "id": "sport:weightlifting",
+      "category_id": "SPORT",
+      "answer": "WEIGHTLIFTING",
+      "path": "assets/images/categories/sport/weightlifting.webp"
+    },
+    {
+      "id": "sport:windsurfing",
+      "category_id": "SPORT",
+      "answer": "WINDSURFING",
+      "path": "assets/images/categories/sport/windsurfing.webp"
+    },
+    {
+      "id": "sport:wrestling",
+      "category_id": "SPORT",
+      "answer": "WRESTLING",
+      "path": "assets/images/categories/sport/wrestling.webp"
+    },
+    {
+      "id": "technology:3d-printer",
+      "category_id": "TECHNOLOGY",
+      "answer": "3DPRINTER",
+      "path": "assets/images/categories/technology/3d-printer.webp"
+    },
+    {
+      "id": "technology:action-camera",
+      "category_id": "TECHNOLOGY",
+      "answer": "ACTIONCAMERA",
+      "path": "assets/images/categories/technology/action-camera.webp"
+    },
+    {
+      "id": "technology:air-fryer",
+      "category_id": "TECHNOLOGY",
+      "answer": "AIRFRYER",
+      "path": "assets/images/categories/technology/air-fryer.webp"
+    },
+    {
+      "id": "technology:alarm-clock",
+      "category_id": "TECHNOLOGY",
+      "answer": "ALARMCLOCK",
+      "path": "assets/images/categories/technology/alarm-clock.webp"
+    },
+    {
+      "id": "technology:binoculars",
+      "category_id": "TECHNOLOGY",
+      "answer": "BINOCULARS",
+      "path": "assets/images/categories/technology/binoculars.webp"
+    },
+    {
+      "id": "technology:blu-ray-player",
+      "category_id": "TECHNOLOGY",
+      "answer": "BLURAYPLAYER",
+      "path": "assets/images/categories/technology/blu-ray-player.webp"
+    },
+    {
+      "id": "technology:calculator",
+      "category_id": "TECHNOLOGY",
+      "answer": "CALCULATOR",
+      "path": "assets/images/categories/technology/calculator.webp"
+    },
+    {
+      "id": "technology:camera",
+      "category_id": "TECHNOLOGY",
+      "answer": "CAMERA",
+      "path": "assets/images/categories/technology/camera.webp"
+    },
+    {
+      "id": "technology:cassette-player",
+      "category_id": "TECHNOLOGY",
+      "answer": "CASSETTEPLAYER",
+      "path": "assets/images/categories/technology/cassette-player.webp"
+    },
+    {
+      "id": "technology:cd-player",
+      "category_id": "TECHNOLOGY",
+      "answer": "CDPLAYER",
+      "path": "assets/images/categories/technology/cd-player.webp"
+    },
+    {
+      "id": "technology:charging-station",
+      "category_id": "TECHNOLOGY",
+      "answer": "CHARGINGSTATION",
+      "path": "assets/images/categories/technology/charging-station.webp"
+    },
+    {
+      "id": "technology:circuit-board",
+      "category_id": "TECHNOLOGY",
+      "answer": "CIRCUITBOARD",
+      "path": "assets/images/categories/technology/circuit-board.webp"
+    },
+    {
+      "id": "technology:dash-cam",
+      "category_id": "TECHNOLOGY",
+      "answer": "DASHCAM",
+      "path": "assets/images/categories/technology/dash-cam.webp"
+    },
+    {
+      "id": "technology:desktop-computer",
+      "category_id": "TECHNOLOGY",
+      "answer": "DESKTOPCOMPUTER",
+      "path": "assets/images/categories/technology/desktop-computer.webp"
+    },
+    {
+      "id": "technology:digital-clock",
+      "category_id": "TECHNOLOGY",
+      "answer": "DIGITALCLOCK",
+      "path": "assets/images/categories/technology/digital-clock.webp"
+    },
+    {
+      "id": "technology:digital-radio",
+      "category_id": "TECHNOLOGY",
+      "answer": "DIGITALRADIO",
+      "path": "assets/images/categories/technology/digital-radio.webp"
+    },
+    {
+      "id": "technology:digital-thermometer",
+      "category_id": "TECHNOLOGY",
+      "answer": "DIGITALTHERMOMETER",
+      "path": "assets/images/categories/technology/digital-thermometer.webp"
+    },
+    {
+      "id": "technology:dishwasher",
+      "category_id": "TECHNOLOGY",
+      "answer": "DISHWASHER",
+      "path": "assets/images/categories/technology/dishwasher.webp"
+    },
+    {
+      "id": "technology:drone",
+      "category_id": "TECHNOLOGY",
+      "answer": "DRONE",
+      "path": "assets/images/categories/technology/drone.webp"
+    },
+    {
+      "id": "technology:e-reader",
+      "category_id": "TECHNOLOGY",
+      "answer": "EREADER",
+      "path": "assets/images/categories/technology/e-reader.webp"
+    },
+    {
+      "id": "technology:earbuds",
+      "category_id": "TECHNOLOGY",
+      "answer": "EARBUDS",
+      "path": "assets/images/categories/technology/earbuds.webp"
+    },
+    {
+      "id": "technology:electric-car",
+      "category_id": "TECHNOLOGY",
+      "answer": "ELECTRICCAR",
+      "path": "assets/images/categories/technology/electric-car.webp"
+    },
+    {
+      "id": "technology:electric-kettle",
+      "category_id": "TECHNOLOGY",
+      "answer": "ELECTRICKETTLE",
+      "path": "assets/images/categories/technology/electric-kettle.webp"
+    },
+    {
+      "id": "technology:electric-shaver",
+      "category_id": "TECHNOLOGY",
+      "answer": "ELECTRICSHAVER",
+      "path": "assets/images/categories/technology/electric-shaver.webp"
+    },
+    {
+      "id": "technology:electric-toothbrush",
+      "category_id": "TECHNOLOGY",
+      "answer": "ELECTRICTOOTHBRUSH",
+      "path": "assets/images/categories/technology/electric-toothbrush.webp"
+    },
+    {
+      "id": "technology:external-hard-drive",
+      "category_id": "TECHNOLOGY",
+      "answer": "EXTERNALHARDDRIVE",
+      "path": "assets/images/categories/technology/external-hard-drive.webp"
+    },
+    {
+      "id": "technology:fax-machine",
+      "category_id": "TECHNOLOGY",
+      "answer": "FAXMACHINE",
+      "path": "assets/images/categories/technology/fax-machine.webp"
+    },
+    {
+      "id": "technology:film-camera",
+      "category_id": "TECHNOLOGY",
+      "answer": "FILMCAMERA",
+      "path": "assets/images/categories/technology/film-camera.webp"
+    },
+    {
+      "id": "technology:fitness-tracker",
+      "category_id": "TECHNOLOGY",
+      "answer": "FITNESSTRACKER",
+      "path": "assets/images/categories/technology/fitness-tracker.webp"
+    },
+    {
+      "id": "technology:floppy-disk",
+      "category_id": "TECHNOLOGY",
+      "answer": "FLOPPYDISK",
+      "path": "assets/images/categories/technology/floppy-disk.webp"
+    },
+    {
+      "id": "technology:fridge",
+      "category_id": "TECHNOLOGY",
+      "answer": "FRIDGE",
+      "path": "assets/images/categories/technology/fridge.webp"
+    },
+    {
+      "id": "technology:game-controller",
+      "category_id": "TECHNOLOGY",
+      "answer": "GAMECONTROLLER",
+      "path": "assets/images/categories/technology/game-controller.webp"
+    },
+    {
+      "id": "technology:games-console",
+      "category_id": "TECHNOLOGY",
+      "answer": "GAMESCONSOLE",
+      "path": "assets/images/categories/technology/games-console.webp"
+    },
+    {
+      "id": "technology:graphics-card",
+      "category_id": "TECHNOLOGY",
+      "answer": "GRAPHICSCARD",
+      "path": "assets/images/categories/technology/graphics-card.webp"
+    },
+    {
+      "id": "technology:hair-dryer",
+      "category_id": "TECHNOLOGY",
+      "answer": "HAIRDRYER",
+      "path": "assets/images/categories/technology/hair-dryer.webp"
+    },
+    {
+      "id": "technology:headphones",
+      "category_id": "TECHNOLOGY",
+      "answer": "HEADPHONES",
+      "path": "assets/images/categories/technology/headphones.webp"
+    },
+    {
+      "id": "technology:headset",
+      "category_id": "TECHNOLOGY",
+      "answer": "HEADSET",
+      "path": "assets/images/categories/technology/headset.webp"
+    },
+    {
+      "id": "technology:keyboard",
+      "category_id": "TECHNOLOGY",
+      "answer": "KEYBOARD",
+      "path": "assets/images/categories/technology/keyboard.webp"
+    },
+    {
+      "id": "technology:laptop",
+      "category_id": "TECHNOLOGY",
+      "answer": "LAPTOP",
+      "path": "assets/images/categories/technology/laptop.webp"
+    },
+    {
+      "id": "technology:memory-card",
+      "category_id": "TECHNOLOGY",
+      "answer": "MEMORYCARD",
+      "path": "assets/images/categories/technology/memory-card.webp"
+    },
+    {
+      "id": "technology:microchip",
+      "category_id": "TECHNOLOGY",
+      "answer": "MICROCHIP",
+      "path": "assets/images/categories/technology/microchip.webp"
+    },
+    {
+      "id": "technology:microphone",
+      "category_id": "TECHNOLOGY",
+      "answer": "MICROPHONE",
+      "path": "assets/images/categories/technology/microphone.webp"
+    },
+    {
+      "id": "technology:microwave",
+      "category_id": "TECHNOLOGY",
+      "answer": "MICROWAVE",
+      "path": "assets/images/categories/technology/microwave.webp"
+    },
+    {
+      "id": "technology:monitor",
+      "category_id": "TECHNOLOGY",
+      "answer": "MONITOR",
+      "path": "assets/images/categories/technology/monitor.webp"
+    },
+    {
+      "id": "technology:motherboard",
+      "category_id": "TECHNOLOGY",
+      "answer": "MOTHERBOARD",
+      "path": "assets/images/categories/technology/motherboard.webp"
+    },
+    {
+      "id": "technology:mouse",
+      "category_id": "TECHNOLOGY",
+      "answer": "MOUSE",
+      "path": "assets/images/categories/technology/mouse.webp"
+    },
+    {
+      "id": "technology:mp3-player",
+      "category_id": "TECHNOLOGY",
+      "answer": "MP3PLAYER",
+      "path": "assets/images/categories/technology/mp3-player.webp"
+    },
+    {
+      "id": "technology:network-switch",
+      "category_id": "TECHNOLOGY",
+      "answer": "NETWORKSWITCH",
+      "path": "assets/images/categories/technology/network-switch.webp"
+    },
+    {
+      "id": "technology:pager",
+      "category_id": "TECHNOLOGY",
+      "answer": "PAGER",
+      "path": "assets/images/categories/technology/pager.webp"
+    },
+    {
+      "id": "technology:polaroid-camera",
+      "category_id": "TECHNOLOGY",
+      "answer": "POLAROIDCAMERA",
+      "path": "assets/images/categories/technology/polaroid-camera.webp"
+    },
+    {
+      "id": "technology:printer",
+      "category_id": "TECHNOLOGY",
+      "answer": "PRINTER",
+      "path": "assets/images/categories/technology/printer.webp"
+    },
+    {
+      "id": "technology:projector",
+      "category_id": "TECHNOLOGY",
+      "answer": "PROJECTOR",
+      "path": "assets/images/categories/technology/projector.webp"
+    },
+    {
+      "id": "technology:remote-control",
+      "category_id": "TECHNOLOGY",
+      "answer": "REMOTECONTROL",
+      "path": "assets/images/categories/technology/remote-control.webp"
+    },
+    {
+      "id": "technology:robot",
+      "category_id": "TECHNOLOGY",
+      "answer": "ROBOT",
+      "path": "assets/images/categories/technology/robot.webp"
+    },
+    {
+      "id": "technology:robot-vacuum",
+      "category_id": "TECHNOLOGY",
+      "answer": "ROBOTVACUUM",
+      "path": "assets/images/categories/technology/robot-vacuum.webp"
+    },
+    {
+      "id": "technology:rocket",
+      "category_id": "TECHNOLOGY",
+      "answer": "ROCKET",
+      "path": "assets/images/categories/technology/rocket.webp"
+    },
+    {
+      "id": "technology:router",
+      "category_id": "TECHNOLOGY",
+      "answer": "ROUTER",
+      "path": "assets/images/categories/technology/router.webp"
+    },
+    {
+      "id": "technology:sat-nav",
+      "category_id": "TECHNOLOGY",
+      "answer": "SATNAV",
+      "path": "assets/images/categories/technology/sat-nav.webp"
+    },
+    {
+      "id": "technology:satellite",
+      "category_id": "TECHNOLOGY",
+      "answer": "SATELLITE",
+      "path": "assets/images/categories/technology/satellite.webp"
+    },
+    {
+      "id": "technology:scanner",
+      "category_id": "TECHNOLOGY",
+      "answer": "SCANNER",
+      "path": "assets/images/categories/technology/scanner.webp"
+    },
+    {
+      "id": "technology:smart-doorbell",
+      "category_id": "TECHNOLOGY",
+      "answer": "SMARTDOORBELL",
+      "path": "assets/images/categories/technology/smart-doorbell.webp"
+    },
+    {
+      "id": "technology:smart-light-bulb",
+      "category_id": "TECHNOLOGY",
+      "answer": "SMARTLIGHTBULB",
+      "path": "assets/images/categories/technology/smart-light-bulb.webp"
+    },
+    {
+      "id": "technology:smartphone",
+      "category_id": "TECHNOLOGY",
+      "answer": "SMARTPHONE",
+      "path": "assets/images/categories/technology/smartphone.webp"
+    },
+    {
+      "id": "technology:smartwatch",
+      "category_id": "TECHNOLOGY",
+      "answer": "SMARTWATCH",
+      "path": "assets/images/categories/technology/smartwatch.webp"
+    },
+    {
+      "id": "technology:solar-panel",
+      "category_id": "TECHNOLOGY",
+      "answer": "SOLARPANEL",
+      "path": "assets/images/categories/technology/solar-panel.webp"
+    },
+    {
+      "id": "technology:speaker",
+      "category_id": "TECHNOLOGY",
+      "answer": "SPEAKER",
+      "path": "assets/images/categories/technology/speaker.webp"
+    },
+    {
+      "id": "technology:ssd",
+      "category_id": "TECHNOLOGY",
+      "answer": "SSD",
+      "path": "assets/images/categories/technology/ssd.webp"
+    },
+    {
+      "id": "technology:tablet",
+      "category_id": "TECHNOLOGY",
+      "answer": "TABLET",
+      "path": "assets/images/categories/technology/tablet.webp"
+    },
+    {
+      "id": "technology:telescope",
+      "category_id": "TECHNOLOGY",
+      "answer": "TELESCOPE",
+      "path": "assets/images/categories/technology/telescope.webp"
+    },
+    {
+      "id": "technology:television",
+      "category_id": "TECHNOLOGY",
+      "answer": "TELEVISION",
+      "path": "assets/images/categories/technology/television.webp"
+    },
+    {
+      "id": "technology:toaster",
+      "category_id": "TECHNOLOGY",
+      "answer": "TOASTER",
+      "path": "assets/images/categories/technology/toaster.webp"
+    },
+    {
+      "id": "technology:traffic-light",
+      "category_id": "TECHNOLOGY",
+      "answer": "TRAFFICLIGHT",
+      "path": "assets/images/categories/technology/traffic-light.webp"
+    },
+    {
+      "id": "technology:typewriter",
+      "category_id": "TECHNOLOGY",
+      "answer": "TYPEWRITER",
+      "path": "assets/images/categories/technology/typewriter.webp"
+    },
+    {
+      "id": "technology:usb-stick",
+      "category_id": "TECHNOLOGY",
+      "answer": "USBSTICK",
+      "path": "assets/images/categories/technology/usb-stick.webp"
+    },
+    {
+      "id": "technology:vhs-player",
+      "category_id": "TECHNOLOGY",
+      "answer": "VHSPLAYER",
+      "path": "assets/images/categories/technology/vhs-player.webp"
+    },
+    {
+      "id": "technology:vr-headset",
+      "category_id": "TECHNOLOGY",
+      "answer": "VRHEADSET",
+      "path": "assets/images/categories/technology/vr-headset.webp"
+    },
+    {
+      "id": "technology:walkie-talkie",
+      "category_id": "TECHNOLOGY",
+      "answer": "WALKIETALKIE",
+      "path": "assets/images/categories/technology/walkie-talkie.webp"
+    },
+    {
+      "id": "technology:washing-machine",
+      "category_id": "TECHNOLOGY",
+      "answer": "WASHINGMACHINE",
+      "path": "assets/images/categories/technology/washing-machine.webp"
+    },
+    {
+      "id": "technology:webcam",
+      "category_id": "TECHNOLOGY",
+      "answer": "WEBCAM",
+      "path": "assets/images/categories/technology/webcam.webp"
+    },
+    {
+      "id": "technology:wind-turbine",
+      "category_id": "TECHNOLOGY",
+      "answer": "WINDTURBINE",
+      "path": "assets/images/categories/technology/wind-turbine.webp"
+    },
+    {
+      "id": "tools:axe",
+      "category_id": "TOOLS",
+      "answer": "AXE",
+      "path": "assets/images/categories/tools/axe.webp"
+    },
+    {
+      "id": "tools:handsaw",
+      "category_id": "TOOLS",
+      "answer": "HANDSAW",
+      "path": "assets/images/categories/tools/handsaw.webp"
+    },
+    {
+      "id": "tools:ladder",
+      "category_id": "TOOLS",
+      "answer": "LADDER",
+      "path": "assets/images/categories/tools/ladder.webp"
+    },
+    {
+      "id": "tools:screwdriver",
+      "category_id": "TOOLS",
+      "answer": "SCREWDRIVER",
+      "path": "assets/images/categories/tools/screwdriver.webp"
+    },
+    {
+      "id": "tools:shovel",
+      "category_id": "TOOLS",
+      "answer": "SHOVEL",
+      "path": "assets/images/categories/tools/shovel.webp"
+    },
+    {
+      "id": "tools:spanner",
+      "category_id": "TOOLS",
+      "answer": "SPANNER",
+      "path": "assets/images/categories/tools/spanner.webp"
+    },
+    {
+      "id": "transport:bicycle",
+      "category_id": "TRANSPORT",
+      "answer": "BICYCLE",
+      "path": "assets/images/categories/transport/bicycle.webp"
+    },
+    {
+      "id": "transport:motorcycle",
+      "category_id": "TRANSPORT",
+      "answer": "MOTORCYCLE",
+      "path": "assets/images/categories/transport/motorcycle.webp"
+    },
+    {
+      "id": "transport:submarine",
+      "category_id": "TRANSPORT",
+      "answer": "SUBMARINE",
+      "path": "assets/images/categories/transport/submarine.webp"
+    },
+    {
+      "id": "transport:tractor",
+      "category_id": "TRANSPORT",
+      "answer": "TRACTOR",
+      "path": "assets/images/categories/transport/tractor.webp"
+    },
+    {
+      "id": "transport:train",
+      "category_id": "TRANSPORT",
+      "answer": "TRAIN",
+      "path": "assets/images/categories/transport/train.webp"
+    },
+    {
+      "id": "transport:tram",
+      "category_id": "TRANSPORT",
+      "answer": "TRAM",
+      "path": "assets/images/categories/transport/tram.webp"
+    }
+  ]
+}
