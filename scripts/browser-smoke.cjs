@@ -92,7 +92,23 @@ async function run() {
       await offline.goto(url, {waitUntil:'domcontentloaded'});
       await offline.locator('#categoryOptions [data-category="FOOD"]').waitFor({state:'visible'});
       await offline.locator('#categoryOptions [data-category="FOOD"]').click();
+      // Lose mobile connectivity after loading the app, before the pictures.
+      // Routes block the picture requests themselves, not app scripts.
+      let blockPictures=true, failedPictures=0;
+      await offline.route('**/assets/images/**', route => {
+        if (blockPictures && route.request().resourceType()==='image') {
+          failedPictures++; return route.abort('internetdisconnected');
+        }
+        return route.continue();
+      });
       await offline.locator('[data-difficulty="easy"]').click();
+      await offline.waitForFunction(()=>document.getElementById('matchLoadingStatus').textContent.includes('retrying'),null,{timeout:10000});
+      assert.ok(failedPictures>=1);
+      const frozen=await offline.locator('.qt.active span').textContent();
+      await offline.waitForTimeout(1200);
+      assert.equal(await offline.locator('.qt.active span').textContent(),frozen,'timer stays paused during signal loss');
+      assert.equal(await offline.evaluate(()=>intro),true);
+      blockPictures=false;
       await offline.waitForFunction(()=>document.querySelectorAll('#grid .tile').length===49);
       await offline.waitForFunction(()=>!document.getElementById('intro').classList.contains('show') && intro === false && !ended, null, {timeout:20000});
       assert.equal(await offline.locator('#myscore').textContent(),'0');

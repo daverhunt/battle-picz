@@ -201,7 +201,7 @@
           roundResults,
           currentResult: advanced ? null : currentResult,
           elapsedMs:
-            advanced ? 0 : pauseStarted !== null ? Math.max(0, pauseStarted - start) : intro ? 0 : Math.max(0, performance.now() - start),
+            advanced ? 0 : pauseStarted !== null ? Math.max(0, pauseStarted - start) : intro ? (picturePendingElapsed ?? 0) : Math.max(0, performance.now() - start),
         };
       }
       function saveProgress() {
@@ -649,22 +649,37 @@
         p.classList.remove("fallback");
         $("pictureSubject").textContent = q().pic;
         img.alt = "Hidden picture";
+        img.style.visibility = "hidden";
         const entry = roundPictures[qi];
         const version = pictureLoadVersion;
-        const ready = await window.BattlePiczImages.waitForPicture(entry);
-        if (version !== pictureLoadVersion) return;
-        p.classList.toggle("fallback", !ready);
-        if (ready) {
+        const ready = await window.BattlePiczImages.ensurePicture(entry, {
+          signal: pictureLoadController.signal,
+          onStatus(status) {
+            if (version !== pictureLoadVersion) return;
+            const message = status === "offline"
+              ? "Connection lost — reconnecting…" : "Picture unavailable — retrying…";
+            $("msg").textContent = message;
+            window.picRivalsPictureLoading?.(message);
+          },
+        });
+        if (!ready || version !== pictureLoadVersion) return false;
+        {
           // Reuse the downloaded, decoded image rather than starting another load.
           entry.image.id = "pictureImage";
           entry.image.alt = "Hidden picture";
+          entry.image.style.visibility = "";
           img.replaceWith(entry.image);
         }
+        return true;
       }
 
       let pictureLoadVersion = 0;
+      let pictureLoadController = null, picturePendingElapsed = null;
       async function startQ(saved) {
         const loadVersion = ++pictureLoadVersion;
+        pictureLoadController?.abort();
+        pictureLoadController = new AbortController();
+        picturePendingElapsed = Math.max(0, Number(saved?.elapsedMs) || 0);
         clearTimeout(powerHintTimer);
         document.querySelector(".powers").classList.remove("reveal-limit-hint");
         document.querySelector(".board").classList.remove("slide-out", "slide-in");
@@ -721,10 +736,13 @@
         });
         ans();
         $("msg").textContent = "LOADING PICTURE…";
-        await pictureReady;
-        // Allow the grid and loaded picture (or emoji fallback) to paint first.
+        window.picRivalsPictureLoading?.("Loading picture…");
+        const ready = await pictureReady;
+        if (ready === false || loadVersion !== pictureLoadVersion) return;
+        // Allow the decoded image and grid to paint before starting the timer.
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         if (loadVersion !== pictureLoadVersion) return;
+        picturePendingElapsed = null;
         window.picRivalsRevealMatchScreen?.();
         $("msg").textContent = "REVEAL TILES THEN SPELL THE ANSWER · HOLD DEL TO CLEAR";
         start = performance.now() - Math.max(0, Number(saved?.elapsedMs) || 0);
