@@ -1,0 +1,5 @@
+# Everyday Objects artwork quality pass — 29 November 2026
+
+All 100 current Objects images were exported from the repository and inspected against the original audit. Six urgent replacements had already shipped in PR #32. This release corrects 45 additional visible inset rectangles/background seams by feathering the existing backgrounds, preserving the original subject placement and canvas size. Before/after contact sheets were visually reviewed at 180px board size. No images were upscaled or regenerated. The remaining 55 files (including the six earlier replacements) are unchanged.
+
+The branch-only repair run 46288808477 checked every original and corrected Git blob hash against the inspected files, verified 45 changes, and decoded all 100 384×384 WebP files. All replacements are below 100 KiB. Existing IDs, answers, paths, category count and gameplay code are unchanged. This is a visual correction pass, not a claim that future issues cannot be found. The temporary export/repair workflow is not included in the production release.
