@@ -119,3 +119,15 @@ test('approved original icon variants are exact, verified PNG assets', () => {
  const sw = fs.readFileSync('sw.js','utf8');
   assert.ok(sw.includes('app-icon-512.png?v=approved-original-4'));
 });
+
+test('approved user-uploaded icon paths are current across PWA and notifications',()=>{
+ const html=fs.readFileSync('index.html','utf8');
+ const manifest=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));
+ const worker=fs.readFileSync('sw.js','utf8');
+ assert.match(html,/app-icon-192\.png\?v=user-uploaded-final-5/);
+ assert.match(html,/manifest\.webmanifest\?v=user-uploaded-final-5/);
+ assert.equal(manifest.icons.length,2);
+ assert.ok(manifest.icons.every(i=>i.src.includes('user-uploaded-final-5')));
+ assert.match(worker,/app-icon-512\.png\?v=user-uploaded-final-5/);
+ assert.match(worker,/app-icon-192\.png\?v=user-uploaded-final-5/);
+});
