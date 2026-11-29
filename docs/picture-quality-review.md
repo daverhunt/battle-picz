@@ -4,7 +4,7 @@ Catalogue snapshot: 29 November 2026, 591 active database records. The snapshot 
 
 All 100 Objects were visually inspected on 29 November. Six urgently need replacements: toothbrush, toothpaste, soap, ruler, towel, watering can. Many additional Objects have inset rectangle/background seams, requiring separate correction; preserve intentional offset and partial compositions. Do not mark an image as approved solely because the automated scan passes.
 
-Run the audit workflow or install Pillow 11.3.0 and execute `python scripts/audit-pictures.py docs/picture-catalogue-snapshot.json`. The CSV and contact sheets are review evidence. Refresh the snapshot from the active catalogue when adding or removing pictures. Review every image at game-board size before shipping. The six replacement assets must be independently inspected and uploaded separately; the audit branch does not modify deployed artwork.
+Run the audit workflow or install Pillow 11.3.0 and execute `python scripts/audit-pictures.py docs/picture-catalogue-snapshot.json`. The CSV and contact sheets are review evidence. Refresh the snapshot from the active catalogue when adding or removing pictures. Review every image at game-board size before shipping. The audit records the pre-replacement baseline. The six replacement assets are staged in this branch for independent preview review; production is not modified until release.
 
 ## Audit results — 29 November 2026
 
@@ -27,4 +27,8 @@ The GitHub Actions catalogue audit (run 46267977805) completed successfully. All
 | Tools | 6 | 6 | Low-resolution, multiple objects in some images, sparse margins. |
 | Transport | 6 | 6 | Low-resolution, non-square; improve source/crops. |
 
-Visual screening was conducted on the category contact sheets (all 491 non-Objects images) plus the previous inspection of 100 Objects at individual image size. This is not a substitute for checking each replacement at full mobile board size. Do not automatically disable categories, change answers or alter live pictures based on the screening flags. The generated six replacements are separately prepared as 384×384 WebP files; their repository upload is not complete. No asset or Supabase catalogue updates were made by this audit.
+Visual screening was conducted on the category contact sheets (all 491 non-Objects images) plus the previous inspection of 100 Objects at individual image size. This is not a substitute for checking each replacement at full mobile board size. Do not automatically disable categories, change answers or alter live pictures based on the screening flags. The baseline audit itself made no asset or Supabase catalogue updates.
+
+## Six Objects replacements
+
+Commit 23b3a44a8e761a2d4dc5b591701467ef709f93ed replaces ruler, soap, toothbrush, toothpaste, towel and watering can at the original asset paths. All six are 384×384 WebP, total 75,230 bytes, visually verified from the committed repository, with hashes checked against the generated source files before upload. Existing IDs, canonical answers and database records are unchanged. The previous scan counts are a baseline, not post-replacement measurements.
