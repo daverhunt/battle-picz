@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for source in categories.js multiplayer.js multiplayer-ui.js push.js sw.js settings-ui.js game-state.js questions.js category-pictures.js; do
+          for source in categories.js multiplayer.js multiplayer-ui.js push.js sw.js settings-ui.js game-state.js questions.js category-pictures.js ui/*.js ui/screens/*.js ui/popups/*.js; do
             node --check "$source"
           done
       - name: Full regression suite
