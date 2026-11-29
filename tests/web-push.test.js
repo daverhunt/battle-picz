@@ -117,5 +117,5 @@ test('approved original icon variants are exact, verified PNG assets', () => {
  const html = fs.readFileSync('index.html','utf8');
  assert.match(html,/apple-touch-icon[^>]*approved-original-4/);
  const sw = fs.readFileSync('sw.js','utf8');
- assert.match(sw,/app-icon-512.png\\?v=approved-original-4/);
+  assert.ok(sw.includes('app-icon-512.png?v=approved-original-4'));
 });
