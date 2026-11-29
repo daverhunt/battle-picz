@@ -89,9 +89,9 @@ test('push notification copy and icons use Pic Rivals branding', async () => {
  const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));
  assert.doesNotMatch(edge,/Battle Picz|battle-picz-game\.vercel\.app/);
  assert.match(edge,/Pic Rivals test alert/);
- assert.match(sw,/app-icon-512\.png\?v=approved-original-4/);
- assert.match(sw,/app-icon-192\.png\?v=approved-original-4/);
- assert.ok(manifest.icons.every(icon=>icon.src.includes('approved-original-4')));
+ assert.match(sw,/app-icon-512\.png\?v=user-uploaded-final-5/);
+ assert.match(sw,/app-icon-192\.png\?v=user-uploaded-final-5/);
+ assert.ok(manifest.icons.every(icon=>icon.src.includes('user-uploaded-final-5')));
  const handlers = {}, shown = [];
  const self = {location:{origin:'https://game.test'}, addEventListener:(n,f)=>handlers[n]=f,
    registration:{showNotification:async (...args)=>shown.push(args)}};
@@ -104,8 +104,8 @@ test('push notification copy and icons use Pic Rivals branding', async () => {
 });
 
 const crypto = require('node:crypto');
-test('approved original icon variants are exact, verified PNG assets', () => {
- for (const [size, hash] of [[192,'3980a8af1b951824b98f1e12c04e42cc1f77b7efa79cd865f3631ce9cec4b952'],[512,'aee6b2493c1cf4cdc45dc4f6661af4311f758c6113790ffe6505f3998daeb3c4']]) {
+test('user-uploaded approved icon variants are exact, verified PNG assets', () => {
+ for (const [size, hash] of [[192,'a971677ce92d6eb03694fae320cbdc2a723fb1cf225008a55b3d986ff0332f6c'],[512,'9dd5e868a179e8ea06409c5c0a118e7a9d253b4a59c1c3c2c20c8beba3a30166']]) {
   const file = fs.readFileSync('assets/app-icon-' + size + '.png');
   assert.equal(file.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
   assert.equal(file.readUInt32BE(16),size);
@@ -113,9 +113,21 @@ test('approved original icon variants are exact, verified PNG assets', () => {
   assert.equal(crypto.createHash('sha256').update(file).digest('hex'),hash);
  }
  const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));
- assert.ok(manifest.icons.every(icon=>icon.src.includes('approved-original-4')));
+ assert.ok(manifest.icons.every(icon=>icon.src.includes('user-uploaded-final-5')));
  const html = fs.readFileSync('index.html','utf8');
- assert.match(html,/apple-touch-icon[^>]*approved-original-4/);
+ assert.match(html,/apple-touch-icon[^>]*user-uploaded-final-5/);
  const sw = fs.readFileSync('sw.js','utf8');
-  assert.ok(sw.includes('app-icon-512.png?v=approved-original-4'));
+  assert.ok(sw.includes('app-icon-512.png?v=user-uploaded-final-5'));
+});
+
+test('approved user-uploaded icon paths are current across PWA and notifications',()=>{
+ const html=fs.readFileSync('index.html','utf8');
+ const manifest=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));
+ const worker=fs.readFileSync('sw.js','utf8');
+ assert.match(html,/app-icon-192\.png\?v=user-uploaded-final-5/);
+ assert.match(html,/manifest\.webmanifest\?v=user-uploaded-final-5/);
+ assert.equal(manifest.icons.length,2);
+ assert.ok(manifest.icons.every(i=>i.src.includes('user-uploaded-final-5')));
+ assert.match(worker,/app-icon-512\.png\?v=user-uploaded-final-5/);
+ assert.match(worker,/app-icon-192\.png\?v=user-uploaded-final-5/);
 });
