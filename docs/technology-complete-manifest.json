@@ -1,0 +1,722 @@
+[
+  {
+    "number": 1,
+    "id": "technology:3d-printer",
+    "answer": "3DPRINTER",
+    "label": "3D PRINTER",
+    "path": "assets/images/categories/technology/3d-printer.webp",
+    "gitBlob": null,
+    "source": "previous verified release"
+  },
+  {
+    "number": 2,
+    "id": "technology:action-camera",
+    "answer": "CAMERA",
+    "label": "CAMERA",
+    "path": "assets/images/categories/technology/action-camera.webp",
+    "gitBlob": null,
+    "source": "previous verified release"
+  },
+  {
+    "number": 3,
+    "id": "technology:air-fryer",
+    "answer": "AIRFRYER",
+    "label": "AIR FRYER",
+    "path": "assets/images/categories/technology/air-fryer.webp",
+    "gitBlob": null,
+    "source": "previous verified release"
+  },
+  {
+    "number": 4,
+    "id": "technology:alarm-clock",
+    "answer": "ALARMCLOCK",
+    "label": "ALARM CLOCK",
+    "path": "assets/images/categories/technology/alarm-clock.webp",
+    "gitBlob": null,
+    "source": "previous verified release"
+  },
+  {
+    "number": 5,
+    "id": "technology:binoculars",
+    "answer": "BINOCULARS",
+    "label": "BINOCULARS",
+    "path": "assets/images/categories/technology/binoculars.webp",
+    "gitBlob": null,
+    "source": "previous verified release"
+  },
+  {
+    "number": 6,
+    "id": "technology:blu-ray-player",
+    "answer": "BLURAYPLAYER",
+    "label": "BLU-RAY PLAYER",
+    "path": "assets/images/categories/technology/blu-ray-player.webp",
+    "gitBlob": null,
+    "source": "previous verified release"
+  },
+  {
+    "number": 7,
+    "id": "technology:calculator",
+    "answer": "CALCULATOR",
+    "label": "CALCULATOR",
+    "path": "assets/images/categories/technology/calculator.webp",
+    "gitBlob": null,
+    "source": "previous verified release"
+  },
+  {
+    "number": 8,
+    "id": "technology:camera",
+    "answer": "CAMERA",
+    "label": "CAMERA",
+    "path": "assets/images/categories/technology/camera.webp",
+    "gitBlob": null,
+    "source": "previous verified release"
+  },
+  {
+    "number": 9,
+    "id": "technology:cassette-player",
+    "answer": "CASSETTEPLAYER",
+    "label": "CASSETTE PLAYER",
+    "path": "assets/images/categories/technology/cassette-player.webp",
+    "gitBlob": null,
+    "source": "previous verified release"
+  },
+  {
+    "number": 10,
+    "id": "technology:cd-player",
+    "answer": "CDPLAYER",
+    "label": "CD PLAYER",
+    "path": "assets/images/categories/technology/cd-player.webp",
+    "gitBlob": null,
+    "source": "previous verified release"
+  },
+  {
+    "number": 11,
+    "id": "technology:charging-station",
+    "answer": "CHARGER",
+    "label": "CHARGER",
+    "path": "assets/images/categories/technology/charging-station.webp",
+    "gitBlob": null,
+    "source": "previous verified release"
+  },
+  {
+    "number": 12,
+    "id": "technology:kindle",
+    "answer": "KINDLE",
+    "label": "KINDLE",
+    "path": "assets/images/categories/technology/v2/kindle.webp",
+    "gitBlob": "d91e7f631f3dae83a1bf5601b748f62325fe6fde",
+    "source": "new 384px generation"
+  },
+  {
+    "number": 13,
+    "id": "technology:dash-cam",
+    "answer": "DASHCAM",
+    "label": "DASH CAM",
+    "path": "assets/images/categories/technology/dash-cam.webp",
+    "gitBlob": null,
+    "source": "previous verified release"
+  },
+  {
+    "number": 14,
+    "id": "technology:desktop-computer",
+    "answer": "COMPUTER",
+    "label": "COMPUTER",
+    "path": "assets/images/categories/technology/desktop-computer.webp",
+    "gitBlob": null,
+    "source": "previous verified release"
+  },
+  {
+    "number": 15,
+    "id": "technology:digital-clock",
+    "answer": "CLOCK",
+    "label": "CLOCK",
+    "path": "assets/images/categories/technology/digital-clock.webp",
+    "gitBlob": null,
+    "source": "previous verified release"
+  },
+  {
+    "number": 16,
+    "id": "technology:digital-radio",
+    "answer": "RADIO",
+    "label": "RADIO",
+    "path": "assets/images/categories/technology/digital-radio.webp",
+    "gitBlob": null,
+    "source": "previous verified release"
+  },
+  {
+    "number": 17,
+    "id": "technology:digital-thermometer",
+    "answer": "THERMOMETER",
+    "label": "THERMOMETER",
+    "path": "assets/images/categories/technology/digital-thermometer.webp",
+    "gitBlob": null,
+    "source": "previous verified release"
+  },
+  {
+    "number": 18,
+    "id": "technology:dishwasher",
+    "answer": "DISHWASHER",
+    "label": "DISHWASHER",
+    "path": "assets/images/categories/technology/dishwasher.webp",
+    "gitBlob": null,
+    "source": "previous verified release"
+  },
+  {
+    "number": 19,
+    "id": "technology:drone",
+    "answer": "DRONE",
+    "label": "DRONE",
+    "path": "assets/images/categories/technology/v2/drone.webp",
+    "gitBlob": "b8508610693b1ad7cabf254072202488ad9cfb8d",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 20,
+    "id": "technology:e-reader",
+    "answer": "EREADER",
+    "label": "E-READER",
+    "path": "assets/images/categories/technology/v2/e-reader.webp",
+    "gitBlob": "548ced1b17784c6dd7bcd118b4423c71872f0af4",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 21,
+    "id": "technology:earbuds",
+    "answer": "EARBUDS",
+    "label": "EARBUDS",
+    "path": "assets/images/categories/technology/v2/earbuds.webp",
+    "gitBlob": "9ffcdce038898f7bc33e31fb333621d90b446ba7",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 22,
+    "id": "technology:electric-car",
+    "answer": "ELECTRICCAR",
+    "label": "ELECTRIC CAR",
+    "path": "assets/images/categories/technology/v2/electric-car.webp",
+    "gitBlob": "ed15cc5458c3b3b583026409f7a85750e9cbc41f",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 23,
+    "id": "technology:electric-kettle",
+    "answer": "KETTLE",
+    "label": "KETTLE",
+    "path": "assets/images/categories/technology/v2/electric-kettle.webp",
+    "gitBlob": "6cb98dfa353859dcac18db7b9702ae44e42a4cf8",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 24,
+    "id": "technology:electric-shaver",
+    "answer": "SHAVER",
+    "label": "SHAVER",
+    "path": "assets/images/categories/technology/v2/electric-shaver.webp",
+    "gitBlob": "b03eba3f450af9be918fcc2b39f4e594c3539a48",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 25,
+    "id": "technology:electric-toothbrush",
+    "answer": "TOOTHBRUSH",
+    "label": "TOOTHBRUSH",
+    "path": "assets/images/categories/technology/v2/electric-toothbrush.webp",
+    "gitBlob": "7ba47a481f2f080567e5df4af214910a9e6b5816",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 26,
+    "id": "technology:external-hard-drive",
+    "answer": "HARDDRIVE",
+    "label": "HARDDRIVE",
+    "path": "assets/images/categories/technology/v2/external-hard-drive.webp",
+    "gitBlob": "5d07f63ee8c0e9df940dadcf0eb58650f87ad35d",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 27,
+    "id": "technology:fax-machine",
+    "answer": "FAXMACHINE",
+    "label": "FAX MACHINE",
+    "path": "assets/images/categories/technology/v2/fax-machine.webp",
+    "gitBlob": "96ff1fca39b2835d8acdeee48ac84b9bc2a451a1",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 28,
+    "id": "technology:film",
+    "answer": "FILM",
+    "label": "FILM",
+    "path": "assets/images/categories/technology/v2/film.webp",
+    "gitBlob": "5070daeb2c4829ea94f4e34c66feb81409f00619",
+    "source": "new 384px generation"
+  },
+  {
+    "number": 29,
+    "id": "technology:fitness-tracker",
+    "answer": "FITNESSTRACKER",
+    "label": "FITNESS TRACKER",
+    "path": "assets/images/categories/technology/v2/fitness-tracker.webp",
+    "gitBlob": "6012f317460210ee52d97b9888572b27d529593d",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 30,
+    "id": "technology:floppy-disk",
+    "answer": "FLOPPYDISK",
+    "label": "FLOPPY DISK",
+    "path": "assets/images/categories/technology/v2/floppy-disk.webp",
+    "gitBlob": "c514c2c647f8db6e236fb563ee02113b09e56d59",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 31,
+    "id": "technology:games-console",
+    "answer": "GAMESCONSOLE",
+    "label": "GAMES CONSOLE",
+    "path": "assets/images/categories/technology/v2/games-console.webp",
+    "gitBlob": "fa7422adbfc4b57b55fa88cbf394d1b2583acff7",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 32,
+    "id": "technology:graphics-card",
+    "answer": "GRAPHICSCARD",
+    "label": "GRAPHICS CARD",
+    "path": "assets/images/categories/technology/v2/graphics-card.webp",
+    "gitBlob": "5e3b1fedaacc7faaf61092b0b53350ed5624583f",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 33,
+    "id": "technology:headphones",
+    "answer": "HEADPHONES",
+    "label": "HEADPHONES",
+    "path": "assets/images/categories/technology/v2/headphones.webp",
+    "gitBlob": "6481dc9a0a999db8701b26e6e1de6a86978b2ff2",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 34,
+    "id": "technology:keyboard",
+    "answer": "KEYBOARD",
+    "label": "KEYBOARD",
+    "path": "assets/images/categories/technology/v2/keyboard.webp",
+    "gitBlob": "5746c1ca3b6e5788add894bf93140b29d58cba4b",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 35,
+    "id": "technology:laptop",
+    "answer": "LAPTOP",
+    "label": "LAPTOP",
+    "path": "assets/images/categories/technology/v2/laptop.webp",
+    "gitBlob": "8c3ef146ee24aeca6280d23ea0ad372ae3dece9f",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 36,
+    "id": "technology:microphone",
+    "answer": "MICROPHONE",
+    "label": "MICROPHONE",
+    "path": "assets/images/categories/technology/v2/microphone.webp",
+    "gitBlob": "5c6edf5d22a0223b4ef23d56f63ceeb4b9ab0f89",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 37,
+    "id": "technology:smartphone",
+    "answer": "PHONE",
+    "label": "PHONE",
+    "path": "assets/images/categories/technology/v2/smartphone.webp",
+    "gitBlob": "276af311592b11626d695623364f69e4c35576f5",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 38,
+    "id": "technology:monitor",
+    "answer": "MONITOR",
+    "label": "MONITOR",
+    "path": "assets/images/categories/technology/v2/monitor.webp",
+    "gitBlob": "ccafeaac20e5fa2ecfe8fe68a91d9ab6f53ba82c",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 39,
+    "id": "technology:mouse",
+    "answer": "MOUSE",
+    "label": "MOUSE",
+    "path": "assets/images/categories/technology/v2/mouse.webp",
+    "gitBlob": "24e825877ef2c81646c23d6f8b3fa99acad0746c",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 40,
+    "id": "technology:printer",
+    "answer": "PRINTER",
+    "label": "PRINTER",
+    "path": "assets/images/categories/technology/v2/printer.webp",
+    "gitBlob": "2c1de8e48279e2ba9cf7e6d444bac710cfa68949",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 41,
+    "id": "technology:projector",
+    "answer": "PROJECTOR",
+    "label": "PROJECTOR",
+    "path": "assets/images/categories/technology/v2/projector.webp",
+    "gitBlob": "bee858202fd1e5e50ac93b5782bef1ecd48b5d2d",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 42,
+    "id": "technology:robot-vacuum",
+    "answer": "HOOVER",
+    "label": "HOOVER",
+    "path": "assets/images/categories/technology/v2/robot-vacuum.webp",
+    "gitBlob": "9283c635e9902f9364777fcea77aead8df86abed",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 43,
+    "id": "technology:compact-camera",
+    "answer": "CAMERA",
+    "label": "CAMERA",
+    "path": "assets/images/categories/technology/v2/compact-camera.webp",
+    "gitBlob": "21579f8acdc513eba287f218d0ec0a4e44ff4ed7",
+    "source": "new 384px generation"
+  },
+  {
+    "number": 44,
+    "id": "technology:doorbell",
+    "answer": "DOORBELL",
+    "label": "DOORBELL",
+    "path": "assets/images/categories/technology/v2/doorbell.webp",
+    "gitBlob": "b6a9d5043b66c72d94e5d68bf1e7281cae3a3632",
+    "source": "new 384px generation"
+  },
+  {
+    "number": 45,
+    "id": "technology:satellite-dish",
+    "answer": "SATELLITEDISH",
+    "label": "SATELLITE DISH",
+    "path": "assets/images/categories/technology/v2/satellite-dish.webp",
+    "gitBlob": "533896e9c5bdeb14b87d29a2c0717601adeb9385",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 46,
+    "id": "technology:scanner",
+    "answer": "SCANNER",
+    "label": "SCANNER",
+    "path": "assets/images/categories/technology/v2/scanner.webp",
+    "gitBlob": "d145adc1f00db4cc4ded6130d605187883cdbb43",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 47,
+    "id": "technology:security-camera",
+    "answer": "SECURITYCAMERA",
+    "label": "SECURITY CAMERA",
+    "path": "assets/images/categories/technology/v2/security-camera.webp",
+    "gitBlob": "4fd9a6d650ff2686830b95b4b82175d9fbedcb36",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 48,
+    "id": "technology:smart-doorbell",
+    "answer": "SMARTDOORBELL",
+    "label": "SMART DOORBELL",
+    "path": "assets/images/categories/technology/v2/smart-doorbell.webp",
+    "gitBlob": "fe3e35aed16e87d8446b0134b0858a12d659f91c",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 49,
+    "id": "technology:smart-lock",
+    "answer": "SMARTLOCK",
+    "label": "SMART LOCK",
+    "path": "assets/images/categories/technology/v2/smart-lock.webp",
+    "gitBlob": "1e6d405bfd1885b065f4cde1f298302bc8a2ab58",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 50,
+    "id": "technology:smart-speaker",
+    "answer": "SMARTSPEAKER",
+    "label": "SMART SPEAKER",
+    "path": "assets/images/categories/technology/v2/smart-speaker.webp",
+    "gitBlob": "34e37da7b8757e9cf8bae66b4f1de41acad3853e",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 51,
+    "id": "technology:smartwatch",
+    "answer": "SMARTWATCH",
+    "label": "SMARTWATCH",
+    "path": "assets/images/categories/technology/v2/smartwatch.webp",
+    "gitBlob": "686ef72c60c5265b6ee15bd9ca7c368a761113f7",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 52,
+    "id": "technology:solar-panel",
+    "answer": "SOLARPANEL",
+    "label": "SOLAR PANEL",
+    "path": "assets/images/categories/technology/v2/solar-panel.webp",
+    "gitBlob": "21ff9162cba35e79238601b16fe62425730b5bb8",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 53,
+    "id": "technology:speaker",
+    "answer": "SPEAKER",
+    "label": "SPEAKER",
+    "path": "assets/images/categories/technology/v2/speaker.webp",
+    "gitBlob": "67449cde0cca53929ec5df8acf7ee5b553c2a92b",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 54,
+    "id": "technology:tablet",
+    "answer": "TABLET",
+    "label": "TABLET",
+    "path": "assets/images/categories/technology/v2/tablet.webp",
+    "gitBlob": "720714036818898fd46d9b061945a5553f2023f9",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 55,
+    "id": "technology:television",
+    "answer": "TELEVISION",
+    "label": "TELEVISION",
+    "path": "assets/images/categories/technology/v2/television.webp",
+    "gitBlob": "2b8a6b481e4d9fbcd73accf216b755282b46ce41",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 56,
+    "id": "technology:toaster",
+    "answer": "TOASTER",
+    "label": "TOASTER",
+    "path": "assets/images/categories/technology/v2/toaster.webp",
+    "gitBlob": "ae256952cf4a0cb4d4bb531ac3ae3dac618f98d4",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 57,
+    "id": "technology:usb-stick",
+    "answer": "USBSTICK",
+    "label": "USB STICK",
+    "path": "assets/images/categories/technology/v2/usb-stick.webp",
+    "gitBlob": "52d9d6afa14d6f35bcca669a351111a290aafafc",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 58,
+    "id": "technology:video-camera",
+    "answer": "VIDEOCAMERA",
+    "label": "VIDEO CAMERA",
+    "path": "assets/images/categories/technology/v2/video-camera.webp",
+    "gitBlob": "c5d8914a5a3f2a4de2d07541a1fd6149040ce4cd",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 59,
+    "id": "technology:vr-headset",
+    "answer": "VRHEADSET",
+    "label": "VR HEADSET",
+    "path": "assets/images/categories/technology/v2/vr-headset.webp",
+    "gitBlob": "804492cc9c0b5caed3d5a78bc750ab0bfe87e46c",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 60,
+    "id": "technology:walkie-talkie",
+    "answer": "WALKIETALKIE",
+    "label": "WALKIE-TALKIE",
+    "path": "assets/images/categories/technology/v2/walkie-talkie.webp",
+    "gitBlob": "dcf2abb0eb15384875dc3c7a2af178179178c030",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 61,
+    "id": "technology:washing-machine",
+    "answer": "WASHINGMACHINE",
+    "label": "WASHING MACHINE",
+    "path": "assets/images/categories/technology/v2/washing-machine.webp",
+    "gitBlob": "9c0cb19aea56f8d08904edb542a04315e95dfb3e",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 62,
+    "id": "technology:webcam",
+    "answer": "WEBCAM",
+    "label": "WEBCAM",
+    "path": "assets/images/categories/technology/v2/webcam.webp",
+    "gitBlob": "39b40f369b2769f96b2584d9462fc405a469d35c",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 63,
+    "id": "technology:wireless-charger",
+    "answer": "WIRELESSCHARGER",
+    "label": "WIRELESS CHARGER",
+    "path": "assets/images/categories/technology/v2/wireless-charger.webp",
+    "gitBlob": "0d598ec043d18824996ba23900e54bf037589e0f",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 64,
+    "id": "technology:modem",
+    "answer": "MODEM",
+    "label": "MODEM",
+    "path": "assets/images/categories/technology/v2/modem.webp",
+    "gitBlob": "3774f0d0af295602ffafcca4f2f59b3fa4b3f78e",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 65,
+    "id": "technology:server",
+    "answer": "SERVER",
+    "label": "SERVER",
+    "path": "assets/images/categories/technology/v2/server.webp",
+    "gitBlob": "00bec3f8871cd79f59fbebec6520710d0e4d8d65",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 66,
+    "id": "technology:drone-controller",
+    "answer": "DRONECONTROLLER",
+    "label": "DRONE CONTROLLER",
+    "path": "assets/images/categories/technology/v2/drone-controller.webp",
+    "gitBlob": "1d333182719c6bdf1d41c2fab3d2389edd815b4e",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 67,
+    "id": "technology:power-bank",
+    "answer": "POWERBANK",
+    "label": "POWER BANK",
+    "path": "assets/images/categories/technology/v2/power-bank.webp",
+    "gitBlob": "c6c5bc6855f7dc7288f54605814c7a1adf5443b1",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 68,
+    "id": "technology:remote-control",
+    "answer": "REMOTECONTROL",
+    "label": "REMOTE CONTROL",
+    "path": "assets/images/categories/technology/v2/remote-control.webp",
+    "gitBlob": "76defe8774a287026633fae05f6aaf0aad3fd5c1",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 69,
+    "id": "technology:ring-light",
+    "answer": "RINGLIGHT",
+    "label": "RING LIGHT",
+    "path": "assets/images/categories/technology/v2/ring-light.webp",
+    "gitBlob": "b3e02229ddf9f9611494be01f58c32efd2caf39b",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 70,
+    "id": "technology:robot",
+    "answer": "ROBOT",
+    "label": "ROBOT",
+    "path": "assets/images/categories/technology/v2/robot.webp",
+    "gitBlob": "4a99035ccc6b06f02d81f4f0de4f2aa10985bc89",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 71,
+    "id": "technology:soundbar",
+    "answer": "SOUNDBAR",
+    "label": "SOUNDBAR",
+    "path": "assets/images/categories/technology/v2/soundbar.webp",
+    "gitBlob": "a13f477f51168291e6cf4eb8c15211302272495b",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 72,
+    "id": "technology:usb-cable",
+    "answer": "USBCABLE",
+    "label": "USB CABLE",
+    "path": "assets/images/categories/technology/v2/usb-cable.webp",
+    "gitBlob": "dcab51ef4a9a9f24207a5b09439a848fe6a47248",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 73,
+    "id": "technology:wifi-extender",
+    "answer": "WIFIEXTENDER",
+    "label": "WI-FI EXTENDER",
+    "path": "assets/images/categories/technology/v2/wifi-extender.webp",
+    "gitBlob": "7e33a4ef6265b90a6642cc07313c75e3fa116d38",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 74,
+    "id": "technology:gps-tracker",
+    "answer": "GPSTRACKER",
+    "label": "GPS TRACKER",
+    "path": "assets/images/categories/technology/v2/gps-tracker.webp",
+    "gitBlob": "9aa9b1c5ebdca84198a7e142890eeb055d00f42b",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 75,
+    "id": "technology:thermostat",
+    "answer": "THERMOSTAT",
+    "label": "THERMOSTAT",
+    "path": "assets/images/categories/technology/v2/thermostat.webp",
+    "gitBlob": "64479305cb934908f302948f5a380d78fcede764",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 76,
+    "id": "technology:smart-light-bulb",
+    "answer": "BULB",
+    "label": "BULB",
+    "path": "assets/images/categories/technology/v2/smart-light-bulb.webp",
+    "gitBlob": "7c57611f1effff88f202d120762621738d356ab1",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 77,
+    "id": "technology:stylus",
+    "answer": "STYLUS",
+    "label": "STYLUS",
+    "path": "assets/images/categories/technology/v2/stylus.webp",
+    "gitBlob": "8699cdae634f1c2523636131e9d20c7e3d8c1f6d",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 78,
+    "id": "technology:3d-pen",
+    "answer": "3DPEN",
+    "label": "3D PEN",
+    "path": "assets/images/categories/technology/v2/3d-pen.webp",
+    "gitBlob": "0c906ce4151a5a5c8794d1a64d2b9ada740e9e09",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 79,
+    "id": "technology:game-controller",
+    "answer": "CONTROLLER",
+    "label": "CONTROLLER",
+    "path": "assets/images/categories/technology/v2/game-controller.webp",
+    "gitBlob": "f84e2638a43b0db2d6208bb85a6c9e1242529351",
+    "source": "review sheet, native 340px crop"
+  },
+  {
+    "number": 80,
+    "id": "technology:electric-fan",
+    "answer": "ELECTRICFAN",
+    "label": "ELECTRIC FAN",
+    "path": "assets/images/categories/technology/v2/electric-fan.webp",
+    "gitBlob": "90383defe1efd0b332cf8f9dd3e27d290a389a21",
+    "source": "review sheet, native 340px crop"
+  }
+]
