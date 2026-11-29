@@ -16,10 +16,11 @@
     },
     {
       "id": "technology:action-camera",
-      "answer": "ACTIONCAMERA",
+      "answer": "CAMERA",
       "path": "assets/images/categories/technology/action-camera.webp",
       "plannedComposition": "centred",
-      "status": "user-approved"
+      "status": "user-answer-revised",
+      "previousAnswer": "ACTIONCAMERA"
     },
     {
       "id": "technology:air-fryer",
@@ -79,10 +80,11 @@
     },
     {
       "id": "technology:charging-station",
-      "answer": "CHARGINGSTATION",
+      "answer": "CHARGE",
       "path": "assets/images/categories/technology/charging-station.webp",
       "plannedComposition": "centred",
-      "status": "staged-visually-reviewed"
+      "status": "user-answer-revised",
+      "previousAnswer": "CHARGINGSTATION"
     },
     {
       "id": "technology:circuit-board",
@@ -100,31 +102,35 @@
     },
     {
       "id": "technology:desktop-computer",
-      "answer": "DESKTOPCOMPUTER",
+      "answer": "COMPUTER",
       "path": "assets/images/categories/technology/desktop-computer.webp",
       "plannedComposition": "centred",
-      "status": "staged-visually-reviewed"
+      "status": "user-answer-revised",
+      "previousAnswer": "DESKTOPCOMPUTER"
     },
     {
       "id": "technology:digital-clock",
-      "answer": "DIGITALCLOCK",
+      "answer": "CLOCK",
       "path": "assets/images/categories/technology/digital-clock.webp",
       "plannedComposition": "centred",
-      "status": "staged-visually-reviewed"
+      "status": "user-answer-revised",
+      "previousAnswer": "DIGITALCLOCK"
     },
     {
       "id": "technology:digital-radio",
-      "answer": "DIGITALRADIO",
+      "answer": "RADIO",
       "path": "assets/images/categories/technology/digital-radio.webp",
       "plannedComposition": "centred",
-      "status": "staged-visually-reviewed"
+      "status": "user-answer-revised",
+      "previousAnswer": "DIGITALRADIO"
     },
     {
       "id": "technology:digital-thermometer",
-      "answer": "DIGITALTHERMOMETER",
+      "answer": "THERMOMETER",
       "path": "assets/images/categories/technology/digital-thermometer.webp",
       "plannedComposition": "offset",
-      "status": "staged-visually-reviewed"
+      "status": "user-answer-revised",
+      "previousAnswer": "DIGITALTHERMOMETER"
     },
     {
       "id": "technology:dishwasher",
