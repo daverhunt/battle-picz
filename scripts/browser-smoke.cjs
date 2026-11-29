@@ -33,6 +33,20 @@ async function run() {
       page.on('pageerror',error=>errors.push(error.message));
       await page.goto(url,{waitUntil:'domcontentloaded'});
       await page.waitForFunction(()=>typeof window.BattlePiczCategories?.render==='function',{timeout:15000});
+      // Fast loading must not produce a visible overlay, even one frame.
+      const loadingFlash = await page.evaluate(async()=>{
+        const overlay=document.getElementById('matchLoading');
+        let visible=false;
+        const watcher=new MutationObserver(()=>{if(!overlay.hidden) visible=true;});
+        watcher.observe(overlay,{attributes:true,attributeFilter:['hidden','style']});
+        window.picRivalsPictureLoading('Loading picture…');
+        await new Promise(r=>setTimeout(r,50));
+        window.picRivalsRevealMatchScreen();
+        await new Promise(r=>setTimeout(r,600));
+        watcher.disconnect();
+        return visible || !overlay.hidden;
+      });
+      assert.equal(loadingFlash,false,'fast loads must not flash the overlay');
       const result = await page.evaluate(async()=>{
         const chooser=document.getElementById('categoryChooser');
         const options=document.getElementById('categoryOptions');
@@ -104,6 +118,7 @@ async function run() {
       await offline.locator('[data-difficulty="easy"]').click();
       await offline.waitForFunction(()=>document.getElementById('matchLoadingStatus').textContent.includes('retrying'),null,{timeout:10000});
       assert.ok(failedPictures>=1);
+      await offline.locator('#matchLoading').waitFor({state:'visible'});
       const frozen=await offline.locator('.qt.active span').textContent();
       await offline.waitForTimeout(1200);
       assert.equal(await offline.locator('.qt.active span').textContent(),frozen,'timer stays paused during signal loss');
@@ -111,6 +126,7 @@ async function run() {
       blockPictures=false;
       await offline.waitForFunction(()=>document.querySelectorAll('#grid .tile').length===49);
       await offline.waitForFunction(()=>!document.getElementById('intro').classList.contains('show') && intro === false && !ended, null, {timeout:20000});
+      assert.equal(await offline.locator('#matchLoading').isVisible(),false,'recovery hides loading overlay');
       assert.equal(await offline.locator('#myscore').textContent(),'0');
       assert.equal(await offline.locator('#reveals').textContent(),'7');
       await offline.locator('#grid .tile:not(.open)').first().click();
@@ -122,6 +138,58 @@ async function run() {
       assert.equal(await offline.locator('.pause-dialog').evaluate(dialog=>dialog.open),false);
       assert.deepEqual(gameplayErrors,[],'real offline gameplay should not throw');
       console.log('Gameplay smoke passed at '+width+'px');
+      // Reproduce the real Start Game -> Challenge a Friend -> category navigation
+      // with a deliberately slow match lookup, and no production backend writes.
+      const startPage=await context.newPage();
+      const startErrors=[];
+      startPage.on('pageerror', e=>startErrors.push(e.message));
+      await startPage.addInitScript(()=>{
+        localStorage.setItem('battle-picz.onboarding-complete','linked');
+        localStorage.setItem('pic-rivals.test-start','1');
+        window.__overlayFlashed=false;
+        const observer=new MutationObserver(()=>{
+          const overlay=document.getElementById('matchLoading');
+          if(overlay&&!overlay.hidden)window.__overlayFlashed=true;
+        });
+        observer.observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','style']});
+      });
+      await startPage.route('**/supabase-config.js',r=>r.fulfill({
+        contentType:'text/javascript',body:"window.BATTLE_PICZ_SUPABASE={url:'https://mock.invalid',publishableKey:'test'};"
+      }));
+      await startPage.route('https://mock.invalid/**',r=>r.abort());
+      await startPage.route('**/multiplayer.js',async r=>{
+        const original=await fs.readFile(path.join(root,'multiplayer.js'),'utf8');
+        const stub=`
+          (() => {
+            const proto=window.BattlePiczBackend.prototype;
+            Object.assign(proto,{
+              readSession:()=>({user:{id:'test-player'}}),
+              completeAuthRedirect:async()=>null,
+              getWeeklyDashboard:async()=>({matches:[],profile:{coins:503},current:null,previous:null}),
+              finalizeWeeklyTournaments:async()=>{},
+              createChallenge:async()=>({match_id:'test-match',invite_code:'ABCDEF',share_url:location.origin+'/?challenge=ABCDEF'}),
+              getMatch:async()=>({id:'test-match',seed:'test-seed',status:'waiting'}),
+              getMatchContext:async()=>{
+                await new Promise(r=>setTimeout(r,1300));
+                return {match:{id:'test-match',status:'waiting'},me:{user_id:'test-player',profiles:{display_name:'Test',power_bomb:5,power_remove:5,power_reveal:5}},opponent:null,roundResults:[],currentRound:1,canChoose:true,canPlay:false,roundConfig:null};
+              },
+              rpc:async name=>name==='list_categories'?{coins:503,categories:[{id:'FOOD',name:'Food',price:0,owned:true,pictureCount:100}]}:null
+            });
+          })();`;
+        await r.fulfill({contentType:'text/javascript',body:original+'\n'+stub});
+      });
+      await startPage.goto(url,{waitUntil:'domcontentloaded'});
+      await startPage.locator('.matches-start').click();
+      await startPage.locator('.matches-new').click();
+      await startPage.waitForURL(/matchId=test-match/);
+      await startPage.locator('#matchBootStatus').waitFor({state:'visible'});
+      assert.equal(await startPage.locator('#matchLoading').isVisible(),false,'slow category entry must not display picture overlay');
+      await startPage.locator('#categoryOptions [data-category="FOOD"]').waitFor({state:'visible'});
+      assert.equal(await startPage.evaluate(()=>window.__overlayFlashed),false,'Start Game to categories must never flash the full-screen overlay');
+      assert.equal(await startPage.locator('#matchBootStatus').isVisible(),false);
+      assert.equal(await startPage.locator('#categoryTopCoins').textContent(),'503 COINS');
+      assert.deepEqual(startErrors,[],'mock multiplayer start must not throw');
+      await startPage.close();
       await context.close();
     }
   } finally { await browser.close(); }

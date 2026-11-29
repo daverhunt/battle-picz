@@ -8,7 +8,8 @@
   async function render(container, onChoose) {
     const version = ++rendering;
     container.replaceChildren();
-    const status = document.createElement('p'); status.className = 'category-status';status.textContent='Loading categories…';container.append(status);
+    const status = document.createElement('p'); status.className = 'category-status';status.textContent='Loading categories…';status.hidden=true;container.append(status);
+    const loadingTimer=setTimeout(()=>{if(version===rendering&&status.isConnected)status.hidden=false;},500);
     const backend = window.battlePiczBackend;
     const signedIn = Boolean(backend?.readSession()?.user?.id);
     try {
@@ -78,6 +79,7 @@
         container.append(button);
       }
     } catch(error){status.hidden=false;status.textContent=error.message||'Could not load categories.';const retry=document.createElement('button');retry.textContent='Retry';retry.onclick=()=>render(container,onChoose);container.append(retry);}
+    finally { clearTimeout(loadingTimer); }
   }
   function openShop() {
     let panel=document.getElementById('categoryShop');

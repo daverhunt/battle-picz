@@ -16,6 +16,11 @@ function setup(data) {
     setAttribute(name, value) { this.attributes[name] = String(value); }
   }
   const calls = [];
+  let now=0, nextTimer=0;
+  const timers=new Map();
+  const setTimeout=(fn,ms)=>{const id=++nextTimer;timers.set(id,{fn,at:now+ms});return id;};
+  const clearTimeout=id=>timers.delete(id);
+  function advance(ms){now+=ms;for(const [id,t] of timers)if(t.at<=now){timers.delete(id);t.fn();}}
   const document = { createElement: tag => new Element(tag), getElementById: () => null };
   const window = {
     battlePiczBackend: {
@@ -35,10 +40,10 @@ function setup(data) {
     },
     confirm: () => true, dispatchEvent: () => {}
   };
-  vm.runInNewContext(fs.readFileSync('categories.js','utf8'), {window,document,CustomEvent:class {}});
+  vm.runInNewContext(fs.readFileSync('categories.js','utf8'), {window,document,setTimeout,clearTimeout,CustomEvent:class {}});
   const container = new Element('div');
   const card = id => container.children.find(el => el.dataset.category === id);
-  return {window,calls,container,card};
+  return {window,calls,container,card,advance,timers};
 }
 
 test('only ready packs are selectable and owned categories choose without purchase',async()=>{
@@ -72,4 +77,28 @@ test('purchased and free categories precede locked categories while retaining ca
  await s.window.BattlePiczCategories.render(s.container);
  assert.deepEqual(Array.from(s.container.children.filter(x=>x.dataset.category && x.dataset.category!=='RANDOM'),x=>x.dataset.category),['FOOD','SPORT','SPACE']);
  assert.match(s.card('SPACE').getAttribute?.('aria-label') || s.card('SPACE').attributes['aria-label'],/15 coins/);
+});
+
+test('fast category loads never show loading status and cancel pending timer',async()=>{
+ const s=setup({coins:20,categories:[{id:'FOOD',name:'Food',price:0,owned:true,pictureCount:10}]});
+ const pending=s.window.BattlePiczCategories.render(s.container);
+ const status=s.container.children[0];
+ assert.equal(status.hidden,true);
+ await pending;
+ s.advance(2000);
+ assert.equal(status.hidden,true);
+ assert.equal(s.timers.size,0);
+});
+test('slow category loads show inline feedback after 500ms and hide it on completion',async()=>{
+ const s=setup({coins:20,categories:[]});
+ let resolve;
+ s.window.battlePiczBackend.rpc=()=>new Promise(r=>resolve=r);
+ const pending=s.window.BattlePiczCategories.render(s.container);
+ const status=s.container.children[0];
+ s.advance(499);assert.equal(status.hidden,true);
+ s.advance(1);assert.equal(status.hidden,false);
+ resolve({coins:20,categories:[{id:'FOOD',name:'Food',price:0,owned:true,pictureCount:10}]});
+ await pending;
+ assert.equal(status.hidden,true);
+ assert.equal(s.timers.size,0);
 });
