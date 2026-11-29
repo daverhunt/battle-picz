@@ -33,6 +33,20 @@ async function run() {
       page.on('pageerror',error=>errors.push(error.message));
       await page.goto(url,{waitUntil:'domcontentloaded'});
       await page.waitForFunction(()=>typeof window.BattlePiczCategories?.render==='function',{timeout:15000});
+      // Fast loading must not produce a visible overlay, even one frame.
+      const loadingFlash = await page.evaluate(async()=>{
+        const overlay=document.getElementById('matchLoading');
+        let visible=false;
+        const watcher=new MutationObserver(()=>{if(!overlay.hidden) visible=true;});
+        watcher.observe(overlay,{attributes:true,attributeFilter:['hidden','style']});
+        window.picRivalsPictureLoading('Loading picture…');
+        await new Promise(r=>setTimeout(r,50));
+        window.picRivalsRevealMatchScreen();
+        await new Promise(r=>setTimeout(r,600));
+        watcher.disconnect();
+        return visible || !overlay.hidden;
+      });
+      assert.equal(loadingFlash,false,'fast loads must not flash the overlay');
       const result = await page.evaluate(async()=>{
         const chooser=document.getElementById('categoryChooser');
         const options=document.getElementById('categoryOptions');
@@ -104,6 +118,7 @@ async function run() {
       await offline.locator('[data-difficulty="easy"]').click();
       await offline.waitForFunction(()=>document.getElementById('matchLoadingStatus').textContent.includes('retrying'),null,{timeout:10000});
       assert.ok(failedPictures>=1);
+      await offline.locator('#matchLoading').waitFor({state:'visible'});
       const frozen=await offline.locator('.qt.active span').textContent();
       await offline.waitForTimeout(1200);
       assert.equal(await offline.locator('.qt.active span').textContent(),frozen,'timer stays paused during signal loss');
@@ -111,6 +126,7 @@ async function run() {
       blockPictures=false;
       await offline.waitForFunction(()=>document.querySelectorAll('#grid .tile').length===49);
       await offline.waitForFunction(()=>!document.getElementById('intro').classList.contains('show') && intro === false && !ended, null, {timeout:20000});
+      assert.equal(await offline.locator('#matchLoading').isVisible(),false,'recovery hides loading overlay');
       assert.equal(await offline.locator('#myscore').textContent(),'0');
       assert.equal(await offline.locator('#reveals').textContent(),'7');
       await offline.locator('#grid .tile:not(.open)').first().click();
