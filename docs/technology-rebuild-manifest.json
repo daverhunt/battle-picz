@@ -12,42 +12,42 @@
       "answer": "3DPRINTER",
       "path": "assets/images/categories/technology/3d-printer.webp",
       "plannedComposition": "centred",
-      "status": "staged-visually-reviewed"
+      "status": "user-approved"
     },
     {
       "id": "technology:action-camera",
       "answer": "ACTIONCAMERA",
       "path": "assets/images/categories/technology/action-camera.webp",
       "plannedComposition": "centred",
-      "status": "staged-visually-reviewed"
+      "status": "user-approved"
     },
     {
       "id": "technology:air-fryer",
       "answer": "AIRFRYER",
       "path": "assets/images/categories/technology/air-fryer.webp",
       "plannedComposition": "centred",
-      "status": "staged-visually-reviewed"
+      "status": "user-approved"
     },
     {
       "id": "technology:alarm-clock",
       "answer": "ALARMCLOCK",
       "path": "assets/images/categories/technology/alarm-clock.webp",
       "plannedComposition": "centred",
-      "status": "staged-visually-reviewed"
+      "status": "user-approved"
     },
     {
       "id": "technology:binoculars",
       "answer": "BINOCULARS",
       "path": "assets/images/categories/technology/binoculars.webp",
       "plannedComposition": "centred",
-      "status": "staged-visually-reviewed"
+      "status": "user-approved"
     },
     {
       "id": "technology:blu-ray-player",
       "answer": "BLURAYPLAYER",
       "path": "assets/images/categories/technology/blu-ray-player.webp",
       "plannedComposition": "centred",
-      "status": "staged-visually-reviewed"
+      "status": "user-approved"
     },
     {
       "id": "technology:calculator",
