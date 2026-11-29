@@ -138,6 +138,58 @@ async function run() {
       assert.equal(await offline.locator('.pause-dialog').evaluate(dialog=>dialog.open),false);
       assert.deepEqual(gameplayErrors,[],'real offline gameplay should not throw');
       console.log('Gameplay smoke passed at '+width+'px');
+      // Reproduce the real Start Game -> Challenge a Friend -> category navigation
+      // with a deliberately slow match lookup, and no production backend writes.
+      const startPage=await context.newPage();
+      const startErrors=[];
+      startPage.on('pageerror', e=>startErrors.push(e.message));
+      await startPage.addInitScript(()=>{
+        localStorage.setItem('battle-picz.onboarding-complete','linked');
+        localStorage.setItem('pic-rivals.test-start','1');
+        window.__overlayFlashed=false;
+        const observer=new MutationObserver(()=>{
+          const overlay=document.getElementById('matchLoading');
+          if(overlay&&!overlay.hidden)window.__overlayFlashed=true;
+        });
+        observer.observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','style']});
+      });
+      await startPage.route('**/supabase-config.js',r=>r.fulfill({
+        contentType:'text/javascript',body:"window.BATTLE_PICZ_SUPABASE={url:'https://mock.invalid',publishableKey:'test'};"
+      }));
+      await startPage.route('https://mock.invalid/**',r=>r.abort());
+      await startPage.route('**/multiplayer.js',async r=>{
+        const original=await fs.readFile(path.join(root,'multiplayer.js'),'utf8');
+        const stub=`
+          (() => {
+            const proto=window.BattlePiczBackend.prototype;
+            Object.assign(proto,{
+              readSession:()=>({user:{id:'test-player'}}),
+              completeAuthRedirect:async()=>null,
+              getWeeklyDashboard:async()=>({matches:[],profile:{coins:503},current:null,previous:null}),
+              finalizeWeeklyTournaments:async()=>{},
+              createChallenge:async()=>({match_id:'test-match',invite_code:'ABCDEF',share_url:location.origin+'/?challenge=ABCDEF'}),
+              getMatch:async()=>({id:'test-match',seed:'test-seed',status:'waiting'}),
+              getMatchContext:async()=>{
+                await new Promise(r=>setTimeout(r,1300));
+                return {match:{id:'test-match',status:'waiting'},me:{user_id:'test-player',profiles:{display_name:'Test',power_bomb:5,power_remove:5,power_reveal:5}},opponent:null,roundResults:[],currentRound:1,canChoose:true,canPlay:false,roundConfig:null};
+              },
+              rpc:async name=>name==='list_categories'?{coins:503,categories:[{id:'FOOD',name:'Food',price:0,owned:true,pictureCount:100}]}:null
+            });
+          })();`;
+        await r.fulfill({contentType:'text/javascript',body:original+'\n'+stub});
+      });
+      await startPage.goto(url,{waitUntil:'domcontentloaded'});
+      await startPage.locator('.matches-start').click();
+      await startPage.locator('.matches-new').click();
+      await startPage.waitForURL(/matchId=test-match/);
+      await startPage.locator('#matchBootStatus').waitFor({state:'visible'});
+      assert.equal(await startPage.locator('#matchLoading').isVisible(),false,'slow category entry must not display picture overlay');
+      await startPage.locator('#categoryOptions [data-category="FOOD"]').waitFor({state:'visible'});
+      assert.equal(await startPage.evaluate(()=>window.__overlayFlashed),false,'Start Game to categories must never flash the full-screen overlay');
+      assert.equal(await startPage.locator('#matchBootStatus').isVisible(),false);
+      assert.equal(await startPage.locator('#categoryTopCoins').textContent(),'503 COINS');
+      assert.deepEqual(startErrors,[],'mock multiplayer start must not throw');
+      await startPage.close();
       await context.close();
     }
   } finally { await browser.close(); }

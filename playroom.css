@@ -955,3 +955,16 @@ button:focus-visible,a:focus-visible{outline:3px solid #167fce;outline-offset:3p
 }
 #game>.header{top:5.8%!important}
 #game>.qtimers{top:18%!important}
+
+/* Match startup stays in the normal category shell; no full-screen splash. */
+#matchBootStatus{display:none}
+#game.match-booting #categoryChooser{display:flex}
+#game.match-booting #categoryChooser #chooserTitle,
+#game.match-booting #categoryChooser .pic-header-actions{visibility:hidden}
+#game.match-booting #categoryOptions,
+#game.match-booting #difficultyOptions{display:none!important}
+#game.match-booting.match-booting-slow #matchBootStatus{
+  display:flex;flex-direction:column;align-items:flex-start;gap:12px;
+  padding:12px 0;color:var(--ink);font:600 14px var(--round);
+}
+#matchBootStatus a{color:inherit;text-decoration:underline}

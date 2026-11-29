@@ -16,7 +16,7 @@
 
     <link rel="stylesheet" href="game.css?v=screen-refactor-1" />
     <link rel="stylesheet" href="categories.css" />
-  <link rel="stylesheet" href="playroom.css?v=category-clean-8">
+  <link rel="stylesheet" href="playroom.css?v=category-transition-9">
   </head>
   <body>
     <div id="game">
@@ -25,7 +25,7 @@
         <span id="matchLoadingStatus">Loading your battle…</span>
         <button id="matchLoadingBack" class="lobby-button" type="button" hidden>BACK TO LOBBY</button>
       </div>
-      <script src="ui/screens/match-loading.js?v=delayed-loading-1"></script>
+      <script src="ui/screens/match-loading.js?v=category-transition-2"></script>
       <div class="category-chooser" id="categoryChooser">
         <div class="category-topbar pic-screen-header" aria-label="Pic Rivals">
           <div class="pic-header-brand"><span class="pic-brand-wordmark" aria-label="Pic Rivals"><img class="pic-brand-final-image" src="/assets/images/pic-rivals-wordmark-final.webp" alt="" aria-hidden="true" /></span></div>
@@ -35,6 +35,7 @@
         </div>
         <h2 id="chooserTitle">CHOOSE CATEGORY</h2>
         <p id="chooserPlayer">Dave chooses Round 1</p>
+        <div id="matchBootStatus" role="status" aria-live="polite"><span>Loading your battle…</span><a href="/">Back to lobby</a></div>
         <div class="category-options" id="categoryOptions">
 
         </div>
@@ -118,7 +119,7 @@
     </div>
     <script src="questions.js"></script>
     <script src="category-pictures.js"></script>
-    <script src="categories.js"></script>
+    <script src="categories.js?v=category-transition-2"></script>
     <script src="supabase-config.js"></script>
     <script src="multiplayer.js"></script>
     <script src="game-state.js"></script>
