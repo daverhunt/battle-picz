@@ -1,0 +1,571 @@
+{
+  "total": 80,
+  "staged": 6,
+  "plannedComposition": {
+    "centred": 52,
+    "offset": 20,
+    "partial": 8
+  },
+  "entries": [
+    {
+      "id": "technology:3d-printer",
+      "answer": "3DPRINTER",
+      "path": "assets/images/categories/technology/3d-printer.webp",
+      "plannedComposition": "centred",
+      "status": "staged-visually-reviewed"
+    },
+    {
+      "id": "technology:action-camera",
+      "answer": "ACTIONCAMERA",
+      "path": "assets/images/categories/technology/action-camera.webp",
+      "plannedComposition": "centred",
+      "status": "staged-visually-reviewed"
+    },
+    {
+      "id": "technology:air-fryer",
+      "answer": "AIRFRYER",
+      "path": "assets/images/categories/technology/air-fryer.webp",
+      "plannedComposition": "centred",
+      "status": "staged-visually-reviewed"
+    },
+    {
+      "id": "technology:alarm-clock",
+      "answer": "ALARMCLOCK",
+      "path": "assets/images/categories/technology/alarm-clock.webp",
+      "plannedComposition": "centred",
+      "status": "staged-visually-reviewed"
+    },
+    {
+      "id": "technology:binoculars",
+      "answer": "BINOCULARS",
+      "path": "assets/images/categories/technology/binoculars.webp",
+      "plannedComposition": "centred",
+      "status": "staged-visually-reviewed"
+    },
+    {
+      "id": "technology:blu-ray-player",
+      "answer": "BLURAYPLAYER",
+      "path": "assets/images/categories/technology/blu-ray-player.webp",
+      "plannedComposition": "centred",
+      "status": "staged-visually-reviewed"
+    },
+    {
+      "id": "technology:calculator",
+      "answer": "CALCULATOR",
+      "path": "assets/images/categories/technology/calculator.webp",
+      "plannedComposition": "offset",
+      "status": "pending"
+    },
+    {
+      "id": "technology:camera",
+      "answer": "CAMERA",
+      "path": "assets/images/categories/technology/camera.webp",
+      "plannedComposition": "offset",
+      "status": "pending"
+    },
+    {
+      "id": "technology:cassette-player",
+      "answer": "CASSETTEPLAYER",
+      "path": "assets/images/categories/technology/cassette-player.webp",
+      "plannedComposition": "offset",
+      "status": "pending"
+    },
+    {
+      "id": "technology:cd-player",
+      "answer": "CDPLAYER",
+      "path": "assets/images/categories/technology/cd-player.webp",
+      "plannedComposition": "partial",
+      "status": "pending"
+    },
+    {
+      "id": "technology:charging-station",
+      "answer": "CHARGINGSTATION",
+      "path": "assets/images/categories/technology/charging-station.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:circuit-board",
+      "answer": "CIRCUITBOARD",
+      "path": "assets/images/categories/technology/circuit-board.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:dash-cam",
+      "answer": "DASHCAM",
+      "path": "assets/images/categories/technology/dash-cam.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:desktop-computer",
+      "answer": "DESKTOPCOMPUTER",
+      "path": "assets/images/categories/technology/desktop-computer.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:digital-clock",
+      "answer": "DIGITALCLOCK",
+      "path": "assets/images/categories/technology/digital-clock.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:digital-radio",
+      "answer": "DIGITALRADIO",
+      "path": "assets/images/categories/technology/digital-radio.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:digital-thermometer",
+      "answer": "DIGITALTHERMOMETER",
+      "path": "assets/images/categories/technology/digital-thermometer.webp",
+      "plannedComposition": "offset",
+      "status": "pending"
+    },
+    {
+      "id": "technology:dishwasher",
+      "answer": "DISHWASHER",
+      "path": "assets/images/categories/technology/dishwasher.webp",
+      "plannedComposition": "offset",
+      "status": "pending"
+    },
+    {
+      "id": "technology:drone",
+      "answer": "DRONE",
+      "path": "assets/images/categories/technology/drone.webp",
+      "plannedComposition": "offset",
+      "status": "pending"
+    },
+    {
+      "id": "technology:e-reader",
+      "answer": "EREADER",
+      "path": "assets/images/categories/technology/e-reader.webp",
+      "plannedComposition": "partial",
+      "status": "pending"
+    },
+    {
+      "id": "technology:earbuds",
+      "answer": "EARBUDS",
+      "path": "assets/images/categories/technology/earbuds.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:electric-car",
+      "answer": "ELECTRICCAR",
+      "path": "assets/images/categories/technology/electric-car.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:electric-kettle",
+      "answer": "ELECTRICKETTLE",
+      "path": "assets/images/categories/technology/electric-kettle.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:electric-shaver",
+      "answer": "ELECTRICSHAVER",
+      "path": "assets/images/categories/technology/electric-shaver.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:electric-toothbrush",
+      "answer": "ELECTRICTOOTHBRUSH",
+      "path": "assets/images/categories/technology/electric-toothbrush.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:external-hard-drive",
+      "answer": "EXTERNALHARDDRIVE",
+      "path": "assets/images/categories/technology/external-hard-drive.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:fax-machine",
+      "answer": "FAXMACHINE",
+      "path": "assets/images/categories/technology/fax-machine.webp",
+      "plannedComposition": "offset",
+      "status": "pending"
+    },
+    {
+      "id": "technology:film-camera",
+      "answer": "FILMCAMERA",
+      "path": "assets/images/categories/technology/film-camera.webp",
+      "plannedComposition": "offset",
+      "status": "pending"
+    },
+    {
+      "id": "technology:fitness-tracker",
+      "answer": "FITNESSTRACKER",
+      "path": "assets/images/categories/technology/fitness-tracker.webp",
+      "plannedComposition": "offset",
+      "status": "pending"
+    },
+    {
+      "id": "technology:floppy-disk",
+      "answer": "FLOPPYDISK",
+      "path": "assets/images/categories/technology/floppy-disk.webp",
+      "plannedComposition": "partial",
+      "status": "pending"
+    },
+    {
+      "id": "technology:fridge",
+      "answer": "FRIDGE",
+      "path": "assets/images/categories/technology/fridge.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:game-controller",
+      "answer": "GAMECONTROLLER",
+      "path": "assets/images/categories/technology/game-controller.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:games-console",
+      "answer": "GAMESCONSOLE",
+      "path": "assets/images/categories/technology/games-console.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:graphics-card",
+      "answer": "GRAPHICSCARD",
+      "path": "assets/images/categories/technology/graphics-card.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:hair-dryer",
+      "answer": "HAIRDRYER",
+      "path": "assets/images/categories/technology/hair-dryer.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:headphones",
+      "answer": "HEADPHONES",
+      "path": "assets/images/categories/technology/headphones.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:headset",
+      "answer": "HEADSET",
+      "path": "assets/images/categories/technology/headset.webp",
+      "plannedComposition": "offset",
+      "status": "pending"
+    },
+    {
+      "id": "technology:keyboard",
+      "answer": "KEYBOARD",
+      "path": "assets/images/categories/technology/keyboard.webp",
+      "plannedComposition": "offset",
+      "status": "pending"
+    },
+    {
+      "id": "technology:laptop",
+      "answer": "LAPTOP",
+      "path": "assets/images/categories/technology/laptop.webp",
+      "plannedComposition": "offset",
+      "status": "pending"
+    },
+    {
+      "id": "technology:memory-card",
+      "answer": "MEMORYCARD",
+      "path": "assets/images/categories/technology/memory-card.webp",
+      "plannedComposition": "partial",
+      "status": "pending"
+    },
+    {
+      "id": "technology:microchip",
+      "answer": "MICROCHIP",
+      "path": "assets/images/categories/technology/microchip.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:microphone",
+      "answer": "MICROPHONE",
+      "path": "assets/images/categories/technology/microphone.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:microwave",
+      "answer": "MICROWAVE",
+      "path": "assets/images/categories/technology/microwave.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:monitor",
+      "answer": "MONITOR",
+      "path": "assets/images/categories/technology/monitor.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:motherboard",
+      "answer": "MOTHERBOARD",
+      "path": "assets/images/categories/technology/motherboard.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:mouse",
+      "answer": "MOUSE",
+      "path": "assets/images/categories/technology/mouse.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:mp3-player",
+      "answer": "MP3PLAYER",
+      "path": "assets/images/categories/technology/mp3-player.webp",
+      "plannedComposition": "offset",
+      "status": "pending"
+    },
+    {
+      "id": "technology:network-switch",
+      "answer": "NETWORKSWITCH",
+      "path": "assets/images/categories/technology/network-switch.webp",
+      "plannedComposition": "offset",
+      "status": "pending"
+    },
+    {
+      "id": "technology:pager",
+      "answer": "PAGER",
+      "path": "assets/images/categories/technology/pager.webp",
+      "plannedComposition": "offset",
+      "status": "pending"
+    },
+    {
+      "id": "technology:polaroid-camera",
+      "answer": "POLAROIDCAMERA",
+      "path": "assets/images/categories/technology/polaroid-camera.webp",
+      "plannedComposition": "partial",
+      "status": "pending"
+    },
+    {
+      "id": "technology:printer",
+      "answer": "PRINTER",
+      "path": "assets/images/categories/technology/printer.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:projector",
+      "answer": "PROJECTOR",
+      "path": "assets/images/categories/technology/projector.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:remote-control",
+      "answer": "REMOTECONTROL",
+      "path": "assets/images/categories/technology/remote-control.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:robot",
+      "answer": "ROBOT",
+      "path": "assets/images/categories/technology/robot.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:robot-vacuum",
+      "answer": "ROBOTVACUUM",
+      "path": "assets/images/categories/technology/robot-vacuum.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:rocket",
+      "answer": "ROCKET",
+      "path": "assets/images/categories/technology/rocket.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:router",
+      "answer": "ROUTER",
+      "path": "assets/images/categories/technology/router.webp",
+      "plannedComposition": "offset",
+      "status": "pending"
+    },
+    {
+      "id": "technology:sat-nav",
+      "answer": "SATNAV",
+      "path": "assets/images/categories/technology/sat-nav.webp",
+      "plannedComposition": "offset",
+      "status": "pending"
+    },
+    {
+      "id": "technology:satellite",
+      "answer": "SATELLITE",
+      "path": "assets/images/categories/technology/satellite.webp",
+      "plannedComposition": "offset",
+      "status": "pending"
+    },
+    {
+      "id": "technology:scanner",
+      "answer": "SCANNER",
+      "path": "assets/images/categories/technology/scanner.webp",
+      "plannedComposition": "partial",
+      "status": "pending"
+    },
+    {
+      "id": "technology:smart-doorbell",
+      "answer": "SMARTDOORBELL",
+      "path": "assets/images/categories/technology/smart-doorbell.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:smart-light-bulb",
+      "answer": "SMARTLIGHTBULB",
+      "path": "assets/images/categories/technology/smart-light-bulb.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:smartphone",
+      "answer": "SMARTPHONE",
+      "path": "assets/images/categories/technology/smartphone.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:smartwatch",
+      "answer": "SMARTWATCH",
+      "path": "assets/images/categories/technology/smartwatch.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:solar-panel",
+      "answer": "SOLARPANEL",
+      "path": "assets/images/categories/technology/solar-panel.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:speaker",
+      "answer": "SPEAKER",
+      "path": "assets/images/categories/technology/speaker.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:ssd",
+      "answer": "SSD",
+      "path": "assets/images/categories/technology/ssd.webp",
+      "plannedComposition": "offset",
+      "status": "pending"
+    },
+    {
+      "id": "technology:tablet",
+      "answer": "TABLET",
+      "path": "assets/images/categories/technology/tablet.webp",
+      "plannedComposition": "offset",
+      "status": "pending"
+    },
+    {
+      "id": "technology:telescope",
+      "answer": "TELESCOPE",
+      "path": "assets/images/categories/technology/telescope.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:television",
+      "answer": "TELEVISION",
+      "path": "assets/images/categories/technology/television.webp",
+      "plannedComposition": "partial",
+      "status": "pending"
+    },
+    {
+      "id": "technology:toaster",
+      "answer": "TOASTER",
+      "path": "assets/images/categories/technology/toaster.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:traffic-light",
+      "answer": "TRAFFICLIGHT",
+      "path": "assets/images/categories/technology/traffic-light.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:typewriter",
+      "answer": "TYPEWRITER",
+      "path": "assets/images/categories/technology/typewriter.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:usb-stick",
+      "answer": "USBSTICK",
+      "path": "assets/images/categories/technology/usb-stick.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:vhs-player",
+      "answer": "VHSPLAYER",
+      "path": "assets/images/categories/technology/vhs-player.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:vr-headset",
+      "answer": "VRHEADSET",
+      "path": "assets/images/categories/technology/vr-headset.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:walkie-talkie",
+      "answer": "WALKIETALKIE",
+      "path": "assets/images/categories/technology/walkie-talkie.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:washing-machine",
+      "answer": "WASHINGMACHINE",
+      "path": "assets/images/categories/technology/washing-machine.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:webcam",
+      "answer": "WEBCAM",
+      "path": "assets/images/categories/technology/webcam.webp",
+      "plannedComposition": "centred",
+      "status": "pending"
+    },
+    {
+      "id": "technology:wind-turbine",
+      "answer": "WINDTURBINE",
+      "path": "assets/images/categories/technology/wind-turbine.webp",
+      "plannedComposition": "partial",
+      "status": "pending"
+    }
+  ]
+}

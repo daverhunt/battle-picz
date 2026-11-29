@@ -1,0 +1,3 @@
+# Technology artwork rebuild
+
+Status: 6/80 staged. This is an incomplete rebuild and must not be merged as a completed category. All existing IDs, canonical answers and paths are preserved. First batch visually inspected at 384 px, exported to WebP and SHA-256 checked before uploading. Two subsequent generated montage candidates were rejected because they did not satisfy the required layout. No production database or game logic changes. The 65/25/10 composition allocation is a plan, not a claim that the full category is completed. Remaining 74 images require generation, individual visual review and testing.
