@@ -1,0 +1,105 @@
+{
+  "source": "Latest generated 10-sheet numbered Technology review (01–80), not alphabetical original catalogue numbering",
+  "feedback": [
+    {
+      "number": 11,
+      "shown": "CHARGE",
+      "requested": "CHARGER",
+      "originalId": "technology:charging-station",
+      "disposition": "answer staged"
+    },
+    {
+      "number": 12,
+      "shown": "CIRCUIT BOARD",
+      "requested": "KINDLE",
+      "originalId": null,
+      "disposition": "replace artwork; original e-reader at sheet #20 also exists"
+    },
+    {
+      "number": 23,
+      "shown": "ELECTRIC KETTLE",
+      "requested": "KETTLE",
+      "originalId": "technology:electric-kettle",
+      "disposition": "answer staged"
+    },
+    {
+      "number": 24,
+      "shown": "ELECTRIC SHAVER",
+      "requested": "SHAVER",
+      "originalId": "technology:electric-shaver",
+      "disposition": "answer staged"
+    },
+    {
+      "number": 25,
+      "shown": "ELECTRIC TOOTHBRUSH",
+      "requested": "TOOTHBRUSH",
+      "originalId": "technology:electric-toothbrush",
+      "disposition": "answer staged"
+    },
+    {
+      "number": 26,
+      "shown": "EXTERNAL HARD DRIVE",
+      "requested": "HARDDRIVE",
+      "originalId": "technology:external-hard-drive",
+      "disposition": "answer staged"
+    },
+    {
+      "number": 28,
+      "shown": "FILM CAMERA",
+      "requested": "FILM",
+      "originalId": "technology:film-camera",
+      "disposition": "answer staged; replace artwork with film roll"
+    },
+    {
+      "number": 37,
+      "shown": "MOBILE PHONE",
+      "requested": "PHONE",
+      "originalId": "technology:smartphone",
+      "disposition": "answer staged"
+    },
+    {
+      "number": 42,
+      "shown": "ROBOT VACUUM",
+      "requested": "HOOVER",
+      "originalId": "technology:robot-vacuum",
+      "disposition": "answer staged"
+    },
+    {
+      "number": 43,
+      "shown": "ROUTER",
+      "requested": "CAMERA",
+      "originalId": null,
+      "disposition": "replace artwork; do not relabel router"
+    },
+    {
+      "number": 44,
+      "shown": "SAT NAV",
+      "requested": "DOORBELL",
+      "originalId": null,
+      "disposition": "replace artwork; smart doorbell also appears at #48"
+    },
+    {
+      "number": 75,
+      "shown": "HOME THERMOSTAT",
+      "requested": "THERMOSTAT",
+      "originalId": null,
+      "disposition": "review candidate not in original live catalogue; reconcile before release"
+    },
+    {
+      "number": 76,
+      "shown": "SMART BULB",
+      "requested": "BULB",
+      "originalId": "technology:smart-light-bulb",
+      "disposition": "answer staged"
+    },
+    {
+      "number": 79,
+      "shown": "GAME CONTROLLER",
+      "requested": "CONTROLLER",
+      "originalId": "technology:game-controller",
+      "disposition": "answer staged"
+    }
+  ],
+  "releaseBlocked": true,
+  "notes": "Latest generated sheets differ from original catalogue. Keep exact requested review numbers, resolve substitutions and artwork before release; do not write incorrect answers to mismatched images."
+}
