@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {preloadRound, waitForPicture} = require('../image-preloader');
+const {preloadRound, waitForPicture, ensurePicture} = require('../image-preloader');
 function mockImages() {
  const requests=[];
  class MockImage {
@@ -39,4 +39,35 @@ test('a slow picture times out safely without cancelling its background download
  const entries=preloadRound([{image:'one'}],MockImage);
  assert.equal(await waitForPicture(entries[0],1),false);
  await requests[0].load();assert.equal(await waitForPicture(entries[0]),true);
+});
+
+test('failed preload retries after reconnection; already decoded pictures are reused',async()=>{
+ const {requests,MockImage}=mockImages();
+ const entries=preloadRound([{image:'one'},{image:'two'},{image:'three'}],MockImage);
+ await requests[0].load();await requests[2].load();requests[1].onerror();
+ let online=false, wake, statuses=[];
+ const pending=ensurePicture(entries[1],{isOnline:()=>online,sleep:()=>new Promise(r=>wake=r),onStatus:s=>statuses.push(s)});
+ assert.equal(requests.length,3);assert.deepEqual(statuses,['offline']);
+ online=true;wake();await Promise.resolve();
+ assert.equal(requests.length,4);assert.equal(requests[3].url,'two');
+ await requests[3].load();assert.equal(await pending,true);
+ assert.equal(await ensurePicture(entries[0]),true);assert.equal(await ensurePicture(entries[2]),true);
+ assert.equal(requests.length,4);
+});
+test('stalled image is retried, late callbacks cannot replace the successful image',async()=>{
+ const {requests,MockImage}=mockImages();
+ const [entry]=preloadRound([{image:'one'}],MockImage);
+ const late=requests[0].onload;
+ const pending=ensurePicture(entry,{timeoutMs:2,sleep:async()=>{}});
+ while(requests.length<2) await new Promise(r=>setTimeout(r,1));
+ await requests[1].load();assert.equal(await pending,true);
+ await late();assert.equal(entry.image,requests[1]);assert.equal(entry.status,'ready');
+});
+test('cancelled recovery does not create new downloads',async()=>{
+ const {requests,MockImage}=mockImages();
+ const [entry]=preloadRound([{image:'one'}],MockImage);
+ requests[0].onerror();
+ const controller=new AbortController();
+ let wake;const pending=ensurePicture(entry,{signal:controller.signal,sleep:()=>new Promise(r=>wake=r)});
+ controller.abort();wake();assert.equal(await pending,false);assert.equal(requests.length,1);
 });
