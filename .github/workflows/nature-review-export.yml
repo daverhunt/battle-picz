@@ -1,0 +1,23 @@
+name: Nature review export
+on:
+  pull_request:
+    paths: ['.github/workflows/nature-review-export.yml','assets/images/categories/nature/**']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: |
+          mkdir -p nature-review
+          cp assets/images/categories/nature/*.webp nature-review/
+          git ls-tree HEAD assets/images/categories/nature/ > nature-review/git-blobs.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nature-review-files
+          path: nature-review/
+          retention-days: 3
