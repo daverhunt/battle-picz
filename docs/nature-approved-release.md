@@ -1,0 +1,3 @@
+# Nature approved release — 1 December 2026
+
+User approved the full numbered Nature-full-79-picture-review.pdf on 1 December. This release contains the exact 79 reviewed WebP files: 66 replacements and 13 retained original pictures. All files decoded and had unique binary hashes; all 60 newly transferred Git blobs matched the approved local bytes. The first six were already staged in draft #36. IDs, answers, paths, category unlock price and gameplay code are unchanged. The 13 retained originals were accepted as shown; this is not a claim that every old file meets the new 384px square standard. No regeneration or additional substitutions. The manifest records the approved Git blob for each image.
