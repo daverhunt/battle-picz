@@ -1,0 +1,713 @@
+[
+  {
+    "number": 1,
+    "id": "nature:acorn",
+    "answer": "ACORN",
+    "label": "ACORN",
+    "path": "assets/images/categories/nature/acorn.webp",
+    "gitBlob": "210ab8d70ff46dd35bbfc8b51125efe921a72f71",
+    "status": "approved replacement"
+  },
+  {
+    "number": 2,
+    "id": "nature:ant",
+    "answer": "ANT",
+    "label": "ANT",
+    "path": "assets/images/categories/nature/ant.webp",
+    "gitBlob": "8756a76058238e5dd95601f6b449e3ebb55f45d0",
+    "status": "approved replacement"
+  },
+  {
+    "number": 3,
+    "id": "nature:arch",
+    "answer": "ARCH",
+    "label": "ARCH",
+    "path": "assets/images/categories/nature/arch.webp",
+    "gitBlob": "c35dd99ccfffd0cd9d0abc5b3009c3b718b165be",
+    "status": "approved replacement"
+  },
+  {
+    "number": 4,
+    "id": "nature:aurora",
+    "answer": "AURORA",
+    "label": "AURORA",
+    "path": "assets/images/categories/nature/aurora.webp",
+    "gitBlob": "f84817a44945b07975719d71b3f1de0a77d8bbe0",
+    "status": "approved replacement"
+  },
+  {
+    "number": 5,
+    "id": "nature:bark",
+    "answer": "BARK",
+    "label": "BARK",
+    "path": "assets/images/categories/nature/bark.webp",
+    "gitBlob": "c3c7cc18a4951bad33f8dedc3e4f0f6043b2a278",
+    "status": "approved replacement"
+  },
+  {
+    "number": 6,
+    "id": "nature:beach",
+    "answer": "BEACH",
+    "label": "BEACH",
+    "path": "assets/images/categories/nature/beach.webp",
+    "gitBlob": "b6aff76e2c7f892f7de2c710b0f524b5a7b2c6f7",
+    "status": "approved replacement"
+  },
+  {
+    "number": 7,
+    "id": "nature:bee",
+    "answer": "BEE",
+    "label": "BEE",
+    "path": "assets/images/categories/nature/bee.webp",
+    "gitBlob": "28d25cb4477c40f1bbd0b8494170de3611f03078",
+    "status": "approved replacement"
+  },
+  {
+    "number": 8,
+    "id": "nature:beetle",
+    "answer": "BEETLE",
+    "label": "BEETLE",
+    "path": "assets/images/categories/nature/beetle.webp",
+    "gitBlob": "7ed9fa2656d382be529bd79d21f8e7ffa13770d3",
+    "status": "approved replacement"
+  },
+  {
+    "number": 9,
+    "id": "nature:berries",
+    "answer": "BERRIES",
+    "label": "BERRIES",
+    "path": "assets/images/categories/nature/berries.webp",
+    "gitBlob": "0ee61b2f0d592394a13e8ec00b422a2887e6569f",
+    "status": "approved replacement"
+  },
+  {
+    "number": 10,
+    "id": "nature:boulder",
+    "answer": "BOULDER",
+    "label": "BOULDER",
+    "path": "assets/images/categories/nature/boulder.webp",
+    "gitBlob": "92ce70c6cecaa7064c45bbb4aa5b2821e927ca4c",
+    "status": "approved replacement"
+  },
+  {
+    "number": 11,
+    "id": "nature:bramble",
+    "answer": "BRAMBLE",
+    "label": "BRAMBLE",
+    "path": "assets/images/categories/nature/bramble.webp",
+    "gitBlob": "22a2dde1724a84f9bd16c6a061415cbcabcf3f57",
+    "status": "approved replacement"
+  },
+  {
+    "number": 12,
+    "id": "nature:branch",
+    "answer": "BRANCH",
+    "label": "BRANCH",
+    "path": "assets/images/categories/nature/branch.webp",
+    "gitBlob": "486c016dd603f0cb3713e1722e30c795a87a0395",
+    "status": "approved replacement"
+  },
+  {
+    "number": 13,
+    "id": "nature:butterfly",
+    "answer": "BUTTERFLY",
+    "label": "BUTTERFLY",
+    "path": "assets/images/categories/nature/butterfly.webp",
+    "gitBlob": "deaea14b9348f6f168c2763851cd83b7e727b5ee",
+    "status": "approved replacement"
+  },
+  {
+    "number": 14,
+    "id": "nature:canyon",
+    "answer": "CANYON",
+    "label": "CANYON",
+    "path": "assets/images/categories/nature/canyon.webp",
+    "gitBlob": "4aead0437b91f9db8016cef333dc6f12336f490a",
+    "status": "approved replacement"
+  },
+  {
+    "number": 15,
+    "id": "nature:caterpillar",
+    "answer": "CATERPILLAR",
+    "label": "CATERPILLAR",
+    "path": "assets/images/categories/nature/caterpillar.webp",
+    "gitBlob": "a2a752df071406bb348e452e58b90a28eab56dfd",
+    "status": "approved replacement"
+  },
+  {
+    "number": 16,
+    "id": "nature:cave",
+    "answer": "CAVE",
+    "label": "CAVE",
+    "path": "assets/images/categories/nature/cave.webp",
+    "gitBlob": "acffbb1b4aa32b9f050ea09382f85e2c1d3329db",
+    "status": "approved replacement"
+  },
+  {
+    "number": 17,
+    "id": "nature:chestnut",
+    "answer": "CHESTNUT",
+    "label": "CHESTNUT",
+    "path": "assets/images/categories/nature/chestnut.webp",
+    "gitBlob": "33c155ad86f085b3ad6415e635105d2afe038f6c",
+    "status": "approved replacement"
+  },
+  {
+    "number": 18,
+    "id": "nature:cliff",
+    "answer": "CLIFF",
+    "label": "CLIFF",
+    "path": "assets/images/categories/nature/cliff.webp",
+    "gitBlob": "8a6d30d08131a45543951c8fac01c240d1f7ffd8",
+    "status": "approved replacement"
+  },
+  {
+    "number": 19,
+    "id": "nature:cloud",
+    "answer": "CLOUD",
+    "label": "CLOUD",
+    "path": "assets/images/categories/nature/cloud.webp",
+    "gitBlob": "1d448441c5d11f735d4b6a0cb1f89e3dbdd8723f",
+    "status": "approved replacement"
+  },
+  {
+    "number": 20,
+    "id": "nature:conker",
+    "answer": "CONKER",
+    "label": "CONKER",
+    "path": "assets/images/categories/nature/conker.webp",
+    "gitBlob": "b22214c1c2540ad510c7d10c576a699a16027b15",
+    "status": "approved replacement"
+  },
+  {
+    "number": 21,
+    "id": "nature:coral-reef",
+    "answer": "CORALREEF",
+    "label": "CORAL REEF",
+    "path": "assets/images/categories/nature/coral-reef.webp",
+    "gitBlob": "9e6a458b00eb394af8ef76a0f89f8118f6488456",
+    "status": "approved replacement"
+  },
+  {
+    "number": 22,
+    "id": "nature:creek",
+    "answer": "CREEK",
+    "label": "CREEK",
+    "path": "assets/images/categories/nature/creek.webp",
+    "gitBlob": "b9f4b8ccfabe9ca8244aed5d4b1a44d1375cf771",
+    "status": "approved replacement"
+  },
+  {
+    "number": 23,
+    "id": "nature:desert",
+    "answer": "DESERT",
+    "label": "DESERT",
+    "path": "assets/images/categories/nature/desert.webp",
+    "gitBlob": "76c71464b5000ab60ce817269d68c5a04f3aa79f",
+    "status": "approved replacement"
+  },
+  {
+    "number": 24,
+    "id": "nature:dew",
+    "answer": "DEW",
+    "label": "DEW",
+    "path": "assets/images/categories/nature/dew.webp",
+    "gitBlob": "3b2cbf7d8018f4ccbc63098b4a557c1785285548",
+    "status": "approved replacement"
+  },
+  {
+    "number": 25,
+    "id": "nature:dragonfly",
+    "answer": "DRAGONFLY",
+    "label": "DRAGONFLY",
+    "path": "assets/images/categories/nature/dragonfly.webp",
+    "gitBlob": "f89475567b3b24af0a7603e9765a0ba76761e976",
+    "status": "approved replacement"
+  },
+  {
+    "number": 26,
+    "id": "nature:forest",
+    "answer": "FOREST",
+    "label": "FOREST",
+    "path": "assets/images/categories/nature/forest.webp",
+    "gitBlob": "6c2bea63fad8e2acc9a3375581f49c9cfc61448a",
+    "status": "approved replacement"
+  },
+  {
+    "number": 27,
+    "id": "nature:geyser",
+    "answer": "GEYSER",
+    "label": "GEYSER",
+    "path": "assets/images/categories/nature/geyser.webp",
+    "gitBlob": "0c84fd725569fd8a2d214b3821b9ff3a82487ef6",
+    "status": "approved replacement"
+  },
+  {
+    "number": 28,
+    "id": "nature:glacier",
+    "answer": "GLACIER",
+    "label": "GLACIER",
+    "path": "assets/images/categories/nature/glacier.webp",
+    "gitBlob": "8000bfbf69d35efbde9122166b2b47cd314ae5cd",
+    "status": "approved replacement"
+  },
+  {
+    "number": 29,
+    "id": "nature:grass",
+    "answer": "GRASS",
+    "label": "GRASS",
+    "path": "assets/images/categories/nature/grass.webp",
+    "gitBlob": "7ffef2faac8f528414aed9e45a56f9a088fefec8",
+    "status": "approved replacement"
+  },
+  {
+    "number": 30,
+    "id": "nature:heather",
+    "answer": "HEATHER",
+    "label": "HEATHER",
+    "path": "assets/images/categories/nature/heather.webp",
+    "gitBlob": "a5e4d088b62d2c401a935ea64869809d3028320e",
+    "status": "approved replacement"
+  },
+  {
+    "number": 31,
+    "id": "nature:hills",
+    "answer": "HILLS",
+    "label": "HILLS",
+    "path": "assets/images/categories/nature/hills.webp",
+    "gitBlob": "14cb5dc7a312c050ec6897dc021fa6e8261012ac",
+    "status": "approved replacement"
+  },
+  {
+    "number": 32,
+    "id": "nature:ice",
+    "answer": "ICE",
+    "label": "ICE",
+    "path": "assets/images/categories/nature/ice.webp",
+    "gitBlob": "1a6b2cba59fa9663d107e7903ba501a51e322483",
+    "status": "approved replacement"
+  },
+  {
+    "number": 33,
+    "id": "nature:iceberg",
+    "answer": "ICEBERG",
+    "label": "ICEBERG",
+    "path": "assets/images/categories/nature/iceberg.webp",
+    "gitBlob": "06d0b36b91a4a0634d86bd8c777286a8ed16c769",
+    "status": "approved replacement"
+  },
+  {
+    "number": 34,
+    "id": "nature:island",
+    "answer": "ISLAND",
+    "label": "ISLAND",
+    "path": "assets/images/categories/nature/island.webp",
+    "gitBlob": "cdae1151c6495e6d4e3a85c868f04a772049ba04",
+    "status": "approved replacement"
+  },
+  {
+    "number": 35,
+    "id": "nature:ivy",
+    "answer": "IVY",
+    "label": "IVY",
+    "path": "assets/images/categories/nature/ivy.webp",
+    "gitBlob": "2eabea9e8069af0d91d0d8a9321dd097187f69d3",
+    "status": "approved replacement"
+  },
+  {
+    "number": 36,
+    "id": "nature:ladybird",
+    "answer": "LADYBIRD",
+    "label": "LADYBIRD",
+    "path": "assets/images/categories/nature/ladybird.webp",
+    "gitBlob": "8f2d78ff68e6b0e4809e389d3486838b65e96b1b",
+    "status": "approved replacement"
+  },
+  {
+    "number": 37,
+    "id": "nature:lake",
+    "answer": "LAKE",
+    "label": "LAKE",
+    "path": "assets/images/categories/nature/lake.webp",
+    "gitBlob": "862e349b451480b1e35c2ed320ea40f9274528d8",
+    "status": "approved replacement"
+  },
+  {
+    "number": 38,
+    "id": "nature:leaf",
+    "answer": "LEAF",
+    "label": "LEAF",
+    "path": "assets/images/categories/nature/leaf.webp",
+    "gitBlob": "fb7bea359dc22ee5cb608c8675d2e137fb9535aa",
+    "status": "approved replacement"
+  },
+  {
+    "number": 39,
+    "id": "nature:lichen",
+    "answer": "LICHEN",
+    "label": "LICHEN",
+    "path": "assets/images/categories/nature/lichen.webp",
+    "gitBlob": "f8c94704a4f2c19427c52d883ec65c98a616f3d7",
+    "status": "approved replacement"
+  },
+  {
+    "number": 40,
+    "id": "nature:lightning",
+    "answer": "LIGHTNING",
+    "label": "LIGHTNING",
+    "path": "assets/images/categories/nature/lightning.webp",
+    "gitBlob": "3524950b62481a148671886ae4873a090211c20c",
+    "status": "approved replacement"
+  },
+  {
+    "number": 41,
+    "id": "nature:meadow",
+    "answer": "MEADOW",
+    "label": "MEADOW",
+    "path": "assets/images/categories/nature/meadow.webp",
+    "gitBlob": "1969e56455245880d38d3926328591a32942d8ac",
+    "status": "approved replacement"
+  },
+  {
+    "number": 42,
+    "id": "nature:moon",
+    "answer": "MOON",
+    "label": "MOON",
+    "path": "assets/images/categories/nature/moon.webp",
+    "gitBlob": "314c1f166bdb6c7109daf5ca725b08e8fb9a50e5",
+    "status": "approved replacement"
+  },
+  {
+    "number": 43,
+    "id": "nature:moss",
+    "answer": "MOSS",
+    "label": "MOSS",
+    "path": "assets/images/categories/nature/moss.webp",
+    "gitBlob": "89c0819cfb80d0eb1f75b797d36f64f40a9a4031",
+    "status": "approved replacement"
+  },
+  {
+    "number": 44,
+    "id": "nature:mountain",
+    "answer": "MOUNTAIN",
+    "label": "MOUNTAIN",
+    "path": "assets/images/categories/nature/mountain.webp",
+    "gitBlob": "7ccabac28004296527f2e62292e04f1b69487fea",
+    "status": "approved replacement"
+  },
+  {
+    "number": 45,
+    "id": "nature:mud",
+    "answer": "MUD",
+    "label": "MUD",
+    "path": "assets/images/categories/nature/mud.webp",
+    "gitBlob": "993165f7915dd5d23bf8879cb3bc8741651aab03",
+    "status": "approved replacement"
+  },
+  {
+    "number": 46,
+    "id": "nature:mushroom",
+    "answer": "MUSHROOM",
+    "label": "MUSHROOM",
+    "path": "assets/images/categories/nature/mushroom.webp",
+    "gitBlob": "67b73e92779163a2a5829614c9c445b5fca539e0",
+    "status": "approved replacement"
+  },
+  {
+    "number": 47,
+    "id": "nature:ocean",
+    "answer": "OCEAN",
+    "label": "OCEAN",
+    "path": "assets/images/categories/nature/ocean.webp",
+    "gitBlob": "e8cf807db09de1c8db828e9e022581b33ccbdb6c",
+    "status": "approved replacement"
+  },
+  {
+    "number": 48,
+    "id": "nature:pebble",
+    "answer": "PEBBLE",
+    "label": "PEBBLE",
+    "path": "assets/images/categories/nature/pebble.webp",
+    "gitBlob": "b5871c4371af84495d99316df111c279d165ec38",
+    "status": "approved replacement"
+  },
+  {
+    "number": 49,
+    "id": "nature:pine-cone",
+    "answer": "PINECONE",
+    "label": "PINE CONE",
+    "path": "assets/images/categories/nature/pine-cone.webp",
+    "gitBlob": "3cd8b430aa0232104109003e3d8f92021d95e5ba",
+    "status": "approved replacement"
+  },
+  {
+    "number": 50,
+    "id": "nature:puddle",
+    "answer": "PUDDLE",
+    "label": "PUDDLE",
+    "path": "assets/images/categories/nature/puddle.webp",
+    "gitBlob": "60f249794ea69c0bd17037bee185ccb265cb4f39",
+    "status": "approved replacement"
+  },
+  {
+    "number": 51,
+    "id": "nature:rain",
+    "answer": "RAIN",
+    "label": "RAIN",
+    "path": "assets/images/categories/nature/rain.webp",
+    "gitBlob": "d9dbf35b69221b266f07fbf036a0f21180c5ad60",
+    "status": "approved replacement"
+  },
+  {
+    "number": 52,
+    "id": "nature:rainbow",
+    "answer": "RAINBOW",
+    "label": "RAINBOW",
+    "path": "assets/images/categories/nature/rainbow.webp",
+    "gitBlob": "73e958dafddfd0c2c8c29b2fe68c02eaf3b183ba",
+    "status": "approved replacement"
+  },
+  {
+    "number": 53,
+    "id": "nature:reeds",
+    "answer": "REEDS",
+    "label": "REEDS",
+    "path": "assets/images/categories/nature/reeds.webp",
+    "gitBlob": "681f635276bf130b24cd91b68f10692900c41da6",
+    "status": "approved replacement"
+  },
+  {
+    "number": 54,
+    "id": "nature:river",
+    "answer": "RIVER",
+    "label": "RIVER",
+    "path": "assets/images/categories/nature/river.webp",
+    "gitBlob": "9893371c74d62887d97272be37c7f134465610e2",
+    "status": "approved replacement"
+  },
+  {
+    "number": 55,
+    "id": "nature:rock",
+    "answer": "ROCK",
+    "label": "ROCK",
+    "path": "assets/images/categories/nature/rock.webp",
+    "gitBlob": "8b2e200723d47f00896b9564a55f131947991f6f",
+    "status": "approved replacement"
+  },
+  {
+    "number": 56,
+    "id": "nature:roots",
+    "answer": "ROOTS",
+    "label": "ROOTS",
+    "path": "assets/images/categories/nature/roots.webp",
+    "gitBlob": "f2b1d35a4446e0883e507154641843ff13f08862",
+    "status": "approved replacement"
+  },
+  {
+    "number": 57,
+    "id": "nature:sand-dune",
+    "answer": "SANDDUNE",
+    "label": "SAND DUNE",
+    "path": "assets/images/categories/nature/sand-dune.webp",
+    "gitBlob": "5e8a0d2d03f1a8eaf8f458c434d1291b055f69fc",
+    "status": "approved replacement"
+  },
+  {
+    "number": 58,
+    "id": "nature:sand",
+    "answer": "SAND",
+    "label": "SAND",
+    "path": "assets/images/categories/nature/sand.webp",
+    "gitBlob": "ebc755540a32cf7d7b450b49d43ef88d011676f9",
+    "status": "approved replacement"
+  },
+  {
+    "number": 59,
+    "id": "nature:seed",
+    "answer": "SEED",
+    "label": "SEED",
+    "path": "assets/images/categories/nature/seed.webp",
+    "gitBlob": "7ced97617bb8409be902c01cc541201070e33957",
+    "status": "approved replacement"
+  },
+  {
+    "number": 60,
+    "id": "nature:snail",
+    "answer": "SNAIL",
+    "label": "SNAIL",
+    "path": "assets/images/categories/nature/snail.webp",
+    "gitBlob": "dff744ca233cbf3685022592d5f78de08b916109",
+    "status": "approved replacement"
+  },
+  {
+    "number": 61,
+    "id": "nature:snow",
+    "answer": "SNOW",
+    "label": "SNOW",
+    "path": "assets/images/categories/nature/snow.webp",
+    "gitBlob": "6b4c5c42ee776972bd2c92a9f7ebd893a2cc3d86",
+    "status": "approved replacement"
+  },
+  {
+    "number": 62,
+    "id": "nature:snowflake",
+    "answer": "SNOWFLAKE",
+    "label": "SNOWFLAKE",
+    "path": "assets/images/categories/nature/snowflake.webp",
+    "gitBlob": "d0117a2e008bfde7337ba54ba8e9b0fde3f9f948",
+    "status": "approved replacement"
+  },
+  {
+    "number": 63,
+    "id": "nature:soil",
+    "answer": "SOIL",
+    "label": "SOIL",
+    "path": "assets/images/categories/nature/soil.webp",
+    "gitBlob": "dae597a89e5124688382eeabb567509d33313906",
+    "status": "approved replacement"
+  },
+  {
+    "number": 64,
+    "id": "nature:spider-web",
+    "answer": "SPIDERWEB",
+    "label": "SPIDER WEB",
+    "path": "assets/images/categories/nature/spider-web.webp",
+    "gitBlob": "0974da31eecaafbbe8ded4dbd441466d085004eb",
+    "status": "approved replacement"
+  },
+  {
+    "number": 65,
+    "id": "nature:spider",
+    "answer": "SPIDER",
+    "label": "SPIDER",
+    "path": "assets/images/categories/nature/spider.webp",
+    "gitBlob": "7aff146def43ae5c7b2c49a253d7521584676a06",
+    "status": "approved replacement"
+  },
+  {
+    "number": 66,
+    "id": "nature:stars",
+    "answer": "STARS",
+    "label": "STARS",
+    "path": "assets/images/categories/nature/stars.webp",
+    "gitBlob": "d12f2bfbf699d45e3de1562b232154cde285b3e6",
+    "status": "approved replacement"
+  },
+  {
+    "number": 67,
+    "id": "nature:stone",
+    "answer": "STONE",
+    "label": "STONE",
+    "path": "assets/images/categories/nature/stone.webp",
+    "gitBlob": "977581e3ad4529a94540d9c4271a90b1de42800c",
+    "status": "approved retained original"
+  },
+  {
+    "number": 68,
+    "id": "nature:storm",
+    "answer": "STORM",
+    "label": "STORM",
+    "path": "assets/images/categories/nature/storm.webp",
+    "gitBlob": "6ed56feb4b5aafb663e176e70fa37a72703bce98",
+    "status": "approved retained original"
+  },
+  {
+    "number": 69,
+    "id": "nature:sunbeam",
+    "answer": "SUNBEAM",
+    "label": "SUNBEAM",
+    "path": "assets/images/categories/nature/sunbeam.webp",
+    "gitBlob": "34e563bda4f9c2d16b2f629c1285ea8f5535932a",
+    "status": "approved retained original"
+  },
+  {
+    "number": 70,
+    "id": "nature:sunset",
+    "answer": "SUNSET",
+    "label": "SUNSET",
+    "path": "assets/images/categories/nature/sunset.webp",
+    "gitBlob": "2871f5ba4f31032d88c279881ec91de3222fe299",
+    "status": "approved retained original"
+  },
+  {
+    "number": 71,
+    "id": "nature:swamp",
+    "answer": "SWAMP",
+    "label": "SWAMP",
+    "path": "assets/images/categories/nature/swamp.webp",
+    "gitBlob": "95271134087fe0e552dc8e89e0b327920b7ad1bc",
+    "status": "approved retained original"
+  },
+  {
+    "number": 72,
+    "id": "nature:thunderstorm",
+    "answer": "THUNDERSTORM",
+    "label": "THUNDERSTORM",
+    "path": "assets/images/categories/nature/thunderstorm.webp",
+    "gitBlob": "63245980f06862c69ee79ebf063a4e073f3ac0a7",
+    "status": "approved retained original"
+  },
+  {
+    "number": 73,
+    "id": "nature:tornado",
+    "answer": "TORNADO",
+    "label": "TORNADO",
+    "path": "assets/images/categories/nature/tornado.webp",
+    "gitBlob": "1a8be564d9f9be8888a68220e8f35bf4cb925097",
+    "status": "approved retained original"
+  },
+  {
+    "number": 74,
+    "id": "nature:tree",
+    "answer": "TREE",
+    "label": "TREE",
+    "path": "assets/images/categories/nature/tree.webp",
+    "gitBlob": "524e7d471e225111d3e103c26f45dcc3e9cbb27c",
+    "status": "approved retained original"
+  },
+  {
+    "number": 75,
+    "id": "nature:valley",
+    "answer": "VALLEY",
+    "label": "VALLEY",
+    "path": "assets/images/categories/nature/valley.webp",
+    "gitBlob": "e298e182aa529ca8b4f3c79694b18857857d94eb",
+    "status": "approved retained original"
+  },
+  {
+    "number": 76,
+    "id": "nature:vine",
+    "answer": "VINE",
+    "label": "VINE",
+    "path": "assets/images/categories/nature/vine.webp",
+    "gitBlob": "63d96b4f0d028618d7f49122abb7a09239e0fde4",
+    "status": "approved retained original"
+  },
+  {
+    "number": 77,
+    "id": "nature:volcano",
+    "answer": "VOLCANO",
+    "label": "VOLCANO",
+    "path": "assets/images/categories/nature/volcano.webp",
+    "gitBlob": "436e5e50b2b87a7f233412538e2cc4ff5cebe058",
+    "status": "approved retained original"
+  },
+  {
+    "number": 78,
+    "id": "nature:waterfall",
+    "answer": "WATERFALL",
+    "label": "WATERFALL",
+    "path": "assets/images/categories/nature/waterfall.webp",
+    "gitBlob": "7ebcb661ca0b2e0c69ac11e79ae64b005eb896aa",
+    "status": "approved retained original"
+  },
+  {
+    "number": 79,
+    "id": "nature:worm",
+    "answer": "WORM",
+    "label": "WORM",
+    "path": "assets/images/categories/nature/worm.webp",
+    "gitBlob": "11c229e32835f06c5ea84c0ecb03f79b522162bc",
+    "status": "approved retained original"
+  }
+]
