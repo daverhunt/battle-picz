@@ -2,7 +2,7 @@
   const catalogue = [
     ['ANIMALS','Animals',0],['FOOD','Food & Drink',0],['OBJECTS','Everyday Objects',0],['TRANSPORT','Transport',0],
     ['SPORT','Sport',20],['LANDMARKS','Famous Landmarks',30],['MUSIC','Musical Instruments',20],['PLANTS','Plants & Flowers',20],
-    ['TOOLS','Tools & DIY',20],['JOBS','Jobs & Professions',25],['SPACE','Space',30],['CLOTHING','Clothing & Accessories',20],['NATURE','Nature',20]
+    ['TOOLS','Tools & DIY',20],['JOBS','Jobs & Professions',25],['SPACE','Space',30],['CLOTHING','Clothing & Accessories',20],['NATURE','Nature',20],['FLAGS','Flags',30]
   ];
   let rendering = 0;
   async function render(container, onChoose) {
@@ -51,7 +51,7 @@
       for (const category of [...data.categories].sort((a,b) => Number(b.owned) - Number(a.owned))) {
         const ready = category.pictureCount >= 3;
         const button = document.createElement('button');button.type='button';button.className='category-card' + (category.owned ? '' : ' is-locked');
-        const label=document.createElement('strong');label.textContent=category.name;
+        const label=document.createElement('strong');label.textContent=category.id==='FLAGS' ? category.name+' · Hard' : category.name;
         const badge=document.createElement('span');badge.className='category-card-badge';
         if (!ready) badge.textContent='SOON';
         else if (category.owned) badge.textContent='PLAY';
