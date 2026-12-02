@@ -1,0 +1,502 @@
+[
+  {
+    "code": "gb",
+    "label": "United Kingdom",
+    "region": "Europe"
+  },
+  {
+    "code": "ie",
+    "label": "Ireland",
+    "region": "Europe"
+  },
+  {
+    "code": "fr",
+    "label": "France",
+    "region": "Europe"
+  },
+  {
+    "code": "es",
+    "label": "Spain",
+    "region": "Europe"
+  },
+  {
+    "code": "pt",
+    "label": "Portugal",
+    "region": "Europe"
+  },
+  {
+    "code": "it",
+    "label": "Italy",
+    "region": "Europe"
+  },
+  {
+    "code": "de",
+    "label": "Germany",
+    "region": "Europe"
+  },
+  {
+    "code": "nl",
+    "label": "Netherlands",
+    "region": "Europe"
+  },
+  {
+    "code": "be",
+    "label": "Belgium",
+    "region": "Europe"
+  },
+  {
+    "code": "ch",
+    "label": "Switzerland",
+    "region": "Europe"
+  },
+  {
+    "code": "at",
+    "label": "Austria",
+    "region": "Europe"
+  },
+  {
+    "code": "dk",
+    "label": "Denmark",
+    "region": "Europe"
+  },
+  {
+    "code": "no",
+    "label": "Norway",
+    "region": "Europe"
+  },
+  {
+    "code": "se",
+    "label": "Sweden",
+    "region": "Europe"
+  },
+  {
+    "code": "fi",
+    "label": "Finland",
+    "region": "Europe"
+  },
+  {
+    "code": "is",
+    "label": "Iceland",
+    "region": "Europe"
+  },
+  {
+    "code": "gr",
+    "label": "Greece",
+    "region": "Europe"
+  },
+  {
+    "code": "tr",
+    "label": "Turkey",
+    "region": "Europe"
+  },
+  {
+    "code": "pl",
+    "label": "Poland",
+    "region": "Europe"
+  },
+  {
+    "code": "cz",
+    "label": "Czech Republic",
+    "region": "Europe"
+  },
+  {
+    "code": "sk",
+    "label": "Slovakia",
+    "region": "Europe"
+  },
+  {
+    "code": "hu",
+    "label": "Hungary",
+    "region": "Europe"
+  },
+  {
+    "code": "ro",
+    "label": "Romania",
+    "region": "Europe"
+  },
+  {
+    "code": "bg",
+    "label": "Bulgaria",
+    "region": "Europe"
+  },
+  {
+    "code": "hr",
+    "label": "Croatia",
+    "region": "Europe"
+  },
+  {
+    "code": "rs",
+    "label": "Serbia",
+    "region": "Europe"
+  },
+  {
+    "code": "ua",
+    "label": "Ukraine",
+    "region": "Europe"
+  },
+  {
+    "code": "ru",
+    "label": "Russia",
+    "region": "Europe"
+  },
+  {
+    "code": "ee",
+    "label": "Estonia",
+    "region": "Europe"
+  },
+  {
+    "code": "lv",
+    "label": "Latvia",
+    "region": "Europe"
+  },
+  {
+    "code": "lt",
+    "label": "Lithuania",
+    "region": "Europe"
+  },
+  {
+    "code": "si",
+    "label": "Slovenia",
+    "region": "Europe"
+  },
+  {
+    "code": "al",
+    "label": "Albania",
+    "region": "Europe"
+  },
+  {
+    "code": "cn",
+    "label": "China",
+    "region": "Asia"
+  },
+  {
+    "code": "jp",
+    "label": "Japan",
+    "region": "Asia"
+  },
+  {
+    "code": "kr",
+    "label": "South Korea",
+    "region": "Asia"
+  },
+  {
+    "code": "kp",
+    "label": "North Korea",
+    "region": "Asia"
+  },
+  {
+    "code": "in",
+    "label": "India",
+    "region": "Asia"
+  },
+  {
+    "code": "pk",
+    "label": "Pakistan",
+    "region": "Asia"
+  },
+  {
+    "code": "bd",
+    "label": "Bangladesh",
+    "region": "Asia"
+  },
+  {
+    "code": "lk",
+    "label": "Sri Lanka",
+    "region": "Asia"
+  },
+  {
+    "code": "np",
+    "label": "Nepal",
+    "region": "Asia"
+  },
+  {
+    "code": "bt",
+    "label": "Bhutan",
+    "region": "Asia"
+  },
+  {
+    "code": "th",
+    "label": "Thailand",
+    "region": "Asia"
+  },
+  {
+    "code": "vn",
+    "label": "Vietnam",
+    "region": "Asia"
+  },
+  {
+    "code": "kh",
+    "label": "Cambodia",
+    "region": "Asia"
+  },
+  {
+    "code": "la",
+    "label": "Laos",
+    "region": "Asia"
+  },
+  {
+    "code": "mm",
+    "label": "Myanmar",
+    "region": "Asia"
+  },
+  {
+    "code": "my",
+    "label": "Malaysia",
+    "region": "Asia"
+  },
+  {
+    "code": "sg",
+    "label": "Singapore",
+    "region": "Asia"
+  },
+  {
+    "code": "id",
+    "label": "Indonesia",
+    "region": "Asia"
+  },
+  {
+    "code": "ph",
+    "label": "Philippines",
+    "region": "Asia"
+  },
+  {
+    "code": "mn",
+    "label": "Mongolia",
+    "region": "Asia"
+  },
+  {
+    "code": "kz",
+    "label": "Kazakhstan",
+    "region": "Asia"
+  },
+  {
+    "code": "sa",
+    "label": "Saudi Arabia",
+    "region": "Asia"
+  },
+  {
+    "code": "ae",
+    "label": "United Arab Emirates",
+    "region": "Asia"
+  },
+  {
+    "code": "il",
+    "label": "Israel",
+    "region": "Asia"
+  },
+  {
+    "code": "jo",
+    "label": "Jordan",
+    "region": "Asia"
+  },
+  {
+    "code": "ir",
+    "label": "Iran",
+    "region": "Asia"
+  },
+  {
+    "code": "iq",
+    "label": "Iraq",
+    "region": "Asia"
+  },
+  {
+    "code": "us",
+    "label": "USA",
+    "region": "Americas"
+  },
+  {
+    "code": "ca",
+    "label": "Canada",
+    "region": "Americas"
+  },
+  {
+    "code": "mx",
+    "label": "Mexico",
+    "region": "Americas"
+  },
+  {
+    "code": "br",
+    "label": "Brazil",
+    "region": "Americas"
+  },
+  {
+    "code": "ar",
+    "label": "Argentina",
+    "region": "Americas"
+  },
+  {
+    "code": "cl",
+    "label": "Chile",
+    "region": "Americas"
+  },
+  {
+    "code": "co",
+    "label": "Colombia",
+    "region": "Americas"
+  },
+  {
+    "code": "pe",
+    "label": "Peru",
+    "region": "Americas"
+  },
+  {
+    "code": "uy",
+    "label": "Uruguay",
+    "region": "Americas"
+  },
+  {
+    "code": "ec",
+    "label": "Ecuador",
+    "region": "Americas"
+  },
+  {
+    "code": "bo",
+    "label": "Bolivia",
+    "region": "Americas"
+  },
+  {
+    "code": "py",
+    "label": "Paraguay",
+    "region": "Americas"
+  },
+  {
+    "code": "ve",
+    "label": "Venezuela",
+    "region": "Americas"
+  },
+  {
+    "code": "cu",
+    "label": "Cuba",
+    "region": "Americas"
+  },
+  {
+    "code": "jm",
+    "label": "Jamaica",
+    "region": "Americas"
+  },
+  {
+    "code": "do",
+    "label": "Dominican Republic",
+    "region": "Americas"
+  },
+  {
+    "code": "ht",
+    "label": "Haiti",
+    "region": "Americas"
+  },
+  {
+    "code": "cr",
+    "label": "Costa Rica",
+    "region": "Americas"
+  },
+  {
+    "code": "pa",
+    "label": "Panama",
+    "region": "Americas"
+  },
+  {
+    "code": "gt",
+    "label": "Guatemala",
+    "region": "Americas"
+  },
+  {
+    "code": "eg",
+    "label": "Egypt",
+    "region": "Africa"
+  },
+  {
+    "code": "za",
+    "label": "South Africa",
+    "region": "Africa"
+  },
+  {
+    "code": "ma",
+    "label": "Morocco",
+    "region": "Africa"
+  },
+  {
+    "code": "dz",
+    "label": "Algeria",
+    "region": "Africa"
+  },
+  {
+    "code": "tn",
+    "label": "Tunisia",
+    "region": "Africa"
+  },
+  {
+    "code": "ke",
+    "label": "Kenya",
+    "region": "Africa"
+  },
+  {
+    "code": "et",
+    "label": "Ethiopia",
+    "region": "Africa"
+  },
+  {
+    "code": "ng",
+    "label": "Nigeria",
+    "region": "Africa"
+  },
+  {
+    "code": "gh",
+    "label": "Ghana",
+    "region": "Africa"
+  },
+  {
+    "code": "sn",
+    "label": "Senegal",
+    "region": "Africa"
+  },
+  {
+    "code": "cm",
+    "label": "Cameroon",
+    "region": "Africa"
+  },
+  {
+    "code": "ci",
+    "label": "Ivory Coast",
+    "region": "Africa"
+  },
+  {
+    "code": "tz",
+    "label": "Tanzania",
+    "region": "Africa"
+  },
+  {
+    "code": "ug",
+    "label": "Uganda",
+    "region": "Africa"
+  },
+  {
+    "code": "zw",
+    "label": "Zimbabwe",
+    "region": "Africa"
+  },
+  {
+    "code": "mg",
+    "label": "Madagascar",
+    "region": "Africa"
+  },
+  {
+    "code": "au",
+    "label": "Australia",
+    "region": "Oceania"
+  },
+  {
+    "code": "nz",
+    "label": "New Zealand",
+    "region": "Oceania"
+  },
+  {
+    "code": "fj",
+    "label": "Fiji",
+    "region": "Oceania"
+  },
+  {
+    "code": "ws",
+    "label": "Samoa",
+    "region": "Oceania"
+  }
+]
