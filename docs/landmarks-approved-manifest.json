@@ -1,0 +1,1352 @@
+[
+  {
+    "number": 1,
+    "name": "01-eiffeltower",
+    "width": 384,
+    "bytes": 28444,
+    "gitBlob": "f0d83ee6056669f47993937f7117c0b15a177734",
+    "sha256": "0c63e31a3496a73dc7159e20aad661b12bb13fded3031ffc7feda51bc23d2cf0",
+    "question": {
+      "id": "landmarks:eiffeltower",
+      "a": "EIFFELTOWER",
+      "label": "EIFFEL TOWER",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/01-eiffeltower.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 2,
+    "name": "02-bigben",
+    "width": 384,
+    "bytes": 30958,
+    "gitBlob": "e8b056c2bb9493a499a8abc5b6e152986a20f7e9",
+    "sha256": "19d61adedbe1721a0d2dcd28c6c38706ed52454b4b6487e151b9db8964caf33f",
+    "question": {
+      "id": "landmarks:bigben",
+      "a": "BIGBEN",
+      "label": "BIG BEN",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/02-bigben.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 3,
+    "name": "03-colosseum",
+    "width": 384,
+    "bytes": 39770,
+    "gitBlob": "da96409b0b0842d72955b52a1c7cb1be46578efc",
+    "sha256": "3f17c4c465de6ff28a14079baf370509311a0a49763725f938a33687f5eefa3e",
+    "question": {
+      "id": "landmarks:colosseum",
+      "a": "COLOSSEUM",
+      "label": "COLOSSEUM",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/03-colosseum.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 4,
+    "name": "04-greatwallofchina",
+    "width": 384,
+    "bytes": 52114,
+    "gitBlob": "f23530c92eb5751d2e2ff53c33e64e266ee0ee11",
+    "sha256": "0f3be6b663b8d8e98fc4d530fc2ea160843b9d11891fb515a15e0f7cdab80d2d",
+    "question": {
+      "id": "landmarks:greatwallofchina",
+      "a": "GREATWALLOFCHINA",
+      "label": "GREAT WALL OF CHINA",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/04-greatwallofchina.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 5,
+    "name": "05-pyramidsofgiza",
+    "width": 384,
+    "bytes": 35190,
+    "gitBlob": "982041e49c7aa0e0ba967347bb895c02a8b7a4c5",
+    "sha256": "b28bfb51cbf86b92dd25025d99f4ebe327233675e0a68908fbe64ce36a64c81e",
+    "question": {
+      "id": "landmarks:pyramidsofgiza",
+      "a": "PYRAMIDSOFGIZA",
+      "label": "PYRAMIDS OF GIZA",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/05-pyramidsofgiza.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 6,
+    "name": "06-christtheredeemer",
+    "width": 384,
+    "bytes": 24838,
+    "gitBlob": "eb0489e3c3f20d995c355bc5f49bdaea6c028d01",
+    "sha256": "f7aa3ef212f082f0540f4b95338df74bf94efa1722d0fcfc436959f466a46c5b",
+    "question": {
+      "id": "landmarks:christtheredeemer",
+      "a": "CHRISTTHEREDEEMER",
+      "label": "CHRIST THE REDEEMER",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/06-christtheredeemer.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 7,
+    "name": "07-towerbridge",
+    "width": 384,
+    "bytes": 35414,
+    "gitBlob": "c3b28f76c612a9bbf4a18958cb0411190a132dc2",
+    "sha256": "55883f84b2878a7e06e1b1bc12cbce336f7be4d561eba33ecd216b4bef910a39",
+    "question": {
+      "id": "landmarks:towerbridge",
+      "a": "TOWERBRIDGE",
+      "label": "TOWER BRIDGE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/07-towerbridge.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 8,
+    "name": "08-goldengatebridge",
+    "width": 384,
+    "bytes": 34172,
+    "gitBlob": "5e28d1cd24a96550f08dd88cf8dffa848455c01e",
+    "sha256": "8b09909dc045cda1cd8507fa91c5dd0ed89be4040d988a911e19872e17146ca6",
+    "question": {
+      "id": "landmarks:goldengatebridge",
+      "a": "GOLDENGATEBRIDGE",
+      "label": "GOLDEN GATE BRIDGE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/08-goldengatebridge.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 9,
+    "name": "09-mountrushmore",
+    "width": 384,
+    "bytes": 43638,
+    "gitBlob": "78b0837c4103987323a49e644e8f06d18c65411f",
+    "sha256": "31361e9420a212416207039a391ad18784ab4050dc740eae2918f7680280ea1a",
+    "question": {
+      "id": "landmarks:mountrushmore",
+      "a": "MOUNTRUSHMORE",
+      "label": "MOUNT RUSHMORE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/09-mountrushmore.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 10,
+    "name": "10-statueofliberty",
+    "width": 384,
+    "bytes": 17230,
+    "gitBlob": "b3575d18263bc9694e9232d36d8d9b29cab5b295",
+    "sha256": "0619cd1b9724d84b572fbcf986a10406983e7c61c6ecb5104e0cb2137f83691a",
+    "question": {
+      "id": "landmarks:statueofliberty",
+      "a": "STATUEOFLIBERTY",
+      "label": "STATUE OF LIBERTY",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/10-statueofliberty.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 11,
+    "name": "11-sydneyoperahouse",
+    "width": 384,
+    "bytes": 28412,
+    "gitBlob": "444b43ea66ee8a87616a66ab365a557f3f93a15e",
+    "sha256": "29e63c3f1c5921e6ee0d9ed7b1226a6b128fbf145b16d822e2e317faba82f95b",
+    "question": {
+      "id": "landmarks:sydneyoperahouse",
+      "a": "SYDNEYOPERAHOUSE",
+      "label": "SYDNEY OPERA HOUSE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/11-sydneyoperahouse.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 12,
+    "name": "12-tajmahal",
+    "width": 384,
+    "bytes": 31302,
+    "gitBlob": "ec52959e3faeb156efe7b2f377f8ee94508f9450",
+    "sha256": "5510bca2645b2c89fdb67d738e65aa9594348db9e0645d6dfdf4d6151b67c816",
+    "question": {
+      "id": "landmarks:tajmahal",
+      "a": "TAJMAHAL",
+      "label": "TAJ MAHAL",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/12-tajmahal.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 13,
+    "name": "13-towerofpisa",
+    "width": 384,
+    "bytes": 28206,
+    "gitBlob": "1283280a64069390ce8febf5f208fd089c07e3ae",
+    "sha256": "420dfbb62dbbec0780b121c31c7488761581a5575a453b80dbff19e59abbd6d1",
+    "question": {
+      "id": "landmarks:towerofpisa",
+      "a": "TOWEROFPISA",
+      "label": "TOWER OF PISA",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/13-towerofpisa.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 14,
+    "name": "14-buckinghampalace",
+    "width": 384,
+    "bytes": 34596,
+    "gitBlob": "a3c3c47c7ba20907cfbd0a8d71527fef73ddf664",
+    "sha256": "9a565635ab2c5e297f2a5facc2007c059645e3bf5e6cbfc78d436c49501b8658",
+    "question": {
+      "id": "landmarks:buckinghampalace",
+      "a": "BUCKINGHAMPALACE",
+      "label": "BUCKINGHAM PALACE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/14-buckinghampalace.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 15,
+    "name": "15-londoneye",
+    "width": 384,
+    "bytes": 34080,
+    "gitBlob": "f143b8b86213cba9df0f7af0a85ed2cc950040ee",
+    "sha256": "2c61f53d3b47746cfc1bfc8738f5f11165a1af90216978a5b57ab5cf1ef3b7b8",
+    "question": {
+      "id": "landmarks:londoneye",
+      "a": "LONDONEYE",
+      "label": "LONDON EYE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/15-londoneye.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 16,
+    "name": "16-stonehenge",
+    "width": 192,
+    "bytes": 7466,
+    "gitBlob": "7e7b6fb5ee9dfc8f83b1bfa95f6bbed2be762f18",
+    "sha256": "cdbc39f778ec86a3929b207232225383af8bd59a4ccabe7b11545f8f31650009",
+    "question": {
+      "id": "landmarks:stonehenge",
+      "a": "STONEHENGE",
+      "label": "STONEHENGE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/16-stonehenge.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 17,
+    "name": "17-greatsphinx",
+    "width": 189,
+    "bytes": 6576,
+    "gitBlob": "51efb5ddde42043ca0308225adb4fc753cbe4e8a",
+    "sha256": "06e55e7a9363c0c5efbd561726a43b7dab1ecfbeebe6526cae33183c7d25e6ba",
+    "question": {
+      "id": "landmarks:greatsphinx",
+      "a": "GREATSPHINX",
+      "label": "GREAT SPHINX",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/17-greatsphinx.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 18,
+    "name": "18-whitehouse",
+    "width": 180,
+    "bytes": 7988,
+    "gitBlob": "cd787b9910324c961546bf381cc3951458d98ab8",
+    "sha256": "5548847c051f3fb44cfc59ca360dcf8e375ebcc77b44971c9af470c951ab07d1",
+    "question": {
+      "id": "landmarks:whitehouse",
+      "a": "WHITEHOUSE",
+      "label": "WHITE HOUSE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/18-whitehouse.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 19,
+    "name": "19-grandcanal",
+    "width": 192,
+    "bytes": 11758,
+    "gitBlob": "d67c8d5720cca4c89264f3d8bd9e161fbeb40d5d",
+    "sha256": "0d0a6eab0bea7a2df76e4ef1b7f5eafad86f68628b11a35f860c47047dd7ac6a",
+    "question": {
+      "id": "landmarks:grandcanal",
+      "a": "GRANDCANAL",
+      "label": "GRAND CANAL",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/19-grandcanal.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 20,
+    "name": "20-washingtonmonument",
+    "width": 189,
+    "bytes": 7490,
+    "gitBlob": "bbd0999fe84b2d3e23961571b4fca3f521aacf3d",
+    "sha256": "b3be3ed1f2c672e41a5eeadecd3586678e1958906a50df092ee390d54d8b2d2d",
+    "question": {
+      "id": "landmarks:washingtonmonument",
+      "a": "WASHINGTONMONUMENT",
+      "label": "WASHINGTON MONUMENT",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/20-washingtonmonument.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 21,
+    "name": "21-arcdetriomphe",
+    "width": 384,
+    "bytes": 35392,
+    "gitBlob": "3c81a54c2bcde063f54e076d38ef11e655fa0b95",
+    "sha256": "df0b2afb77c91181e3a67d5520586b3baeb765f661c26b09fe47682905cdf4e0",
+    "question": {
+      "id": "landmarks:arcdetriomphe",
+      "a": "ARCDETRIOMPHE",
+      "label": "ARC DE TRIOMPHE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/21-arcdetriomphe.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 22,
+    "name": "22-machupicchu",
+    "width": 384,
+    "bytes": 54184,
+    "gitBlob": "6c668b63a2a6ecd65ac6becc27ae22f776b7cd2d",
+    "sha256": "c97a2f2ad2e24b808e9edbcb51f33b344b30d535b5945645d3f05adbc2cd9203",
+    "question": {
+      "id": "landmarks:machupicchu",
+      "a": "MACHUPICCHU",
+      "label": "MACHU PICCHU",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/22-machupicchu.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 23,
+    "name": "23-burjkhalifa",
+    "width": 384,
+    "bytes": 18722,
+    "gitBlob": "fc54dbb028530c7b0a6af2afb5cda3e8d064ba14",
+    "sha256": "27b85dd3c7cd91eddc6957764206a88528552e8dbd0437677bb734c3eb4d6701",
+    "question": {
+      "id": "landmarks:burjkhalifa",
+      "a": "BURJKHALIFA",
+      "label": "BURJ KHALIFA",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/23-burjkhalifa.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 24,
+    "name": "24-sagradafamilia",
+    "width": 384,
+    "bytes": 40790,
+    "gitBlob": "f4b89bf8906bf82ae0493e1c79e643ca61abc1ca",
+    "sha256": "25794624277254b1aef61c6f05c5bcd236094b1e287b60fdcdf1945948c77d9b",
+    "question": {
+      "id": "landmarks:sagradafamilia",
+      "a": "SAGRADAFAMILIA",
+      "label": "SAGRADA FAMILIA",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/24-sagradafamilia.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 25,
+    "name": "25-notredame",
+    "width": 384,
+    "bytes": 41962,
+    "gitBlob": "a12b69cf435a82e89783dfed32b9bb9b57072dd0",
+    "sha256": "c080b7f2545af05c7dd4bd4ea98430bc5714d45ed9490810932539cdf6b73df0",
+    "question": {
+      "id": "landmarks:notredame",
+      "a": "NOTREDAME",
+      "label": "NOTRE DAME",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/25-notredame.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 26,
+    "name": "26-eiffeltower",
+    "width": 180,
+    "bytes": 10314,
+    "gitBlob": "8aea92c1db532500cd3323216f20e48eb815d656",
+    "sha256": "6134408903c432624727a92993cf4e8f8b96a28087b4ca5a10a1f78356f234b8",
+    "question": {
+      "id": "landmarks:eiffeltower-view-2",
+      "a": "EIFFELTOWER",
+      "label": "EIFFEL TOWER",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/26-eiffeltower.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 27,
+    "name": "27-bigben",
+    "width": 192,
+    "bytes": 9324,
+    "gitBlob": "df4d22d4ea6ab26cf249811756763e29f472dd79",
+    "sha256": "3accd572904b4d6d839550f56746ea3588d5f558690d6c69393befe9ee5089eb",
+    "question": {
+      "id": "landmarks:bigben-view-2",
+      "a": "BIGBEN",
+      "label": "BIG BEN",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/27-bigben.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 28,
+    "name": "28-petra",
+    "width": 384,
+    "bytes": 43756,
+    "gitBlob": "aac52ebfa3b18e4f4efe570695899955426274a1",
+    "sha256": "b46c8877cf9d5c54a7760ef9f500dac5ce404f2866e1f908b23d836856085b78",
+    "question": {
+      "id": "landmarks:petra",
+      "a": "PETRA",
+      "label": "PETRA",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/28-petra.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 29,
+    "name": "29-angkorwat",
+    "width": 384,
+    "bytes": 44214,
+    "gitBlob": "93bff06dc7e2fa300270e9c5bc304a2b613110a1",
+    "sha256": "6eccb732f0a9a61698c39407c97be4e62ce2e18ed5c6565bab034ca61898a94e",
+    "question": {
+      "id": "landmarks:angkorwat",
+      "a": "ANGKORWAT",
+      "label": "ANGKOR WAT",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/29-angkorwat.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 30,
+    "name": "30-uluru",
+    "width": 384,
+    "bytes": 35110,
+    "gitBlob": "2716e2f2bf1af1594262ce2d1fd95d72e0e3fd6f",
+    "sha256": "32756e86347eee7f741dbbfa4093bba519b56d253581ea55ac194d486b6918e8",
+    "question": {
+      "id": "landmarks:uluru",
+      "a": "ULURU",
+      "label": "ULURU",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/30-uluru.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 31,
+    "name": "31-mountfuji",
+    "width": 384,
+    "bytes": 45188,
+    "gitBlob": "900ed43a28e01f2d760f7435340190378f38c6e7",
+    "sha256": "6fd31cee7208b3ce13d323b4b93a0f8fd6efacf75516e8101c80b06642b78312",
+    "question": {
+      "id": "landmarks:mountfuji",
+      "a": "MOUNTFUJI",
+      "label": "MOUNT FUJI",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/31-mountfuji.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 32,
+    "name": "32-brandenburggate",
+    "width": 384,
+    "bytes": 31428,
+    "gitBlob": "4c68600deb866bb3d33197bd652b0a140369a991",
+    "sha256": "a4f92ad79c33ba8d0557fecb3e5a33de30cd7e027557998802b3267255bbf679",
+    "question": {
+      "id": "landmarks:brandenburggate",
+      "a": "BRANDENBURGGATE",
+      "label": "BRANDENBURG GATE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/32-brandenburggate.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 33,
+    "name": "33-spaceneedle",
+    "width": 384,
+    "bytes": 28292,
+    "gitBlob": "d1fbe53cd02ab3a516d861f8e55d61d8813ce944",
+    "sha256": "3387e72678d514d1220e32856e84a1c657e1d4ca9017b7d363be020fc06c4947",
+    "question": {
+      "id": "landmarks:spaceneedle",
+      "a": "SPACENEEDLE",
+      "label": "SPACE NEEDLE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/33-spaceneedle.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 34,
+    "name": "34-chichenitza",
+    "width": 384,
+    "bytes": 39392,
+    "gitBlob": "a1470cddb2e1932bb01c5e70f428f3b30b7a0dee",
+    "sha256": "e86ba1be2417f007addc8711cc101e226086679a43bf3dfe8ee9afd0f9ca59c7",
+    "question": {
+      "id": "landmarks:chichenitza",
+      "a": "CHICHENITZA",
+      "label": "CHICHEN ITZA",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/34-chichenitza.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 35,
+    "name": "35-colosseum",
+    "width": 189,
+    "bytes": 14354,
+    "gitBlob": "0391517a2d691cc6df88f89161506952de69c126",
+    "sha256": "d19fb2a13cf85fe749019abc2763b2b9122e363775af9edc134751183014087c",
+    "question": {
+      "id": "landmarks:colosseum-view-2",
+      "a": "COLOSSEUM",
+      "label": "COLOSSEUM",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/35-colosseum.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 36,
+    "name": "36-cntower",
+    "width": 384,
+    "bytes": 19652,
+    "gitBlob": "ac8e1c50b2b9fc585a7585d13021d168a5ad906d",
+    "sha256": "1d6a18de4dd5526082bb9e1366e864bf1ab8c52d9f194d36bd59d2276968b284",
+    "question": {
+      "id": "landmarks:cntower",
+      "a": "CNTOWER",
+      "label": "CN TOWER",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/36-cntower.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 37,
+    "name": "37-stbasilscathedral",
+    "width": 384,
+    "bytes": 35802,
+    "gitBlob": "80bb9601f53ee1ac116ec485d5fe838e67d5ab29",
+    "sha256": "72127329b7317ac2ed953bff7e01c3c3ecd2e3a3667b80b53ea4a520b7333464",
+    "question": {
+      "id": "landmarks:stbasilscathedral",
+      "a": "STBASILSCATHEDRAL",
+      "label": "ST BASIL'S CATHEDRAL",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/37-stbasilscathedral.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 38,
+    "name": "38-empirestatebuilding",
+    "width": 384,
+    "bytes": 26262,
+    "gitBlob": "dcbd2d57a29b05c0ab6dd2fba017b830f90a413d",
+    "sha256": "5921077d53b286e713396bd8c8692ccc1947b9d4aae3530c669182dcefcdc6bf",
+    "question": {
+      "id": "landmarks:empirestatebuilding",
+      "a": "EMPIRESTATEBUILDING",
+      "label": "EMPIRE STATE BUILDING",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/38-empirestatebuilding.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 39,
+    "name": "39-greatwallofchina",
+    "width": 180,
+    "bytes": 11920,
+    "gitBlob": "85d9d20b8ff88374ec2acfd50b56967d1c3f4b46",
+    "sha256": "bba24db9da15670ce959936dd0258ef652c965c286bda5117f18d3537d1f2041",
+    "question": {
+      "id": "landmarks:greatwallofchina-view-2",
+      "a": "GREATWALLOFCHINA",
+      "label": "GREAT WALL OF CHINA",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/39-greatwallofchina.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 40,
+    "name": "40-niagarafalls",
+    "width": 384,
+    "bytes": 32596,
+    "gitBlob": "f8bf088c8936cdea6f06bf5ee35b0a3965755dbe",
+    "sha256": "7b8a108e6d14cd7fe7f944b4debcd76e9ff1bb554e9033a1e379677bf1333dcb",
+    "question": {
+      "id": "landmarks:niagarafalls",
+      "a": "NIAGARAFALLS",
+      "label": "NIAGARA FALLS",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/40-niagarafalls.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 41,
+    "name": "41-pyramidsofgiza",
+    "width": 181,
+    "bytes": 4414,
+    "gitBlob": "cdaea8a00a662db06e0fd5b8e96029405e722a18",
+    "sha256": "8de7db1471850c9bdd1ec12ed77c8ec08e2a64bfe2944942f8d92bd1c805d752",
+    "question": {
+      "id": "landmarks:pyramidsofgiza-view-2",
+      "a": "PYRAMIDSOFGIZA",
+      "label": "PYRAMIDS OF GIZA",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/41-pyramidsofgiza.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 42,
+    "name": "42-parthenon",
+    "width": 384,
+    "bytes": 42564,
+    "gitBlob": "35915311b999b26e526506f67c9d2920fcd15a2e",
+    "sha256": "777057801019378d570f3be36d52d6bb1cd241ba9e0eaa811bbeeb17364d9c7f",
+    "question": {
+      "id": "landmarks:parthenon",
+      "a": "PARTHENON",
+      "label": "PARTHENON",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/42-parthenon.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 43,
+    "name": "43-christtheredeemer",
+    "width": 193,
+    "bytes": 7382,
+    "gitBlob": "70481f42cc8db258591ac9c737128ca2ae3eec47",
+    "sha256": "7c33467470e74875f23e06c8d5252db4b2c710ef4f656532addf4af1c7bd15bb",
+    "question": {
+      "id": "landmarks:christtheredeemer-view-2",
+      "a": "CHRISTTHEREDEEMER",
+      "label": "CHRIST THE REDEEMER",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/43-christtheredeemer.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 44,
+    "name": "44-hagiasophia",
+    "width": 384,
+    "bytes": 35520,
+    "gitBlob": "67782aba3bd10902cc77b1939874630afd287297",
+    "sha256": "74f60a2c611245681ff4cfe8bc0a6935b0c8387402412bde066025ec55c215a2",
+    "question": {
+      "id": "landmarks:hagiasophia",
+      "a": "HAGIASOPHIA",
+      "label": "HAGIA SOPHIA",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/44-hagiasophia.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 45,
+    "name": "45-louvre",
+    "width": 384,
+    "bytes": 38848,
+    "gitBlob": "656f0e4d6646a3246aeeb619f0ed0323e3728bbb",
+    "sha256": "7ec80836c0aa47f46249676ff6046d6f0f929d262f7b00aacf72be9235ae58c0",
+    "question": {
+      "id": "landmarks:louvre",
+      "a": "LOUVRE",
+      "label": "LOUVRE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/45-louvre.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 46,
+    "name": "46-easterisland",
+    "width": 384,
+    "bytes": 41588,
+    "gitBlob": "2e1b50e03674b82ed9e1f20a9d1aec4177d2744b",
+    "sha256": "66a073fa29d2cd59ffcb5dfa0fff0882e45441e2cce13283cae9bb0ea34cc29a",
+    "question": {
+      "id": "landmarks:easterisland",
+      "a": "EASTERISLAND",
+      "label": "EASTER ISLAND",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/46-easterisland.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 47,
+    "name": "47-trevifountain",
+    "width": 384,
+    "bytes": 43274,
+    "gitBlob": "22ff1aec09e1d16670fc99237dd3d9eac25b41ba",
+    "sha256": "bae30eabc303c5934f1f33f28eee304277cdd22453d1541630df55f32ac9fe2b",
+    "question": {
+      "id": "landmarks:trevifountain",
+      "a": "TREVIFOUNTAIN",
+      "label": "TREVI FOUNTAIN",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/47-trevifountain.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 48,
+    "name": "48-towerbridge",
+    "width": 181,
+    "bytes": 10202,
+    "gitBlob": "2953f3585155c89845c64f956670031e9ace3188",
+    "sha256": "721698968f575057924dbec00ca26ed028be9914e41203cf2e6feb2c77cd09ec",
+    "question": {
+      "id": "landmarks:towerbridge-view-2",
+      "a": "TOWERBRIDGE",
+      "label": "TOWER BRIDGE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/48-towerbridge.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 49,
+    "name": "49-goldengatebridge",
+    "width": 181,
+    "bytes": 3978,
+    "gitBlob": "bd9d289b4aefd65a62b3a74f0547db5355264942",
+    "sha256": "33a71ae2c05e4eb057ac3ba18781bb7a2ac92c468a618dc6b3bc29e2f2ec2bd0",
+    "question": {
+      "id": "landmarks:goldengatebridge-view-2",
+      "a": "GOLDENGATEBRIDGE",
+      "label": "GOLDEN GATE BRIDGE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/49-goldengatebridge.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 50,
+    "name": "50-mountrushmore",
+    "width": 193,
+    "bytes": 10416,
+    "gitBlob": "fd4bf34505ddf3ecaefc3e81afe87861a4d85817",
+    "sha256": "8111d17518a5c31c1f6e1c602ee507826913e4ab4c7aa4d4168f6c8ddbf60d41",
+    "question": {
+      "id": "landmarks:mountrushmore-view-2",
+      "a": "MOUNTRUSHMORE",
+      "label": "MOUNT RUSHMORE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/50-mountrushmore.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 51,
+    "name": "51-statueofliberty",
+    "width": 181,
+    "bytes": 4674,
+    "gitBlob": "e9a7144c3c8fe908f06c088e3c4c648041b9c948",
+    "sha256": "bc00c3735f2551ea83d1ea7ea291be96eec696cd087f56c3d82d9aeee31529df",
+    "question": {
+      "id": "landmarks:statueofliberty-view-2",
+      "a": "STATUEOFLIBERTY",
+      "label": "STATUE OF LIBERTY",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/51-statueofliberty.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 52,
+    "name": "52-forbiddencity",
+    "width": 384,
+    "bytes": 31822,
+    "gitBlob": "2d3320dd354e77ed9f9bc074c7be73dfa8d2368d",
+    "sha256": "e3e9adefa056165b9b039eaec305bb0b8ed9d444befc6deda6a4a1bccdb12e39",
+    "question": {
+      "id": "landmarks:forbiddencity",
+      "a": "FORBIDDENCITY",
+      "label": "FORBIDDEN CITY",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/52-forbiddencity.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 53,
+    "name": "53-sydneyoperahouse",
+    "width": 181,
+    "bytes": 5044,
+    "gitBlob": "22512f98f50513a3ddd9e29491cd28094f793ab5",
+    "sha256": "a358de10cbcf93c41287afdd4ff86fa00f2ba3cdfcd2e66b023aa00d3f65e38d",
+    "question": {
+      "id": "landmarks:sydneyoperahouse-view-2",
+      "a": "SYDNEYOPERAHOUSE",
+      "label": "SYDNEY OPERA HOUSE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/53-sydneyoperahouse.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 54,
+    "name": "54-tajmahal",
+    "width": 193,
+    "bytes": 7442,
+    "gitBlob": "3aaa1cb988cedbae38460e7f4f4965a10caa5eb0",
+    "sha256": "7ca635265269c616ec1dc97cb83857a76ebfb22c61709b22d1d6c89ce4de0fe8",
+    "question": {
+      "id": "landmarks:tajmahal-view-2",
+      "a": "TAJMAHAL",
+      "label": "TAJ MAHAL",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/54-tajmahal.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 55,
+    "name": "55-marinabaysands",
+    "width": 384,
+    "bytes": 34432,
+    "gitBlob": "ab52ded54f3691ca014809c353ba73b4a3ae75a6",
+    "sha256": "319b68b5fba1f5830c340c59ffd3d70eefbcd430c1d7888606880df281ea0186",
+    "question": {
+      "id": "landmarks:marinabaysands",
+      "a": "MARINABAYSANDS",
+      "label": "MARINA BAY SANDS",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/55-marinabaysands.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 56,
+    "name": "56-towerofpisa",
+    "width": 181,
+    "bytes": 8120,
+    "gitBlob": "a219a118fbff20c1fc1bf6cd738994125cffc815",
+    "sha256": "442fc9099de4b27719035f317d6a459c26d526feca33aff065935c90155b8c78",
+    "question": {
+      "id": "landmarks:towerofpisa-view-2",
+      "a": "TOWEROFPISA",
+      "label": "TOWER OF PISA",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/56-towerofpisa.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 57,
+    "name": "57-lotustemple",
+    "width": 384,
+    "bytes": 31742,
+    "gitBlob": "66d56b6d51eff15b40441976a5713ef1a4323747",
+    "sha256": "4d982e7612ab5773a4289b6160365af194cd7d7a4f67b64b88bd5396b8569e52",
+    "question": {
+      "id": "landmarks:lotustemple",
+      "a": "LOTUSTEMPLE",
+      "label": "LOTUS TEMPLE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/57-lotustemple.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 58,
+    "name": "58-buckinghampalace",
+    "width": 356,
+    "bytes": 31110,
+    "gitBlob": "ccaa8155de1fe2eb44e4ec7a6059303fba6f6d42",
+    "sha256": "bb5e760fe9d9bc3d7957d76aed242180275daf369391103cd35f29c4359aed83",
+    "question": {
+      "id": "landmarks:buckinghampalace-view-2",
+      "a": "BUCKINGHAMPALACE",
+      "label": "BUCKINGHAM PALACE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/58-buckinghampalace.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 59,
+    "name": "59-londoneye",
+    "width": 356,
+    "bytes": 22714,
+    "gitBlob": "8905a89945f4e695f0b4a4a36a648fb8f17e54b4",
+    "sha256": "00fc8323a37cd247c4e7bafbb866e1e8aa990f6e1b143a6d1b900adc69188772",
+    "question": {
+      "id": "landmarks:londoneye-view-2",
+      "a": "LONDONEYE",
+      "label": "LONDON EYE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/59-londoneye.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 60,
+    "name": "60-arcdetriomphe",
+    "width": 356,
+    "bytes": 30188,
+    "gitBlob": "b5b286a5d78920e3f704ce57216a35e31c5e9459",
+    "sha256": "9b2f29efa18585ce8433969d7d48d843abd7dcb0e1f1472049d5dfb282055aae",
+    "question": {
+      "id": "landmarks:arcdetriomphe-view-2",
+      "a": "ARCDETRIOMPHE",
+      "label": "ARC DE TRIOMPHE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/60-arcdetriomphe.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 61,
+    "name": "61-machupicchu",
+    "width": 356,
+    "bytes": 45134,
+    "gitBlob": "5cefc0dd3d47e6102b7fb31a69f82cd2b970a8f1",
+    "sha256": "467bc8884e9b5a18b5340f0e402e92b253fe168c99226bc40effb8f67bb8249c",
+    "question": {
+      "id": "landmarks:machupicchu-view-2",
+      "a": "MACHUPICCHU",
+      "label": "MACHU PICCHU",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/61-machupicchu.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 62,
+    "name": "62-sagradafamilia",
+    "width": 356,
+    "bytes": 35974,
+    "gitBlob": "5a538a1f7c32098e26521eee1a2af11f9743b3ed",
+    "sha256": "1531bd21f9567c3b12805ad1430898af8f8ed85632bf310beacdabd601a40abb",
+    "question": {
+      "id": "landmarks:sagradafamilia-view-2",
+      "a": "SAGRADAFAMILIA",
+      "label": "SAGRADA FAMILIA",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/62-sagradafamilia.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 63,
+    "name": "63-notredame",
+    "width": 356,
+    "bytes": 37652,
+    "gitBlob": "a3f8c44b9b53f192f94fb3cd622a0efc1d8cf0d5",
+    "sha256": "53cbc021cf167a92c56b06ea6ab6e175ef0e38d2692881bd7f1cb113db46fea1",
+    "question": {
+      "id": "landmarks:notredame-view-2",
+      "a": "NOTREDAME",
+      "label": "NOTRE DAME",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/63-notredame.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 64,
+    "name": "64-grandcanyon",
+    "width": 384,
+    "bytes": 48796,
+    "gitBlob": "7f2caa3183927df09a436c88d1fcf59a980d3d95",
+    "sha256": "926eb3ca0304269f9b3465a474a5d661efe177add109f24d0ebb2eede94d5ef0",
+    "question": {
+      "id": "landmarks:grandcanyon",
+      "a": "GRANDCANYON",
+      "label": "GRAND CANYON",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/64-grandcanyon.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 65,
+    "name": "65-tablemountain",
+    "width": 384,
+    "bytes": 29470,
+    "gitBlob": "39a764c84caef10a286cbf3c2bb2d3bd57e4dddd",
+    "sha256": "b673e0ca91b12e188a449ac9bc2cdfc7682e19031867b8ad3400f63379dd1ad9",
+    "question": {
+      "id": "landmarks:tablemountain",
+      "a": "TABLEMOUNTAIN",
+      "label": "TABLE MOUNTAIN",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/65-tablemountain.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 66,
+    "name": "66-victoriafalls",
+    "width": 384,
+    "bytes": 36766,
+    "gitBlob": "89b68481b428705071d6fbde9fe6584fd5fb1cf0",
+    "sha256": "fad8339955c9412a3d39464664455b55aabf47d3c5844910b7ef87694eb816a7",
+    "question": {
+      "id": "landmarks:victoriafalls",
+      "a": "VICTORIAFALLS",
+      "label": "VICTORIA FALLS",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/66-victoriafalls.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 67,
+    "name": "67-kilimanjaro",
+    "width": 384,
+    "bytes": 36254,
+    "gitBlob": "b458e0df9896d0343dc1f160a2c365c8bb063493",
+    "sha256": "341e8347de0717b8399e80562037833df5539fd6c9461e40fedd016fc6d34484",
+    "question": {
+      "id": "landmarks:kilimanjaro",
+      "a": "KILIMANJARO",
+      "label": "KILIMANJARO",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/67-kilimanjaro.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 68,
+    "name": "68-matterhorn",
+    "width": 384,
+    "bytes": 36980,
+    "gitBlob": "90f4124bf117ed83ccbcf69a9d924dedaf7911e8",
+    "sha256": "ba25ac0ee605b79e9fcf2ac023795c32c6fafdf87227effaa21c253881fb0fc8",
+    "question": {
+      "id": "landmarks:matterhorn",
+      "a": "MATTERHORN",
+      "label": "MATTERHORN",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/68-matterhorn.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 69,
+    "name": "69-petra",
+    "width": 356,
+    "bytes": 36896,
+    "gitBlob": "0682477136e82c8e2480edbfeae93bd20da62dc9",
+    "sha256": "0b5ddfcad88db3f226390ebc739e9c2dfa7bcd14efa89e4663bdba6d3238e2b8",
+    "question": {
+      "id": "landmarks:petra-view-2",
+      "a": "PETRA",
+      "label": "PETRA",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/69-petra.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 70,
+    "name": "70-mountfuji",
+    "width": 356,
+    "bytes": 32750,
+    "gitBlob": "b14027fdac17ed0bea2f92242bf965e060f7da99",
+    "sha256": "2fdfa72dad20c9385bde6e37e0c7c428e574c1e360d49ace62181e070489a483",
+    "question": {
+      "id": "landmarks:mountfuji-view-2",
+      "a": "MOUNTFUJI",
+      "label": "MOUNT FUJI",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/70-mountfuji.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 71,
+    "name": "71-niagarafalls",
+    "width": 356,
+    "bytes": 22240,
+    "gitBlob": "5f0b3ce99d4eff588f10c5fb727a7041afbaa033",
+    "sha256": "a93d42d904a680a3e7cc77a9dcecc8f7ebdcf4924ff1912f7aaf06257ced56b4",
+    "question": {
+      "id": "landmarks:niagarafalls-view-2",
+      "a": "NIAGARAFALLS",
+      "label": "NIAGARA FALLS",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/71-niagarafalls.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 72,
+    "name": "72-grandcanyon",
+    "width": 384,
+    "bytes": 39030,
+    "gitBlob": "f56b51df121f1694791dc0a8d03dfa2b7c4810dc",
+    "sha256": "f19e64053a498150eadb1116c2df64448028be13771e57da0741879ff101e9d3",
+    "question": {
+      "id": "landmarks:grandcanyon-view-2",
+      "a": "GRANDCANYON",
+      "label": "GRAND CANYON",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/72-grandcanyon.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 73,
+    "name": "73-stonehenge",
+    "width": 384,
+    "bytes": 34208,
+    "gitBlob": "ce0eec7c1de3ade73f16847b43edbcbbecc8178c",
+    "sha256": "efa924e7abda87ece866ac56327891bf7803072218ea399525f7ebccde49e098",
+    "question": {
+      "id": "landmarks:stonehenge-view-2",
+      "a": "STONEHENGE",
+      "label": "STONEHENGE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/73-stonehenge.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 74,
+    "name": "74-greatsphinx",
+    "width": 384,
+    "bytes": 32096,
+    "gitBlob": "ad29be2ca57e86e5d5ea32577076a7534caa8749",
+    "sha256": "e3eaec330a8f6c2ada4a7f4d8327e76faa2e4f36ef3f5863c7d5c73ebae10ea7",
+    "question": {
+      "id": "landmarks:greatsphinx-view-2",
+      "a": "GREATSPHINX",
+      "label": "GREAT SPHINX",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/74-greatsphinx.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "number": 75,
+    "name": "75-burjalarab",
+    "width": 384,
+    "bytes": 17822,
+    "gitBlob": "536e7402a95583e8f4c7016dcbded2cc9c420d3d",
+    "sha256": "ce02ecea0c629dbb46697d082834fa7a3f57805749f8da15e8f98c7efeeeba24",
+    "question": {
+      "id": "landmarks:burjalarab",
+      "a": "BURJALARAB",
+      "label": "BURJ AL ARAB",
+      "pic": "🖼️",
+      "image": "assets/images/categories/landmarks/ai-reviewed/75-burjalarab.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  }
+]
