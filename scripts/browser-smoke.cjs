@@ -59,7 +59,8 @@ async function run() {
             if(name!=='list_categories') throw Error('Unexpected test RPC: '+name);
             return {coins:20,categories:[
               {id:'FOOD',name:'Food',price:0,owned:true,pictureCount:100},
-              {id:'SPACE',name:'Space',price:30,owned:false,pictureCount:2}
+              {id:'SPACE',name:'Space',price:30,owned:false,pictureCount:2},
+              {id:'FLAGS',name:'Flags',price:30,owned:false,pictureCount:100}
             ]};
           }
         };
@@ -78,6 +79,7 @@ async function run() {
             random:!!options.querySelector('[data-category="RANDOM"]'),
             foodPlayable:!!food&&!food.disabled,
             soonDisabled:!!soon&&soon.disabled,
+            flagsReady:!!options.querySelector('[data-category="FLAGS"]:not(:disabled)') && options.querySelector('[data-category="FLAGS"]').textContent.includes('Hard'),
             chosen, horizontalOverflow:document.documentElement.scrollWidth>innerWidth+1,
             wordmarks:[...document.querySelectorAll('img.pic-brand-final-image')].every(img=>img.complete&&img.naturalWidth>0)
           };
@@ -90,6 +92,7 @@ async function run() {
       assert.equal(result.random,true);
       assert.equal(result.foodPlayable,true);
       assert.equal(result.soonDisabled,true);
+      assert.equal(result.flagsReady,true,'Flags appears as an available Hard category');
       assert.equal(result.chosen,'FOOD');
       assert.equal(result.horizontalOverflow,false,'no horizontal overflow on mobile');
       assert.equal(result.wordmarks,true,'wordmark assets must load');

@@ -1,0 +1,4 @@
+# Flags release
+100 reviewed national flags. Hard category; standard unlock price 30 coins (existing first-unlock discount remains). Exact approved 512x512 lossless WebP assets imported from review artifact 15608757132, verified against SHA-256 for every file. Original proportions retained; neutral square canvas.
+Source: https://github.com/hampusborgos/country-flags at c09927e63705529bbf59ca6684cd9b23225dddad. The source repository describes national flag designs as public domain but notes that national-symbol restrictions may apply. This is not a legal clearance of all jurisdictions. Full source URLs and transformations are in the manifest. No AI flag approximations.
+Apply the guarded SQL transaction only after the matching assets are live. Existing game rules, other categories, purchases and prior matches are unchanged.
