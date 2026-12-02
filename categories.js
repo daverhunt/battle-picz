@@ -77,8 +77,8 @@
           badge.append(coin);
         }
         badge.setAttribute('aria-hidden', 'true');
-        button.setAttribute('aria-label', !ready ? `${category.name}, coming soon` : category.owned ? `Play ${category.name}` : `Unlock ${category.name} for ${category.price} coins`);
-        if(difficulty) button.setAttribute('aria-label',button.getAttribute('aria-label')+', '+difficulty+' category');
+        const actionLabel = !ready ? `${category.name}, coming soon` : category.owned ? `Play ${category.name}` : `Unlock ${category.name} for ${category.price} coins`;
+        button.setAttribute('aria-label', actionLabel + (difficulty ? ', '+difficulty+' category' : ''));
         button.append(content,badge);button.disabled=!ready;
         button.dataset.category=category.id;
         button.onclick=async()=>{

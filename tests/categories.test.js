@@ -102,3 +102,12 @@ test('slow category loads show inline feedback after 500ms and hide it on comple
  assert.equal(status.hidden,true);
  assert.equal(s.timers.size,0);
 });
+
+test('all 15 categories have an informational recognition difficulty',()=>{
+ const s=setup({coins:20,categories:[]});
+ const {catalogue,difficultyByCategory}=s.window.BattlePiczCategories;
+ assert.equal(catalogue.length,15);
+ assert.equal(Object.keys(difficultyByCategory).length,15);
+ for(const [id] of catalogue) assert.ok(['Easy','Medium','Hard'].includes(difficultyByCategory[id]),id);
+ assert.equal(difficultyByCategory.FLAGS,'Hard');
+});
