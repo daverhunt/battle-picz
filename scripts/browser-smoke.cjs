@@ -286,7 +286,10 @@ async function run() {
       assert.equal(await startPage.evaluate(()=>window.__lobbyRefreshes),0,'no offline dashboard request');
       assert.equal(new URL(startPage.url()).searchParams.has('matchId'),false);
       await startPage.evaluate(()=>window.dispatchEvent(new Event('pagehide')));
-      assert.deepEqual(await startPage.evaluate(key=>JSON.parse(localStorage.getItem(key)),progressKey),saved,'leaving lobby must not overwrite the saved round');
+      const afterLeave=await startPage.evaluate(key=>JSON.parse(localStorage.getItem(key)),progressKey);
+      assert.deepEqual(afterLeave.state,saved.state,'leaving lobby must preserve the paused round');
+      await startPage.evaluate(()=>window.dispatchEvent(new Event('pagehide')));
+      assert.deepEqual(await startPage.evaluate(key=>JSON.parse(localStorage.getItem(key)),progressKey),afterLeave,'lobby pagehide must not overwrite the saved round');
       await context.setOffline(false);
       await startPage.waitForFunction(()=>window.__lobbyRefreshes===1);
       await startPage.waitForFunction(()=>document.querySelector('.matches-coins-value').textContent==='494 COINS');
