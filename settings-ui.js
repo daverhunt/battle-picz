@@ -244,7 +244,7 @@
     const status = screen.querySelector('.settings-provider-status');
     status.textContent = 'Opening Google sign-in…';
     try {
-      location.assign(await window.PicRivalsInlineWait.run(screen.querySelector('.settings-google-signin'),()=>backend.beginOAuth('google', { link: false })));
+      location.assign(await window.PicRivalsInlineWait.run(screen.querySelector('.settings-google-signin'),async()=>await backend.beginOAuth('google', { link: false })));
     } catch (error) {
       status.textContent = error.message || 'Could not open Google. Please retry.';
     }
@@ -266,7 +266,7 @@
         const status = screen.querySelector('.settings-provider-status');
         status.textContent = 'Opening Google…';
         try {
-          location.assign(await window.PicRivalsInlineWait.run(button,()=>backend.beginOAuth('google', { link: true })));
+          location.assign(await window.PicRivalsInlineWait.run(button,async()=>await backend.beginOAuth('google', { link: true })));
         } catch (error) {
           status.textContent = error?.message || 'Could not start Google linking.';
         }
