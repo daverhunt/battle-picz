@@ -18,7 +18,7 @@ window.PicRivalsInitBuyCoins = function ({backend, panel}) {
     const bridge = window.PicRivalsNativeIAP;
     const available = Boolean(bridge && typeof bridge.purchase === 'function' && typeof bridge.getProducts === 'function');
     list.replaceChildren();
-    status.textContent = available ? 'Checking App Store / Google Play pricing…' : 'Coin purchases will be available in the iOS and Android apps. No payments are being taken here.';
+    status.textContent = available ? '' : 'Coin purchases will be available in the iOS and Android apps. No payments are being taken here.';
     coinDialog.showModal();
     if (!available) {
       for (const pack of coinPacks) {
@@ -32,6 +32,8 @@ window.PicRivalsInitBuyCoins = function ({backend, panel}) {
       }
       return;
     }
+    status.classList.add('inline-wait-status');
+    const finish = window.PicRivalsInlineWait.begin(status,{status:true,show:()=>{status.textContent='Checking store prices…';}});
     try {
       const products = await bridge.getProducts(coinPacks.map(pack => pack.id));
       if (!coinDialog.open) return;
@@ -65,6 +67,6 @@ window.PicRivalsInitBuyCoins = function ({backend, panel}) {
       status.textContent = listed ? 'Prices are supplied by your app store.' : 'Coin packs are not yet configured in your app store.';
     } catch(error) {
       status.textContent = 'Unable to load purchases. Please try again later.';
-    }
+    } finally { finish(); }
   };
 };

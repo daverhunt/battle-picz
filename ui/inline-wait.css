@@ -1,0 +1,12 @@
+/* Foreground transitions only. Preserve button content and the current layout. */
+button[data-pending="true"]{filter:brightness(.94);outline:2px solid #2197d2;outline-offset:-2px;pointer-events:none}
+button[data-waiting="true"]:not(.category-card)::after,
+[data-waiting="true"].inline-wait-status::before,
+.inline-load-spinner,
+#game .category-card[data-waiting="true"] .category-card-badge::after{
+ content:'';display:inline-block;box-sizing:border-box;flex:none;width:16px;height:16px;vertical-align:middle;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:picInlineSpin .8s linear infinite
+}
+button[data-waiting="true"]:not(.category-card)::after{margin-inline-start:7px}
+.inline-wait-status[data-waiting="true"]::before{margin-inline-end:7px}
+@keyframes picInlineSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){button[data-waiting="true"]:not(.category-card)::after,.inline-wait-status[data-waiting="true"]::before,.inline-load-spinner,#game .category-card[data-waiting="true"] .category-card-badge::after{animation-duration:2s}}

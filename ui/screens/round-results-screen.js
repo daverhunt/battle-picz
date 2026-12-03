@@ -205,8 +205,9 @@
       async function playNextRound() {
         if (!MATCH_ID) return beginNextRound();
         let button = $("nextRound");
+        if (button.disabled) return;
         button.disabled = true;
-        button.textContent = "CHECKING…";
+        const finish = window.PicRivalsInlineWait.begin(button);
         try {
           let next = await window.battlePiczBackend.getMatchContext(MATCH_ID),
             action = roundAction(next);
@@ -224,7 +225,7 @@
           button.disabled = false;
           button.textContent = "TRY AGAIN";
           $("msg").textContent = error.message || "COULD NOT START NEXT ROUND";
-        }
+        } finally { finish(); }
       }
       $("nextRound").onclick = playNextRound;
-      $("lobbyButton").onclick = returnToLobby;
+      $("lobbyButton").onclick = event => window.PicRivalsInlineWait.navigate(event.currentTarget,returnToLobby);

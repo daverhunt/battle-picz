@@ -1,6 +1,6 @@
 (() => {
-  const SHOW_DELAY_MS = 500;
-  const BOOT_DELAY_MS = 500;
+  const SHOW_DELAY_MS = window.PicRivalsInlineWait?.DELAY_MS ?? 500;
+  const BOOT_DELAY_MS = SHOW_DELAY_MS;
   const loading = document.getElementById('matchLoading');
   const status = document.getElementById('matchLoadingStatus');
   const game = document.getElementById('game');

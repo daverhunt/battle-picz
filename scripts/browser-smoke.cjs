@@ -176,7 +176,7 @@ async function run() {
               completeAuthRedirect:async()=>null,
               getWeeklyDashboard:async()=>({matches:[],profile:{coins:503},current:null,previous:null}),
               finalizeWeeklyTournaments:async()=>{},
-              createChallenge:async()=>({match_id:'test-match',invite_code:'ABCDEF',share_url:location.origin+'/?challenge=ABCDEF'}),
+              createChallenge:async()=>{await new Promise(r=>setTimeout(r,1100));return {match_id:'test-match',invite_code:'ABCDEF',share_url:location.origin+'/?challenge=ABCDEF'};},
               getMatch:async()=>({id:'test-match',seed:'test-seed',status:'waiting'}),
               getMatchContext:async()=>{
                 await new Promise(r=>setTimeout(r,1300));
@@ -190,6 +190,10 @@ async function run() {
       await startPage.goto(url,{waitUntil:'domcontentloaded'});
       await startPage.locator('.matches-start').click();
       await startPage.locator('.matches-new').click();
+      assert.equal(await startPage.locator('.matches-new').getAttribute('data-pending'),'true');
+      assert.equal(await startPage.locator('.matches-new').getAttribute('data-waiting'),null);
+      await startPage.waitForFunction(()=>document.querySelector('.matches-new')?.dataset.waiting==='true');
+      assert.equal(await startPage.locator('.start-game-menu').isVisible(),true);
       await startPage.waitForURL(/matchId=test-match/);
       await startPage.locator('#matchBootStatus').waitFor({state:'visible'});
       assert.equal(await startPage.locator('#matchLoading').isVisible(),false,'slow category entry must not display picture overlay');
