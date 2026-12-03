@@ -1,0 +1,2 @@
+# Launch category and grid simplification
+All new rounds started through the launch client use the original easy grid (7×7; seven reveals). The category difficulty labels describe subject recognition only. Existing server round configurations, including 9×9 and 11×11, remain playable. The backend contract is unchanged for compatibility with already-open older clients. No score, timer, rewards, price, or image changes. The offline catalogue includes Technology as well as Flags.

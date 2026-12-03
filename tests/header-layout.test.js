@@ -40,7 +40,7 @@ test('game wordmark remains outside the scoreboard',()=>{
   assert.match(css,/#game>\.header\{top:5\.8%!important\}/);
 });
 
-test('category title, options, and difficulty stay inside the category chooser DOM',()=>{
+test('category title and options stay inside the chooser without a grid selection',()=>{
   // HTML nesting regression: count elements between chooser open and its title.
   // A stray closing div previously closed the chooser before this heading.
   const section=game.slice(game.indexOf('<div class="category-chooser"'),game.indexOf('<div class="result-actions"'));
@@ -55,7 +55,7 @@ test('category title, options, and difficulty stay inside the category chooser D
     assert.ok(depth>=1,'categoryChooser must not close before the heading');
   }
   assert.match(section, /id="categoryOptions"/);
-  assert.match(section, /id="difficultyOptions"/);
+  assert.doesNotMatch(section, /id="difficultyOptions"|data-difficulty=/);
   const beforeOptions=section.split('id="categoryOptions"')[0];
   assert.match(beforeOptions, /id="chooserTitle"/);
 });

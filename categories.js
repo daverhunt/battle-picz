@@ -2,8 +2,15 @@
   const catalogue = [
     ['ANIMALS','Animals',0],['FOOD','Food & Drink',0],['OBJECTS','Everyday Objects',0],['TRANSPORT','Transport',0],
     ['SPORT','Sport',20],['LANDMARKS','Famous Landmarks',30],['MUSIC','Musical Instruments',20],['PLANTS','Plants & Flowers',20],
-    ['TOOLS','Tools & DIY',20],['JOBS','Jobs & Professions',25],['SPACE','Space',30],['CLOTHING','Clothing & Accessories',20],['NATURE','Nature',20],['FLAGS','Flags',30]
+    ['TOOLS','Tools & DIY',20],['JOBS','Jobs & Professions',25],['SPACE','Space',30],['CLOTHING','Clothing & Accessories',20],['NATURE','Nature',20],['TECHNOLOGY','Technology',20],['FLAGS','Flags',30]
   ];
+  // Subject recognition only. The launch grid is 7×7 for all new rounds.
+  const difficultyByCategory = Object.freeze({
+    ANIMALS:'Easy', FOOD:'Easy', OBJECTS:'Easy', TRANSPORT:'Easy',
+    CLOTHING:'Easy', JOBS:'Easy', TECHNOLOGY:'Medium', SPORT:'Medium',
+    NATURE:'Medium', MUSIC:'Medium', TOOLS:'Medium', LANDMARKS:'Hard',
+    FLAGS:'Hard', SPACE:'Hard', PLANTS:'Hard'
+  });
   let rendering = 0;
   async function render(container, onChoose) {
     const version = ++rendering;
@@ -21,7 +28,7 @@
       // Keep this area for real errors only; the coin balance is already in the header.
       status.hidden=true;
       // Random is a quick-play choice, not a category to buy or persist.
-      // Resolve to a real, owned, playable category before choosing difficulty,
+      // Resolve to a real, owned, playable category before starting a round,
       // so the server stores the actual category and both opponents get the same images.
       if (typeof onChoose === 'function') {
         const eligible = data.categories.filter(category => category.owned && category.pictureCount >= 3);
@@ -51,7 +58,16 @@
       for (const category of [...data.categories].sort((a,b) => Number(b.owned) - Number(a.owned))) {
         const ready = category.pictureCount >= 3;
         const button = document.createElement('button');button.type='button';button.className='category-card' + (category.owned ? '' : ' is-locked');
-        const label=document.createElement('strong');label.textContent=category.id==='FLAGS' ? category.name+' · Hard' : category.name;
+        const content=document.createElement('span');content.className='category-card-content';
+        const label=document.createElement('strong');label.textContent=category.name;
+        const difficulty=difficultyByCategory[category.id];
+        content.append(label);
+        if(difficulty){
+          const detail=document.createElement('small');
+          detail.className='category-difficulty category-difficulty-'+difficulty.toLowerCase();
+          detail.textContent=difficulty;
+          content.append(detail);
+        }
         const badge=document.createElement('span');badge.className='category-card-badge';
         if (!ready) badge.textContent='SOON';
         else if (category.owned) badge.textContent='PLAY';
@@ -61,8 +77,9 @@
           badge.append(coin);
         }
         badge.setAttribute('aria-hidden', 'true');
-        button.setAttribute('aria-label', !ready ? `${category.name}, coming soon` : category.owned ? `Play ${category.name}` : `Unlock ${category.name} for ${category.price} coins`);
-        button.append(label,badge);button.disabled=!ready;
+        const actionLabel = !ready ? `${category.name}, coming soon` : category.owned ? `Play ${category.name}` : `Unlock ${category.name} for ${category.price} coins`;
+        button.setAttribute('aria-label', actionLabel + (difficulty ? ', '+difficulty+' category' : ''));
+        button.append(content,badge);button.disabled=!ready;
         button.dataset.category=category.id;
         button.onclick=async()=>{
           if(category.owned){ if(onChoose)onChoose(category.id);return; }
@@ -92,5 +109,5 @@
     }
     panel.hidden=false;render(panel.querySelector('.category-options'));
   }
-  window.BattlePiczCategories={catalogue,render,openShop};
+  window.BattlePiczCategories={catalogue,difficultyByCategory,render,openShop};
 })();

@@ -60,7 +60,8 @@ async function run() {
             return {coins:20,categories:[
               {id:'FOOD',name:'Food',price:0,owned:true,pictureCount:100},
               {id:'SPACE',name:'Space',price:30,owned:false,pictureCount:2},
-              {id:'FLAGS',name:'Flags',price:30,owned:false,pictureCount:100}
+              {id:'FLAGS',name:'Flags',price:30,owned:false,pictureCount:100},
+              {id:'TECHNOLOGY',name:'Technology',price:20,owned:false,pictureCount:80}
             ]};
           }
         };
@@ -79,7 +80,9 @@ async function run() {
             random:!!options.querySelector('[data-category="RANDOM"]'),
             foodPlayable:!!food&&!food.disabled,
             soonDisabled:!!soon&&soon.disabled,
-            flagsReady:!!options.querySelector('[data-category="FLAGS"]:not(:disabled)') && options.querySelector('[data-category="FLAGS"]').textContent.includes('Hard'),
+            flagsReady:!!options.querySelector('[data-category="FLAGS"]:not(:disabled)') && options.querySelector('[data-category="FLAGS"] .category-difficulty-hard')?.textContent==='Hard',
+            labelsCorrect:food?.querySelector('.category-difficulty-easy')?.textContent==='Easy' && options.querySelector('[data-category="TECHNOLOGY"] .category-difficulty-medium')?.textContent==='Medium',
+            noGridChooser:!document.querySelector('[data-difficulty]'),
             chosen, horizontalOverflow:document.documentElement.scrollWidth>innerWidth+1,
             wordmarks:[...document.querySelectorAll('img.pic-brand-final-image')].every(img=>img.complete&&img.naturalWidth>0)
           };
@@ -93,6 +96,8 @@ async function run() {
       assert.equal(result.foodPlayable,true);
       assert.equal(result.soonDisabled,true);
       assert.equal(result.flagsReady,true,'Flags appears as an available Hard category');
+      assert.equal(result.labelsCorrect,true,'recognition labels are displayed correctly');
+      assert.equal(result.noGridChooser,true,'launch flow has no grid chooser');
       assert.equal(result.chosen,'FOOD');
       assert.equal(result.horizontalOverflow,false,'no horizontal overflow on mobile');
       assert.equal(result.wordmarks,true,'wordmark assets must load');
@@ -108,7 +113,6 @@ async function run() {
       }));
       await offline.goto(url, {waitUntil:'domcontentloaded'});
       await offline.locator('#categoryOptions [data-category="FOOD"]').waitFor({state:'visible'});
-      await offline.locator('#categoryOptions [data-category="FOOD"]').click();
       // Lose mobile connectivity after loading the app, before the pictures.
       // Routes block the picture requests themselves, not app scripts.
       let blockPictures=true, failedPictures=0;
@@ -118,7 +122,7 @@ async function run() {
         }
         return route.continue();
       });
-      await offline.locator('[data-difficulty="easy"]').click();
+      await offline.locator('#categoryOptions [data-category="FOOD"]').click();
       await offline.waitForFunction(()=>document.getElementById('matchLoadingStatus').textContent.includes('retrying'),null,{timeout:10000});
       assert.ok(failedPictures>=1);
       await offline.locator('#matchLoading').waitFor({state:'visible'});

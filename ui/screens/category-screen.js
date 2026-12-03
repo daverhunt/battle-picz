@@ -1,3 +1,6 @@
+      // Existing server-configured rounds keep their saved difficulty.
+      const LAUNCH_GRID_DIFFICULTY = "easy";
+      let categoryStarting = false;
       function showCategoryChooser() {
         intro = true;
         ended = true;
@@ -10,17 +13,24 @@
             " chooses Round " +
             roundNo;
         $("categoryOptions").style.display = "grid";
-        $("difficultyOptions").classList.add("hidden");
+        $("categoryOptions").inert = false;
         $("categoryChooser").classList.remove("hidden");
         window.picRivalsRevealMatchScreen?.();
         window.BattlePiczCategories.render($("categoryOptions"), chooseCategory);
       }
-      function chooseCategory(cat) {
+      async function chooseCategory(cat) {
+        if (categoryStarting) return;
+        categoryStarting = true;
         roundCategory = cat;
-        $("chooserTitle").textContent = "CHOOSE DIFFICULTY";
-        $("chooserPlayer").textContent = cat + " · Round " + roundNo;
-        $("categoryOptions").style.display = "none";
-        $("difficultyOptions").classList.remove("hidden");
+        $("categoryOptions").inert = true;
+        try {
+          await chooseDifficulty(LAUNCH_GRID_DIFFICULTY);
+        } catch (error) {
+          $("chooserPlayer").textContent = error.message || "Could not start round. Try again.";
+        } finally {
+          categoryStarting = false;
+          $("categoryOptions").inert = false;
+        }
       }
       async function chooseDifficulty(key) {
         if (
@@ -42,6 +52,8 @@
             return;
           }
         }
+        // A retried save may return an already-created round. Respect its grid.
+        key = onlineContext?.roundConfig?.difficulty || key;
         prepareQuestions(key);
         let saved = loadProgress(key);
         if (saved) {
@@ -82,8 +94,3 @@
       document
         .querySelectorAll("[data-cat]")
         .forEach((b) => (b.onclick = () => chooseCategory(b.dataset.cat)));
-      document
-        .querySelectorAll("[data-difficulty]")
-        .forEach(
-          (b) => (b.onclick = () => chooseDifficulty(b.dataset.difficulty)),
-        );
