@@ -188,6 +188,45 @@ async function run() {
         await r.fulfill({contentType:'text/javascript',body:original+'\n'+stub});
       });
       await startPage.goto(url,{waitUntil:'domcontentloaded'});
+      // Stable shop: use real UI with mock server, never debit a real player.
+      await startPage.evaluate(()=>{
+        const b=window.battlePiczBackend;
+        window.__shopProfile={coins:503,power_bomb:5,power_remove:5,power_reveal:5};
+        window.__shopPurchases=0;
+        b.getProfile=async()=>({...window.__shopProfile});
+        b.purchasePowerUp=async type=>{
+          window.__shopPurchases++;
+          await new Promise((resolve,reject)=>{window.__finishPurchase=resolve;window.__failPurchase=reject;});
+          window.__shopProfile.coins-=9;
+          window.__shopProfile.power_bomb++;
+          return {coins:window.__shopProfile.coins,bomb:window.__shopProfile.power_bomb,remove:5,reveal:5};
+        };
+      });
+      await startPage.locator('.matches-shop').click();
+      const shop=startPage.locator('.pause-dialog');
+      const buy=shop.locator('.shop-item button').first();
+      await buy.waitFor({state:'visible'});
+      await startPage.waitForFunction(()=>document.querySelector('.shop-balance')?.textContent==='503 coins');
+      const dimensions=()=>shop.evaluate(el=>{
+        const rect=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(v=>Math.round(v*100)/100);};
+        return [rect(el),...Array.from(el.querySelectorAll('.shop-item,.shop-item button,[data-pause="back"]'),rect)];
+      });
+      const before=await dimensions();
+      await buy.click();
+      await startPage.waitForFunction(()=>document.querySelector('.shop-item button')?.dataset.waiting==='true');
+      assert.deepEqual(await dimensions(),before,'shop must not resize while buying');
+      await startPage.evaluate(()=>window.__finishPurchase());
+      await startPage.waitForFunction(()=>document.querySelector('.shop-balance')?.textContent==='494 coins');
+      await buy.waitFor({state:'visible'});
+      assert.deepEqual(await dimensions(),before,'shop must not resize after purchase');
+      assert.match(await shop.locator('.shop-item p').first().textContent(),/6 left/);
+      await buy.click();
+      await startPage.waitForFunction(()=>document.querySelector('.shop-item button')?.dataset.waiting==='true');
+      await startPage.evaluate(()=>window.__failPurchase(new Error('offline')));
+      await startPage.waitForFunction(()=>document.querySelector('.shop-status')?.textContent.includes('could not be confirmed'));
+      assert.deepEqual(await dimensions(),before,'shop must not resize on failed purchase');
+      assert.equal(await startPage.evaluate(()=>window.__shopPurchases),2,'failed purchase must not be retried');
+      await shop.locator('[data-pause="back"]').click();
       await startPage.locator('.matches-start').click();
       await startPage.locator('.matches-new').click();
       assert.equal(await startPage.locator('.matches-new').getAttribute('data-pending'),'true');
