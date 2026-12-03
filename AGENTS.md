@@ -33,3 +33,8 @@ When changing a screen or background job, check the requests triggered by openin
 - Deliver square, optimized WebP assets; target 384–512 px and generally below 100 KiB, without visible compression damage. Larger justified exceptions must be documented. Keep IDs, canonical answers and approved category assignments stable unless expressly requested.
 - Before publishing a batch, check actual files for decode failures, dimensions, duplicate images and missing catalogue paths; inspect every image visually for the above defects. Record flagged files and dispositions. Automated metrics are a screening aid, not a substitute for visual QA.
 - Replace poor assets only, not the good ones; use a separate branch, verify catalogue links and preview in the real game. Never overwrite the deployed assets with unreviewed candidates or alter scoring, reveal limits, or gameplay to compensate for image defects.
+
+## Foreground connection feedback (mandatory)
+
+- Every server-dependent screen transition must acknowledge the initiating control immediately and use the shared `ui/inline-wait.js` component. Keep the current screen or destination shell visible; show a small inline spinner only if still pending after 500ms. No full-screen loading splash. Clear feedback on success, error, or cancellation. Local-only navigation and background polling must not trigger spinners.
+- Preserve existing idempotency and duplicate-submit guards; do not blindly retry non-idempotent writes or purchases after an uncertain response. Test fast completion, slow response, failure and recovery.

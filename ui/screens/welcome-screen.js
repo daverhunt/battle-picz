@@ -98,7 +98,10 @@ window.PicRivalsCreateWelcomeScreen = function ({config, backend, game, trigger,
     const extraOptions = welcome.querySelector('.welcome-extra-options');
     const authButtons = [...welcome.querySelectorAll('button')];
 
-    function setWelcomeBusy(value) {
+    let finishWelcome = () => {};
+    function setWelcomeBusy(value, button) {
+      finishWelcome();
+      if(value) finishWelcome = window.PicRivalsInlineWait.begin(button || status,{status:!button});
       welcome.classList.toggle('is-busy', value);
       authButtons.forEach(button => { button.disabled = value; });
       nameInput.disabled = value;
@@ -159,8 +162,8 @@ window.PicRivalsCreateWelcomeScreen = function ({config, backend, game, trigger,
           return;
         }
         if (provider === 'google' && configured) {
-          setWelcomeBusy(true);
-          setWelcomeStatus('Opening Google sign-in…');
+          setWelcomeBusy(true,button);
+          setWelcomeStatus('');
           try {
             location.assign(await backend.beginOAuth('google'));
           } catch (error) {
@@ -178,8 +181,8 @@ window.PicRivalsCreateWelcomeScreen = function ({config, backend, game, trigger,
 
     emailForm.onsubmit = async event => {
       event.preventDefault();
-      setWelcomeBusy(true);
-      setWelcomeStatus('Sending your secure sign-in link…');
+      setWelcomeBusy(true,emailForm.querySelector('button[type="submit"]'));
+      setWelcomeStatus('');
       try {
         await backend.sendEmailSignIn(emailInput.value);
         setWelcomeBusy(false);
@@ -198,11 +201,12 @@ window.PicRivalsCreateWelcomeScreen = function ({config, backend, game, trigger,
         nameInput.focus();
         return;
       }
-      setWelcomeBusy(true);
-      setWelcomeStatus('Creating your guest player…');
+      setWelcomeBusy(true,nameForm.querySelector('button[type="submit"]'));
+      setWelcomeStatus('');
       try {
         await backend.updateDisplayName(displayName);
         localStorage.setItem(ONBOARDING_KEY, 'guest');
+        setWelcomeBusy(false);
         welcome.remove();
         startApplication();
       } catch (error) {

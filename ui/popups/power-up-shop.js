@@ -20,7 +20,9 @@
         pauseDialog.querySelector("h2").textContent = "Power-up shop";
         const detail = pauseDialog.querySelector(".pause-detail");
         detail.hidden = false;
-        detail.textContent = "Loading coins…";
+        detail.textContent = "";
+        detail.classList.add("inline-wait-status");
+        const finish = window.PicRivalsInlineWait.begin(detail,{status:true,show:()=>{detail.textContent="Loading coins…";}});
         try {
           if ((!MATCH_ID && !lobbyShopOpen) || !window.battlePiczBackend) throw new Error("The coin shop is available in online games.");
           const profile = purchase || await window.battlePiczBackend.getProfile();
@@ -45,13 +47,14 @@
               if (shopBusy) return;
               shopBusy = true;
               detail.querySelectorAll("button").forEach(button => button.disabled = true);
-              status.textContent = "Buying…";
+              status.textContent = "";
+              const finishPurchase=window.PicRivalsInlineWait.begin(buy);
               try {
                 const result = await window.battlePiczBackend.purchasePowerUp(type);
                 await showPowerUpShop(type, lobbyShopOpen ? `${name} added.` : `${name} added. Tap Back, then Resume to use it.`, result);
               } catch (error) {
                 await showPowerUpShop(type, "Purchase could not be confirmed. Check your updated balance and inventory before buying again.");
-              } finally { shopBusy = false; }
+              } finally { finishPurchase(); shopBusy = false; }
             };
             row.append(label, buy);
             detail.append(row);
@@ -62,5 +65,5 @@
           detail.append(status);
         } catch (error) {
           if (version === shopVersion) detail.textContent = error.message || "Shop unavailable. Please try again.";
-        }
+        } finally { finish(); }
       }
