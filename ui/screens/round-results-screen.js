@@ -228,4 +228,4 @@
         } finally { finish(); }
       }
       $("nextRound").onclick = playNextRound;
-      $("lobbyButton").onclick = event => window.PicRivalsInlineWait.navigate(event.currentTarget,returnToLobby);
+      $("lobbyButton").onclick = returnToLobby;

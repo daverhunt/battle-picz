@@ -38,3 +38,5 @@ When changing a screen or background job, check the requests triggered by openin
 
 - Every server-dependent screen transition must acknowledge the initiating control immediately and use the shared `ui/inline-wait.js` component. Keep the current screen or destination shell visible; show a small inline spinner only if still pending after 500ms. No full-screen loading splash. Clear feedback on success, error, or cancellation. Local-only navigation and background polling must not trigger spinners.
 - Preserve existing idempotency and duplicate-submit guards; do not blindly retry non-idempotent writes or purchases after an uncertain response. Test fast completion, slow response, failure and recovery.
+
+- Returning from a paused match to the lobby is local navigation, not a network-dependent document reload. Persist the round before leaving, retain the lobby shell while offline, and refresh server data on reconnection. Do not let stale pagehide handlers overwrite the saved round.

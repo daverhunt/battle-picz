@@ -257,7 +257,40 @@ async function run() {
       assert.equal(await startPage.locator('#matchLoading').isVisible(),false);
       await startPage.waitForFunction(()=>window.__roundAttempts>=2);
       assert.equal(await selected.getAttribute('data-pending'),'true');
-      assert.deepEqual(startErrors,[],'mock multiplayer start must not throw');
+      // Recover the pending category selection; then reproduce leaving a
+      // genuinely paused online match with connectivity entirely disabled.
+      await startPage.evaluate(()=>{
+        window.battlePiczBackend.setRoundConfig=async()=>({
+          category:'FOOD',difficulty:'easy',
+          questions:window.BATTLE_PICZ_QUESTIONS.FOOD.slice(0,3)
+        });
+      });
+      await startPage.waitForFunction(()=>!intro && !ended && document.querySelectorAll('#grid .tile').length===49,null,{timeout:25000});
+      await startPage.locator('#grid .tile:not(.open)').first().click();
+      await startPage.locator('.pause').click();
+      const progressKey='battle-picz.progress.test-match.1';
+      const saved=await startPage.evaluate(key=>JSON.parse(localStorage.getItem(key)),progressKey);
+      assert.ok(saved?.state?.openedTiles?.length===1,'paused progress saved before returning to lobby');
+      await startPage.evaluate(()=>{window.__sameDocument=true;window.__lobbyRefreshes=0;
+        window.battlePiczBackend.getWeeklyDashboard=async()=>{
+          window.__lobbyRefreshes++;
+          return {matches:[],profile:{coins:494},current:null,previous:null};
+        };
+      });
+      await context.setOffline(true);
+      await startPage.locator('[data-pause="lobby"]').click();
+      await startPage.locator('.match-panel.show').waitFor({state:'visible'});
+      assert.equal(await startPage.evaluate(()=>window.__sameDocument),true,'return to lobby must not reload the document');
+      assert.equal(await startPage.locator('.pause-dialog').evaluate(el=>el.open),false);
+      await startPage.waitForFunction(()=>document.querySelector('.matches-state').textContent.includes('No connection'));
+      assert.equal(await startPage.evaluate(()=>window.__lobbyRefreshes),0,'no offline dashboard request');
+      assert.equal(new URL(startPage.url()).searchParams.has('matchId'),false);
+      await startPage.evaluate(()=>window.dispatchEvent(new Event('pagehide')));
+      assert.deepEqual(await startPage.evaluate(key=>JSON.parse(localStorage.getItem(key)),progressKey),saved,'leaving lobby must not overwrite the saved round');
+      await context.setOffline(false);
+      await startPage.waitForFunction(()=>window.__lobbyRefreshes===1);
+      await startPage.waitForFunction(()=>document.querySelector('.matches-coins-value').textContent==='494 COINS');
+      assert.deepEqual(startErrors,[],'mock multiplayer start and offline lobby must not throw');
       await startPage.close();
       await context.close();
     }

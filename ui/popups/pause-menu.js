@@ -51,7 +51,15 @@
         if (shopBusy) return;
         const action = event.target.closest("[data-pause]")?.dataset.pause;
         if (action === "resume") resumePausedGame();
-        else if (action === "lobby") { saveProgress(); returnToLobby(); }
+        else if (action === "lobby") {
+          try {
+            saveProgress();
+            returnToLobby();
+          } catch (error) {
+            // Stay paused if local storage cannot preserve the current round.
+            pauseDialog.querySelector("h2").textContent = "Could not save progress. Try again.";
+          }
+        }
         else if (action === "back") { if (lobbyShopOpen) resumePausedGame(); else showPauseMenu(); }
         else if (action === "sound") {
           const prefs = window.battlePiczPreferences;
