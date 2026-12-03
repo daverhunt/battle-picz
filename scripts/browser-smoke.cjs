@@ -126,6 +126,8 @@ async function run() {
       await offline.waitForFunction(()=>document.getElementById('matchLoadingStatus').textContent.includes('retrying'),null,{timeout:10000});
       assert.ok(failedPictures>=1);
       await offline.locator('#matchLoading').waitFor({state:'visible'});
+      assert.equal(await offline.locator('#matchLoading').evaluate(el=>el.parentElement.classList.contains('board')),true,'picture feedback stays inside the board');
+      assert.equal(await offline.locator('#matchLoading .inline-load-spinner').isVisible(),true);
       const frozen=await offline.locator('.qt.active span').textContent();
       await offline.waitForTimeout(1200);
       assert.equal(await offline.locator('.qt.active span').textContent(),frozen,'timer stays paused during signal loss');
@@ -195,6 +197,23 @@ async function run() {
       assert.equal(await startPage.evaluate(()=>window.__overlayFlashed),false,'Start Game to categories must never flash the full-screen overlay');
       assert.equal(await startPage.locator('#matchBootStatus').isVisible(),false);
       assert.equal(await startPage.locator('#categoryTopCoins').textContent(),'503 COINS');
+      await startPage.evaluate(()=>{
+        window.__roundAttempts=0;
+        window.battlePiczBackend.setRoundConfig=async()=>{
+          window.__roundAttempts++;
+          await new Promise(r=>setTimeout(r,800));
+          throw new TypeError('Failed to fetch');
+        };
+      });
+      const selected=startPage.locator('#categoryOptions [data-category="FOOD"]');
+      await selected.click();
+      assert.equal(await selected.getAttribute('data-pending'),'true');
+      assert.equal(await selected.getAttribute('data-waiting'),null);
+      await startPage.waitForFunction(()=>document.querySelector('[data-category="FOOD"]')?.dataset.waiting==='true');
+      assert.equal(await startPage.locator('#categoryChooser').isVisible(),true);
+      assert.equal(await startPage.locator('#matchLoading').isVisible(),false);
+      await startPage.waitForFunction(()=>window.__roundAttempts>=2);
+      assert.equal(await selected.getAttribute('data-pending'),'true');
       assert.deepEqual(startErrors,[],'mock multiplayer start must not throw');
       await startPage.close();
       await context.close();

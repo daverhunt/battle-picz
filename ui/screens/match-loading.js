@@ -1,6 +1,6 @@
 (() => {
   const SHOW_DELAY_MS = 500;
-  const BOOT_DELAY_MS = 700;
+  const BOOT_DELAY_MS = 500;
   const loading = document.getElementById('matchLoading');
   const status = document.getElementById('matchLoadingStatus');
   const game = document.getElementById('game');
@@ -14,7 +14,7 @@
   }
 
   function showAfterDelay(message) {
-    // This overlay is exclusively for actual picture downloads, never category navigation.
+    // A small board-local status is exclusively for actual picture downloads.
     finishBootstrap();
     if (status) status.textContent = message;
     if (!loading) return;
@@ -51,14 +51,4 @@
     }, BOOT_DELAY_MS);
   }
 
-  window.addEventListener('DOMContentLoaded', () => {
-    const back = document.getElementById('matchLoadingBack');
-    if (isMatch && back) {
-      back.hidden = false;
-      back.onclick = () => {
-        if (typeof saveProgress === 'function') saveProgress();
-        if (typeof returnToLobby === 'function') returnToLobby();
-      };
-    }
-  }, {once:true});
 })();

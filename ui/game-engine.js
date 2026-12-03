@@ -658,7 +658,6 @@
             if (version !== pictureLoadVersion) return;
             const message = status === "offline"
               ? "Connection lost — reconnecting…" : "Picture unavailable — retrying…";
-            $("msg").textContent = message;
             window.picRivalsPictureLoading?.(message);
           },
         });
@@ -735,7 +734,7 @@
           }
         });
         ans();
-        $("msg").textContent = "LOADING PICTURE…";
+        $("msg").textContent = "";
         window.picRivalsPictureLoading?.("Loading picture…");
         const ready = await pictureReady;
         if (ready === false || loadVersion !== pictureLoadVersion) return;

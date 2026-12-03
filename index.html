@@ -15,17 +15,11 @@
     <link rel="stylesheet" href="settings.css" />
 
     <link rel="stylesheet" href="game.css?v=screen-refactor-1" />
-    <link rel="stylesheet" href="categories.css?v=launch-grid-1" />
-  <link rel="stylesheet" href="playroom.css?v=category-transition-9">
+    <link rel="stylesheet" href="categories.css?v=inline-wait-1" />
+  <link rel="stylesheet" href="playroom.css?v=inline-wait-1">
   </head>
   <body>
     <div id="game">
-      <div id="matchLoading" hidden aria-live="polite" role="status" style="position:absolute;inset:0;z-index:95;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;background:#faf7ee;color:#102650;font:700 17px Arial,sans-serif;">
-        <span style="color:#159be6;font:900 31px Arial,sans-serif;">PIC <span style="color:#ff7b16">RIVALS</span></span>
-        <span id="matchLoadingStatus">Loading your battle…</span>
-        <button id="matchLoadingBack" class="lobby-button" type="button" hidden>BACK TO LOBBY</button>
-      </div>
-      <script src="ui/screens/match-loading.js?v=category-transition-2"></script>
       <div class="category-chooser" id="categoryChooser">
         <div class="category-topbar pic-screen-header" aria-label="Pic Rivals">
           <div class="pic-header-brand"><span class="pic-brand-wordmark" aria-label="Pic Rivals"><img class="pic-brand-final-image" src="/assets/images/pic-rivals-wordmark-final.webp" alt="" aria-hidden="true" /></span></div>
@@ -35,7 +29,7 @@
         </div>
         <h2 id="chooserTitle">CHOOSE CATEGORY</h2>
         <p id="chooserPlayer">Dave chooses Round 1</p>
-        <div id="matchBootStatus" role="status" aria-live="polite"><span>Loading your battle…</span><a href="/">Back to lobby</a></div>
+        <div id="matchBootStatus" role="status" aria-live="polite"><span><span class="inline-load-spinner" aria-hidden="true"></span> Loading your battle…</span><a href="/">Back to lobby</a></div>
         <div class="category-options" id="categoryOptions">
 
         </div>
@@ -102,27 +96,32 @@
           >
         </div>
         <div class="grid" id="grid"></div>
+        <div id="matchLoading" hidden role="status" aria-live="polite">
+          <span class="inline-load-spinner" aria-hidden="true"></span>
+          <span id="matchLoadingStatus">Loading picture…</span>
+        </div>
       </div>
       
       <div class="answer" id="answer"></div>
       <div class="msg" id="msg">REVEAL TILES THEN SPELL THE ANSWER</div>
       <div class="letters" id="letters"></div>
     </div>
+    <script src="ui/screens/match-loading.js?v=inline-wait-1"></script>
     <script src="questions.js"></script>
     <script src="category-pictures.js"></script>
-    <script src="categories.js?v=launch-grid-1"></script>
+    <script src="categories.js?v=inline-wait-1"></script>
     <script src="supabase-config.js"></script>
     <script src="multiplayer.js"></script>
     <script src="game-state.js"></script>
     <script src="image-preloader.js?v=connection-recovery-1"></script>
     <script src="ui/game-assets.js?v=screen-refactor-1"></script>
-    <script src="ui/game-engine.js?v=connection-recovery-1"></script>
+    <script src="ui/game-engine.js?v=inline-wait-1"></script>
     <script src="ui/popups/coin-reward.js?v=screen-refactor-1"></script>
     <script src="ui/popups/pause-menu.js?v=screen-refactor-1"></script>
     <script src="ui/popups/power-up-shop.js?v=screen-refactor-1"></script>
     <script src="ui/popups/round-intro.js?v=screen-refactor-1"></script>
     <script src="ui/power-ups.js?v=screen-refactor-1"></script>
-    <script src="ui/screens/category-screen.js?v=launch-grid-1"></script>
+    <script src="ui/screens/category-screen.js?v=inline-wait-1"></script>
     <script src="ui/screens/round-results-screen.js?v=screen-refactor-1"></script>
     <script src="ui/game-bootstrap.js?v=screen-refactor-1"></script>
     <script src="preferences.js"></script>

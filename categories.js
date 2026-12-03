@@ -12,6 +12,23 @@
     FLAGS:'Hard', SPACE:'Hard', PLANTS:'Hard'
   });
   let rendering = 0;
+  async function selectCard(button, badge, categoryId, onChoose) {
+    if (!onChoose || button.dataset.pending === 'true') return;
+    button.dataset.pending = 'true';
+    button.setAttribute('aria-busy','true');
+    const timer = setTimeout(() => {
+      button.dataset.waiting = 'true';
+      badge.setAttribute('aria-label','Waiting for connection');
+    },500);
+    try { await onChoose(categoryId); }
+    finally {
+      clearTimeout(timer);
+      delete button.dataset.pending;
+      delete button.dataset.waiting;
+      button.setAttribute('aria-busy','false');
+      badge.setAttribute('aria-label','');
+    }
+  }
   async function render(container, onChoose) {
     const version = ++rendering;
     container.replaceChildren();
@@ -50,7 +67,7 @@
             const index = window.crypto?.getRandomValues
               ? (window.crypto.getRandomValues(values), values[0] % eligible.length)
               : Math.floor(Math.random() * eligible.length);
-            onChoose(eligible[index].id);
+            return selectCard(random,badge,eligible[index].id,onChoose);
           };
           container.append(random);
         }
@@ -82,7 +99,7 @@
         button.append(content,badge);button.disabled=!ready;
         button.dataset.category=category.id;
         button.onclick=async()=>{
-          if(category.owned){ if(onChoose)onChoose(category.id);return; }
+          if(category.owned){ return selectCard(button,badge,category.id,onChoose); }
           if(!signedIn){status.hidden=false;status.textContent='Sign in to earn coins and unlock categories.';return;}
           if(data.coins<category.price){status.hidden=false;status.textContent=`You need ${category.price-data.coins} more coins to unlock ${category.name}.`;return;}
           if(!window.confirm(`Permanently unlock ${category.name} for ${category.price} coins? Your opponent can play it for free.`))return;
