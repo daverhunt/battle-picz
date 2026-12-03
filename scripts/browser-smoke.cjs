@@ -27,7 +27,7 @@ async function run() {
   });
   try {
     for (const width of [375, 320]) {
-      const context = await browser.newContext({viewport:{width,height:812},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+      const context = await browser.newContext({viewport:{width,height:812},isMobile:true,hasTouch:true,deviceScaleFactor:2,serviceWorkers:'block'});
       const page = await context.newPage();
       const errors=[];
       page.on('pageerror',error=>errors.push(error.message));
@@ -188,6 +188,45 @@ async function run() {
         await r.fulfill({contentType:'text/javascript',body:original+'\n'+stub});
       });
       await startPage.goto(url,{waitUntil:'domcontentloaded'});
+      // Stable shop: use real UI with mock server, never debit a real player.
+      await startPage.evaluate(()=>{
+        const b=window.battlePiczBackend;
+        window.__shopProfile={coins:503,power_bomb:5,power_remove:5,power_reveal:5};
+        window.__shopPurchases=0;
+        b.getProfile=async()=>({...window.__shopProfile});
+        b.purchasePowerUp=async type=>{
+          window.__shopPurchases++;
+          await new Promise((resolve,reject)=>{window.__finishPurchase=resolve;window.__failPurchase=reject;});
+          window.__shopProfile.coins-=9;
+          window.__shopProfile.power_bomb++;
+          return {coins:window.__shopProfile.coins,bomb:window.__shopProfile.power_bomb,remove:5,reveal:5};
+        };
+      });
+      await startPage.locator('.matches-shop').click();
+      const shop=startPage.locator('.pause-dialog');
+      const buy=shop.locator('.shop-item button').first();
+      await buy.waitFor({state:'visible'});
+      await startPage.waitForFunction(()=>document.querySelector('.shop-balance')?.textContent==='503 coins');
+      const dimensions=()=>shop.evaluate(el=>{
+        const rect=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(v=>Math.round(v*100)/100);};
+        return [rect(el),...Array.from(el.querySelectorAll('.shop-item,.shop-item button,[data-pause="back"]'),rect)];
+      });
+      const before=await dimensions();
+      await buy.click();
+      await startPage.waitForFunction(()=>document.querySelector('.shop-item button')?.dataset.waiting==='true');
+      assert.deepEqual(await dimensions(),before,'shop must not resize while buying');
+      await startPage.evaluate(()=>window.__finishPurchase());
+      await startPage.waitForFunction(()=>document.querySelector('.shop-balance')?.textContent==='494 coins');
+      await buy.waitFor({state:'visible'});
+      assert.deepEqual(await dimensions(),before,'shop must not resize after purchase');
+      assert.match(await shop.locator('.shop-item p').first().textContent(),/6 left/);
+      await buy.click();
+      await startPage.waitForFunction(()=>document.querySelector('.shop-item button')?.dataset.waiting==='true');
+      await startPage.evaluate(()=>window.__failPurchase(new Error('offline')));
+      await startPage.waitForFunction(()=>document.querySelector('.shop-status')?.textContent.includes('could not be confirmed'));
+      assert.deepEqual(await dimensions(),before,'shop must not resize on failed purchase');
+      assert.equal(await startPage.evaluate(()=>window.__shopPurchases),2,'failed purchase must not be retried');
+      await shop.locator('[data-pause="back"]').click();
       await startPage.locator('.matches-start').click();
       await startPage.locator('.matches-new').click();
       assert.equal(await startPage.locator('.matches-new').getAttribute('data-pending'),'true');
@@ -218,10 +257,78 @@ async function run() {
       assert.equal(await startPage.locator('#matchLoading').isVisible(),false);
       await startPage.waitForFunction(()=>window.__roundAttempts>=2);
       assert.equal(await selected.getAttribute('data-pending'),'true');
-      assert.deepEqual(startErrors,[],'mock multiplayer start must not throw');
+      // Recover the pending category selection; then reproduce leaving a
+      // genuinely paused online match with connectivity entirely disabled.
+      await startPage.evaluate(()=>{
+        window.battlePiczBackend.setRoundConfig=async()=>({
+          category:'FOOD',difficulty:'easy',
+          questions:window.BATTLE_PICZ_QUESTIONS.FOOD.slice(0,3)
+        });
+      });
+      await startPage.waitForFunction(()=>!intro && !ended && document.querySelectorAll('#grid .tile').length===49,null,{timeout:25000});
+      await startPage.locator('#grid .tile:not(.open)').first().click();
+      await startPage.locator('.pause').click();
+      const progressKey='battle-picz.progress.test-match.1';
+      const saved=await startPage.evaluate(key=>JSON.parse(localStorage.getItem(key)),progressKey);
+      assert.ok(saved?.state?.openedTiles?.length===1,'paused progress saved before returning to lobby');
+      await startPage.evaluate(()=>{window.__sameDocument=true;window.__lobbyRefreshes=0;
+        window.battlePiczBackend.getWeeklyDashboard=async()=>{
+          window.__lobbyRefreshes++;
+          return {matches:[],profile:{coins:494},current:null,previous:null};
+        };
+      });
+      await context.setOffline(true);
+      await startPage.locator('[data-pause="lobby"]').click();
+      await startPage.locator('.match-panel.show').waitFor({state:'visible'});
+      assert.equal(await startPage.evaluate(()=>window.__sameDocument),true,'return to lobby must not reload the document');
+      assert.equal(await startPage.locator('.pause-dialog').evaluate(el=>el.open),false);
+      await startPage.waitForFunction(()=>document.querySelector('.matches-state').textContent.includes('No connection'));
+      assert.equal(await startPage.evaluate(()=>window.__lobbyRefreshes),0,'no offline dashboard request');
+      assert.equal(new URL(startPage.url()).searchParams.has('matchId'),false);
+      await startPage.evaluate(()=>window.dispatchEvent(new Event('pagehide')));
+      const afterLeave=await startPage.evaluate(key=>JSON.parse(localStorage.getItem(key)),progressKey);
+      assert.deepEqual(afterLeave.state,saved.state,'leaving lobby must preserve the paused round');
+      await startPage.evaluate(()=>window.dispatchEvent(new Event('pagehide')));
+      assert.deepEqual(await startPage.evaluate(key=>JSON.parse(localStorage.getItem(key)),progressKey),afterLeave,'lobby pagehide must not overwrite the saved round');
+      await context.setOffline(false);
+      await startPage.waitForFunction(()=>window.__lobbyRefreshes===1);
+      await startPage.waitForFunction(()=>document.querySelector('.matches-coins-value').textContent==='494 COINS');
+      assert.deepEqual(startErrors,[],'mock multiplayer start and offline lobby must not throw');
+      // A cached lobby card remains usable while the device is offline.
+      await startPage.evaluate(()=>{
+        window.battlePiczBackend.getWeeklyDashboard=async()=>({matches:[{
+          id:'test-match',match:{id:'test-match',seed:'test-seed',status:'active',game_config:{}},
+          bucket:'your-turn',action:'play',currentRound:1,myRoundsWon:0,theirRoundsWon:0,
+          roundConfig:{category:'FOOD',difficulty:'easy'},opponent:{profiles:{display_name:'Friend'}}
+        }],profile:{coins:494},current:null,previous:null});
+        window.dispatchEvent(new CustomEvent('battle-picz:profile-updated'));
+      });
+      const play=startPage.locator('.match-card-primary[data-action="play"]');
+      await play.waitFor({state:'visible'});
+      await context.setOffline(true);
+      await play.click();
+      assert.equal(await play.getAttribute('data-pending'),'true');
+      await startPage.waitForFunction(()=>document.querySelector('[data-action="play"]')?.dataset.waiting==='true');
+      assert.equal(await startPage.locator('.match-panel.show').isVisible(),true);
+      assert.equal(new URL(startPage.url()).searchParams.has('matchId'),false);
+      await context.setOffline(false);
+      await startPage.waitForURL(/matchId=test-match/);
       await startPage.close();
       await context.close();
     }
+    // Real service worker: cache the public shell without signing into a real account.
+    const cached=await browser.newContext({viewport:{width:375,height:812}});
+    const cold=await cached.newPage();
+    await cold.goto(url,{waitUntil:'domcontentloaded'});
+    await cold.evaluate(()=>navigator.serviceWorker.ready);
+    await cold.waitForFunction(()=>!!navigator.serviceWorker.controller);
+    await cold.evaluate(()=>localStorage.setItem('battle-picz.onboarding-complete','guest'));
+    await cached.setOffline(true);
+    await cold.goto(url,{waitUntil:'domcontentloaded'});
+    await cold.locator('.match-panel.show').waitFor({state:'visible'});
+    await cold.waitForFunction(()=>document.querySelector('.matches-state')?.textContent.includes('No connection'));
+    assert.equal(await cold.locator('.matches-state').getAttribute('data-waiting'),'true');
+    await cached.close();
   } finally { await browser.close(); }
 }
 

@@ -23,3 +23,15 @@ test('overlapping operations on same target cannot clear a newer spinner',()=>{
 test('document navigation clears pending feedback on pageshow',()=>{
  const s=setup();s.api.navigate(s.el,()=>{});s.advance(500);assert.equal(s.el.dataset.waiting,'true');s.listeners.get('pageshow')();assert.deepEqual(s.el.dataset,{});
 });
+
+test('bounded connection wait releases an offline action or resumes once online',async()=>{
+ const s=setup(); // helper uses its own window event source.
+ const el=s.el;
+ const result=s.api.withDeadline(()=>new Promise(()=>{}),12000);
+ s.advance(11999);
+ s.advance(1);
+ await assert.rejects(result,/Connection timed out/);
+ assert.equal(s.timers.size,0);
+ const ready=await s.api.waitForOnline();
+ assert.equal(ready,undefined);
+});

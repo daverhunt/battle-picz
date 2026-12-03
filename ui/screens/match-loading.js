@@ -48,6 +48,8 @@
     bootTimer = setTimeout(() => {
       bootTimer = null;
       game.classList.add('match-booting-slow');
+      const label = document.querySelector?.('#matchBootStatus [data-boot-message]');
+      if (label && typeof navigator !== 'undefined' && navigator.onLine === false) label.textContent = 'No signal — reconnecting…';
     }, BOOT_DELAY_MS);
   }
 

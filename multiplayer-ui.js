@@ -249,7 +249,7 @@
       tab.querySelector('b').textContent = counts[tab.dataset.tab];
     });
     const visible = matches.filter(item => item.bucket === activeTab);
-    state.hidden = true;
+    if (!lobbyNeedsRefresh) state.hidden = true;
     if (!visible.length) {
       const [title, copy] = emptyMessage(activeTab);
       list.innerHTML = `<div class="matches-empty"><span>⚔</span><strong>${title}</strong><p>${copy}</p></div>`;
@@ -336,15 +336,40 @@
 
   function showError(error) {
     state.hidden = false;
+    delete state.dataset.waiting;
     state.className = 'matches-state error';
     state.textContent = (error?.message || 'Connection lost. Your player has been kept.') + ' Pull down and release to retry, or use Settings to sign in.';
   }
 
+  let lobbyOfflineTimer = null;
+  let lobbyNeedsRefresh = false;
+  function showLobbyOffline() {
+    state.hidden = false;
+    state.className = 'matches-state offline inline-wait-status';
+    state.dataset.waiting = 'true';
+    state.textContent = 'No connection. Your progress is saved on this device. Battles will refresh when you reconnect.';
+  }
   async function loadMatches(message = 'Loading battles…') {
     if (busy) return;
+    clearTimeout(lobbyOfflineTimer);
+    if (navigator.onLine === false) {
+      lobbyNeedsRefresh = true;
+      lobbyOfflineTimer = setTimeout(()=>{
+        if (panel.classList.contains('show') && navigator.onLine === false) showLobbyOffline();
+      },window.PicRivalsInlineWait.DELAY_MS);
+      return;
+    }
+    lobbyNeedsRefresh = false;
+    delete state.dataset.waiting;
     setBusy(true, message);
+    let timeout;
     try {
-      const dashboard = await backend.getWeeklyDashboard();
+      // A weak connection can report online but never finish the HTTP read.
+      // Bound the UI wait; late responses cannot replace newer lobby data.
+      const dashboard = await Promise.race([
+        backend.getWeeklyDashboard(),
+        new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('Connection timed out. Please retry.')),12000);})
+      ]);
       matches = dashboard.matches.map(exposeUnreadRoundResult);
       currentWeek = dashboard.current;
       previousWeek = dashboard.previous;
@@ -354,9 +379,16 @@
       notifyAboutNudges();
       maybeShowPreviousWeek();
     } catch (error) {
-      showError(error);
+      lobbyNeedsRefresh = true;
+      if (navigator.onLine === false) showLobbyOffline();
+      else showError(error);
     } finally {
+      clearTimeout(timeout);
       setBusy(false);
+      if (lobbyNeedsRefresh && navigator.onLine !== false && lobbyReconnected) {
+        lobbyReconnected = false;
+        void loadMatches();
+      }
     }
   }
 
@@ -368,7 +400,35 @@
     loadMatches();
   }
 
+  // Local navigation does not need an HTML document fetch. Keep the current
+  // identity and already-loaded lobby data, and refresh when network permits.
+  let matchBootVersion = 0;
+  window.picRivalsOpenLobby = () => {
+    ++matchBootVersion;
+    inviteBanner.hidden = true;
+    if (!matches.length) list.replaceChildren();
+    const coins = matchContext?.me?.profiles?.coins;
+    if (!matches.length && coins != null) balanceLabel.querySelector('.matches-coins-value').textContent = `${Number(coins).toLocaleString()} COINS`;
+    open('your-turn');
+  };
+  let lobbyReconnected = false;
+  window.addEventListener('online',()=>{
+    if (!panel.classList.contains('show')) return;
+    clearTimeout(lobbyOfflineTimer);
+    if (busy) {lobbyReconnected=true;return;}
+    if (lobbyNeedsRefresh) void loadMatches();
+  });
+  window.addEventListener('offline',()=>{
+    if (!panel.classList.contains('show')) return;
+    lobbyNeedsRefresh=true;
+    if (!busy) {
+      clearTimeout(lobbyOfflineTimer);
+      lobbyOfflineTimer=setTimeout(showLobbyOffline,window.PicRivalsInlineWait.DELAY_MS);
+    }
+  });
+
   function close() {
+    clearTimeout(lobbyOfflineTimer);
     panel.classList.remove('show');
     trigger.hidden = false;
   }
@@ -471,7 +531,16 @@
     if (!item) return;
     const action = button.dataset.action;
     if (action === 'share') return shareChallenge(shareUrl(item));
-    if (action === 'play' || action === 'choose' || (action === 'result' && item.bucket !== 'completed')) return window.PicRivalsInlineWait.navigate(button,()=>location.assign(matchUrl(item)));
+    if (action === 'play' || action === 'choose' || (action === 'result' && item.bucket !== 'completed')) {
+      setBusy(true,'Opening battle…',button);
+      try {
+        await window.PicRivalsInlineWait.waitForOnline();
+        window.PicRivalsInlineWait.navigate(button,()=>location.assign(matchUrl(item)));
+      } catch(error) {
+        showError(error);
+      } finally { setBusy(false); }
+      return;
+    }
     setBusy(true, action === 'rematch' ? 'Creating rematch…' : 'Accepting challenge…',button);
     try {
       if (action === 'accept') {
@@ -525,9 +594,17 @@
       open();
       return;
     }
+    const version = ++matchBootVersion;
+    const back = document.querySelector('#matchBootStatus a');
+    if (back) back.onclick = event=>{event.preventDefault();returnToLobby();};
     try {
-      await backend.finalizeWeeklyTournaments();
-      matchContext = await backend.getMatchContext(matchId);
+      await window.PicRivalsInlineWait.waitForOnline();
+      if (version !== matchBootVersion) return;
+      await window.PicRivalsInlineWait.withDeadline(()=>backend.finalizeWeeklyTournaments());
+      if (version !== matchBootVersion) return;
+      const context = await window.PicRivalsInlineWait.withDeadline(()=>backend.getMatchContext(matchId));
+      if (version !== matchBootVersion) return;
+      matchContext = context;
       window.BATTLE_PICZ_MATCH = matchContext;
       const ownNameValue = matchContext.me?.profiles?.display_name || 'YOU';
       const opponentNameValue = matchContext.opponent?.profiles?.display_name || 'OPPONENT';
@@ -589,10 +666,10 @@
         open('waiting');
       }
     } catch (error) {
-      panel.classList.add('show');
-      window.picRivalsRevealMatchScreen?.();
-      trigger.hidden = true;
-      showError(error);
+      if (version !== matchBootVersion) return;
+      // Do not leave the user trapped on a failed match startup screen.
+      returnToLobby();
+      if (navigator.onLine !== false) showError(error);
     }
   }
 
