@@ -1,6 +1,93 @@
-/* Network-only service worker: avoid caching auth responses or stale game code. */
-self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
+/* Network-first public app shell. Never cache authenticated requests or API data. */
+const SHELL_CACHE = 'pic-rivals-public-shell-20261203-1';
+const SHELL = [
+  "/",
+  "/multiplayer.css",
+  "/settings.css",
+  "/game.css?v=screen-refactor-1",
+  "/categories.css?v=inline-wait-2",
+  "/ui/inline-wait.css?v=1",
+  "/playroom.css?v=stable-shop-1",
+  "/ui/inline-wait.js?v=2",
+  "/ui/screens/match-loading.js?v=offline-start-1",
+  "/questions.js",
+  "/category-pictures.js",
+  "/categories.js?v=inline-wait-2",
+  "/supabase-config.js",
+  "/multiplayer.js",
+  "/game-state.js",
+  "/image-preloader.js?v=connection-recovery-1",
+  "/ui/game-assets.js?v=screen-refactor-1",
+  "/ui/game-engine.js?v=offline-lobby-1",
+  "/ui/popups/coin-reward.js?v=screen-refactor-1",
+  "/ui/popups/pause-menu.js?v=offline-lobby-1",
+  "/ui/popups/power-up-shop.js?v=stable-shop-1",
+  "/ui/popups/round-intro.js?v=screen-refactor-1",
+  "/ui/power-ups.js?v=screen-refactor-1",
+  "/ui/screens/category-screen.js?v=inline-wait-1",
+  "/ui/screens/round-results-screen.js?v=offline-lobby-1",
+  "/ui/game-bootstrap.js?v=screen-refactor-1",
+  "/preferences.js",
+  "/sounds.js",
+  "/rewards.js",
+  "/ui/screens/welcome-screen.js?v=inline-wait-2",
+  "/ui/popups/buy-coins.js?v=inline-wait-2",
+  "/ui/popups/alerts-prompt.js?v=screen-refactor-1",
+  "/ui/popups/invite-friend.js?v=screen-refactor-1",
+  "/ui/popups/start-game.js?v=inline-wait-2",
+  "/multiplayer-ui.js?v=offline-start-1",
+  "/push.js",
+  "/settings-ui.js?v=inline-wait-2",
+  "/manifest.webmanifest?v=user-uploaded-final-5",
+  "/assets/app-icon-192.png?v=user-uploaded-final-5",
+  "/assets/images/pic-rivals-wordmark-final.webp",
+  "/assets/fonts/nunito-extra-bold.ttf",
+  "/assets/ui/cream-playroom.svg",
+  "/assets/ui/playroom-sprites.png"
+];
+const SHELL_SET = new Set(SHELL);
+self.addEventListener('install', event => {
+  event.waitUntil((async()=>{
+    const cache=await caches.open(SHELL_CACHE);
+    await cache.addAll(SHELL.map(path=>new Request(path,{cache:'reload'})));
+    await self.skipWaiting();
+  })());
+});
+self.addEventListener('activate', event => event.waitUntil((async()=>{
+  await self.clients.claim();
+  // Keep at most the previous release for a still-open older client.
+  const old=(await caches.keys()).filter(k=>k.startsWith('pic-rivals-public-shell-')&&k!==SHELL_CACHE);
+  for(const key of old.slice(0,-1))await caches.delete(key);
+})()));
+async function fetchPublic(request,key) {
+  const cache=await caches.open(SHELL_CACHE);
+  const fallback=await cache.match(key);
+  if (fallback && self.navigator.onLine === false) return fallback;
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),4000);
+  try {
+    const response=await fetch(request,{signal:controller.signal});
+    if(response.ok || !fallback)return response;
+    return fallback;
+  } catch(error) {
+    if(fallback)return fallback;
+    throw error;
+  } finally {clearTimeout(timer);}
+}
+self.addEventListener('fetch', event=>{
+  const request=event.request;
+  if(request.method!=='GET')return;
+  const url=new URL(request.url);
+  if(url.origin!==self.location.origin)return;
+  if(request.mode==='navigate' && (url.pathname==='/'||url.pathname==='/index.html')){
+    event.respondWith(fetchPublic(request,'/'));
+    return;
+  }
+  const key=url.pathname+url.search;
+  if(SHELL_SET.has(key)&&key!=='/'&&!request.headers.has('authorization')){
+    event.respondWith(fetchPublic(request,key));
+  }
+});
 self.addEventListener('push', event => {
   let data = {};
   try { data = event.data?.json() || {}; } catch {}

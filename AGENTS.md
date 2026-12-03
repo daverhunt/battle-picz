@@ -40,3 +40,5 @@ When changing a screen or background job, check the requests triggered by openin
 - Preserve existing idempotency and duplicate-submit guards; do not blindly retry non-idempotent writes or purchases after an uncertain response. Test fast completion, slow response, failure and recovery.
 
 - Returning from a paused match to the lobby is local navigation, not a network-dependent document reload. Persist the round before leaving, retain the lobby shell while offline, and refresh server data on reconnection. Do not let stale pagehide handlers overwrite the saved round.
+
+- Return to the already-loaded lobby locally; preserve paused progress. Offline match entry must keep the current screen responsive and use a bounded connection wait. Previously opened installations may fall back to the public app shell only; never cache account, auth, API or per-player data. Update the service-worker shell version and exact static manifest when shell files change, and test offline reopening.

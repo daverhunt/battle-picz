@@ -27,7 +27,7 @@ async function run() {
   });
   try {
     for (const width of [375, 320]) {
-      const context = await browser.newContext({viewport:{width,height:812},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+      const context = await browser.newContext({viewport:{width,height:812},isMobile:true,hasTouch:true,deviceScaleFactor:2,serviceWorkers:'block'});
       const page = await context.newPage();
       const errors=[];
       page.on('pageerror',error=>errors.push(error.message));
@@ -294,9 +294,41 @@ async function run() {
       await startPage.waitForFunction(()=>window.__lobbyRefreshes===1);
       await startPage.waitForFunction(()=>document.querySelector('.matches-coins-value').textContent==='494 COINS');
       assert.deepEqual(startErrors,[],'mock multiplayer start and offline lobby must not throw');
+      // A cached lobby card remains usable while the device is offline.
+      await startPage.evaluate(()=>{
+        window.battlePiczBackend.getWeeklyDashboard=async()=>({matches:[{
+          id:'test-match',match:{id:'test-match',seed:'test-seed',status:'active',game_config:{}},
+          bucket:'your-turn',action:'play',currentRound:1,myRoundsWon:0,theirRoundsWon:0,
+          roundConfig:{category:'FOOD',difficulty:'easy'},opponent:{profiles:{display_name:'Friend'}}
+        }],profile:{coins:494},current:null,previous:null});
+        window.dispatchEvent(new CustomEvent('battle-picz:profile-updated'));
+      });
+      const play=startPage.locator('.match-card-primary[data-action="play"]');
+      await play.waitFor({state:'visible'});
+      await context.setOffline(true);
+      await play.click();
+      assert.equal(await play.getAttribute('data-pending'),'true');
+      await startPage.waitForFunction(()=>document.querySelector('[data-action="play"]')?.dataset.waiting==='true');
+      assert.equal(await startPage.locator('.match-panel.show').isVisible(),true);
+      assert.equal(new URL(startPage.url()).searchParams.has('matchId'),false);
+      await context.setOffline(false);
+      await startPage.waitForURL(/matchId=test-match/);
       await startPage.close();
       await context.close();
     }
+    // Real service worker: cache the public shell without signing into a real account.
+    const cached=await browser.newContext({viewport:{width:375,height:812}});
+    const cold=await cached.newPage();
+    await cold.goto(url,{waitUntil:'domcontentloaded'});
+    await cold.evaluate(()=>navigator.serviceWorker.ready);
+    await cold.waitForFunction(()=>!!navigator.serviceWorker.controller);
+    await cold.evaluate(()=>localStorage.setItem('battle-picz.onboarding-complete','guest'));
+    await cached.setOffline(true);
+    await cold.goto(url,{waitUntil:'domcontentloaded'});
+    await cold.locator('.match-panel.show').waitFor({state:'visible'});
+    await cold.waitForFunction(()=>document.querySelector('.matches-state')?.textContent.includes('No connection'));
+    assert.equal(await cold.locator('.matches-state').getAttribute('data-waiting'),'true');
+    await cached.close();
   } finally { await browser.close(); }
 }
 
