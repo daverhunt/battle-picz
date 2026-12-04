@@ -1,0 +1,2 @@
+# Transport release
+Exact 89 pictures from the user-approved revised PDF. 80 distinct answers; Van three times per explicit answer correction, seven other repeat answers twice. All images AI-generated, 74 below preferred 384px, retained without artificial upscaling as approved. Original six photo assets retained at historical paths, five original answer IDs updated and Tractor deactivated because omitted from the approved set. No other category, grid rules, prices or player records changed. SQL applied only after matching Vercel assets are live.
