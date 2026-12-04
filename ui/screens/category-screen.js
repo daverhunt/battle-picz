@@ -32,21 +32,45 @@
           $("categoryOptions").inert = false;
         }
       }
+      function waitForRoundConnection(ms) {
+        return new Promise(resolve => {
+          let timer;
+          const done = () => {
+            clearTimeout(timer);
+            window.removeEventListener("online", done);
+            resolve();
+          };
+          timer = setTimeout(done,ms);
+          window.addEventListener("online",done,{once:true});
+        });
+      }
+      async function saveCategoryRound(key) {
+        let delay = 1000;
+        for (;;) {
+          if (typeof navigator !== "undefined" && navigator.onLine === false) {
+            await waitForRoundConnection(15000);
+            continue;
+          }
+          try {
+            return await window.battlePiczBackend.setRoundConfig(MATCH_ID,roundNo,roundCategory,key);
+          } catch (error) {
+            if (!(error?.name === "TypeError" || error?.name === "AbortError" ||
+              error?.status === 408 || error?.status === 429 || error?.status >= 500 ||
+              (typeof navigator !== "undefined" && navigator.onLine === false))) throw error;
+            await waitForRoundConnection(delay);
+            delay = Math.min(15000,delay*2);
+          }
+        }
+      }
       async function chooseDifficulty(key) {
         if (
           MATCH_ID &&
           onlineContext?.canChoose &&
           !onlineContext.roundConfig
         ) {
-          $("chooserPlayer").textContent = "SAVING ROUND…";
           try {
-            onlineContext.roundConfig =
-              await window.battlePiczBackend.setRoundConfig(
-                MATCH_ID,
-                roundNo,
-                roundCategory,
-                key,
-              );
+            onlineContext.roundConfig = await saveCategoryRound(key);
+            if (onlineContext.roundConfig?.category) roundCategory = onlineContext.roundConfig.category;
           } catch (error) {
             $("chooserPlayer").textContent = error.message;
             return;

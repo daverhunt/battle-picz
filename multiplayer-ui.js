@@ -49,7 +49,7 @@
       <button data-tab="waiting">Their Turn <b>0</b></button>
       <button data-tab="completed">Completed <b>0</b></button>
     </nav>
-    <div class="matches-state" role="status">Loading battles…</div>
+    <div class="matches-state" role="status" hidden></div>
     <div class="matches-pull" role="status" aria-live="polite"></div>
     <div class="matches-list" tabindex="0" aria-label="Games. Pull down and release to refresh, or press R." aria-keyshortcuts="R"></div>
     <footer class="matches-footer">
@@ -316,15 +316,22 @@
 
   function notifyAboutNudges() { /* Background push handles delivery. */ }
 
-  function setBusy(value, message) {
+  let finishBusy = () => {};
+  function setBusy(value, message, button) {
+    finishBusy();
     busy = value;
     panel.classList.toggle('is-busy', value);
     list.setAttribute('aria-busy', String(value));
-    if (message) {
-      state.hidden = false;
-      state.className = 'matches-state';
-      state.textContent = message;
+    if (!value) return;
+    if (button) {
+      finishBusy = window.PicRivalsInlineWait.begin(button);
+      return;
     }
+    finishBusy = window.PicRivalsInlineWait.begin(state,{
+      status:true,
+      show:()=>{state.hidden=false;state.className='matches-state inline-wait-status';state.textContent=message || 'Refreshing battles…';},
+      hide:()=>{if(state.className==='matches-state inline-wait-status')state.hidden=true;}
+    });
   }
 
   function showError(error) {
@@ -464,8 +471,8 @@
     if (!item) return;
     const action = button.dataset.action;
     if (action === 'share') return shareChallenge(shareUrl(item));
-    if (action === 'play' || action === 'choose' || (action === 'result' && item.bucket !== 'completed')) return location.assign(matchUrl(item));
-    setBusy(true, action === 'rematch' ? 'Creating rematch…' : 'Accepting challenge…');
+    if (action === 'play' || action === 'choose' || (action === 'result' && item.bucket !== 'completed')) return window.PicRivalsInlineWait.navigate(button,()=>location.assign(matchUrl(item)));
+    setBusy(true, action === 'rematch' ? 'Creating rematch…' : 'Accepting challenge…',button);
     try {
       if (action === 'accept') {
         await backend.acceptMatch(item.id);
@@ -499,14 +506,14 @@
     inviteBanner.hidden = false;
     inviteCodeLabel.textContent = 'Accept to play your round.';
     joinButton.onclick = async () => {
-      setBusy(true, 'Joining challenge…');
+      if (busy) return;
+      setBusy(true, 'Joining challenge…',joinButton);
       try {
         const match = await backend.joinChallenge(inviteCode);
         location.assign(matchUrl({ id: match.id, match }));
       } catch (error) {
         showError(error);
-        setBusy(false);
-      }
+      } finally { setBusy(false); }
     };
     loadMatches();
   }

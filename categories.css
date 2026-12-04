@@ -165,3 +165,7 @@
 #game .category-card .category-difficulty-easy{color:#17653c}
 #game .category-card .category-difficulty-medium{color:#875200}
 #game .category-card .category-difficulty-hard{color:#a12835}
+
+/* Selection feedback remains inside the selected card, never a splash screen. */
+#game .category-options .category-card[data-pending="true"]{transform:translateY(2px);outline:2px solid #2197d2;outline-offset:-2px;box-shadow:inset 0 2px 4px #17365b30!important}
+#game .category-card[data-waiting="true"] .category-card-badge{font-size:0!important}

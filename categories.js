@@ -12,11 +12,15 @@
     FLAGS:'Hard', SPACE:'Hard', PLANTS:'Hard'
   });
   let rendering = 0;
+  async function selectCard(button, badge, categoryId, onChoose) {
+    if (!onChoose || button.dataset.pending === 'true') return;
+    await window.PicRivalsInlineWait.run(button,()=>onChoose(categoryId));
+  }
   async function render(container, onChoose) {
     const version = ++rendering;
     container.replaceChildren();
-    const status = document.createElement('p'); status.className = 'category-status';status.textContent='Loading categories…';status.hidden=true;container.append(status);
-    const loadingTimer=setTimeout(()=>{if(version===rendering&&status.isConnected)status.hidden=false;},500);
+    const status = document.createElement('p'); status.className = 'category-status inline-wait-status';status.textContent='Loading categories…';status.hidden=true;container.append(status);
+    const finishLoading=window.PicRivalsInlineWait.begin(status,{status:true,show:()=>{if(version===rendering&&status.isConnected)status.hidden=false;}});
     const backend = window.battlePiczBackend;
     const signedIn = Boolean(backend?.readSession()?.user?.id);
     try {
@@ -50,7 +54,7 @@
             const index = window.crypto?.getRandomValues
               ? (window.crypto.getRandomValues(values), values[0] % eligible.length)
               : Math.floor(Math.random() * eligible.length);
-            onChoose(eligible[index].id);
+            return selectCard(random,badge,eligible[index].id,onChoose);
           };
           container.append(random);
         }
@@ -82,21 +86,22 @@
         button.append(content,badge);button.disabled=!ready;
         button.dataset.category=category.id;
         button.onclick=async()=>{
-          if(category.owned){ if(onChoose)onChoose(category.id);return; }
+          if(category.owned){ return selectCard(button,badge,category.id,onChoose); }
           if(!signedIn){status.hidden=false;status.textContent='Sign in to earn coins and unlock categories.';return;}
           if(data.coins<category.price){status.hidden=false;status.textContent=`You need ${category.price-data.coins} more coins to unlock ${category.name}.`;return;}
           if(!window.confirm(`Permanently unlock ${category.name} for ${category.price} coins? Your opponent can play it for free.`))return;
           button.disabled=true;
+          const finish=window.PicRivalsInlineWait.begin(button);
           try {
             const result = await backend.rpc('purchase_category',{p_category:category.id});
             await render(container,onChoose);
             window.dispatchEvent(new CustomEvent('battle-picz:balance',{detail:result.coins}));
-          } catch(error){status.hidden=false;status.textContent=error.message||'Could not unlock. Try again.';button.disabled=false;}
+          } catch(error){status.hidden=false;status.textContent=error.message||'Could not unlock. Try again.';button.disabled=false;} finally { finish(); }
         };
         container.append(button);
       }
     } catch(error){status.hidden=false;status.textContent=error.message||'Could not load categories.';const retry=document.createElement('button');retry.textContent='Retry';retry.onclick=()=>render(container,onChoose);container.append(retry);}
-    finally { clearTimeout(loadingTimer); }
+    finally { finishLoading(); }
   }
   function openShop() {
     let panel=document.getElementById('categoryShop');

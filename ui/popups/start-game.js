@@ -1,6 +1,7 @@
 window.PicRivalsInitStartGame = function ({panel, backend, isBusy, setBusy, showError, matchUrl}) {
   const startGameMenu = panel.querySelector('.start-game-menu');
   const closeStartGameMenu = () => {
+    if (isBusy()) return;
     startGameMenu.hidden = true;
     panel.querySelector('.matches-start').focus({ preventScroll: true });
   };
@@ -17,9 +18,14 @@ window.PicRivalsInitStartGame = function ({panel, backend, isBusy, setBusy, show
     if (event.key === 'Escape') closeStartGameMenu();
   });
 
-  panel.querySelector('.matches-new').onclick = async () => {
+  const errorStatus = document.createElement('p');
+  errorStatus.setAttribute('role','status');
+  startGameMenu.querySelector('.start-game-card').append(errorStatus);
+  function showStartError(error) { errorStatus.textContent=error?.message || 'Connection lost. Please try again.'; showError(error); }
+  panel.querySelector('.matches-new').onclick = async event => {
     if (isBusy()) return;
-    setBusy(true, 'Creating your challenge…');
+    errorStatus.textContent='';
+    setBusy(true, 'Creating your challenge…',event.currentTarget);
     try {
       const challenge = await backend.createChallenge({ version: 1 });
       sessionStorage.setItem('battle-picz.pending-share-url', challenge.share_url);
@@ -27,35 +33,36 @@ window.PicRivalsInitStartGame = function ({panel, backend, isBusy, setBusy, show
       const match = await backend.getMatch(challenge.match_id);
       location.assign(matchUrl({ id: challenge.match_id, match }));
     } catch (error) {
-      showError(error);
+      showStartError(error);
     } finally {
       setBusy(false);
     }
   };
 
-  panel.querySelector('.matches-random').onclick = async () => {
+  panel.querySelector('.matches-random').onclick = async event => {
     if (isBusy()) return;
-    setBusy(true, 'Finding a random opponent…');
+    errorStatus.textContent='';
+    setBusy(true, 'Finding a random opponent…',event.currentTarget);
     try {
       const result = await backend.findRandomChallenge();
       const match = await backend.getMatch(result.match_id);
       location.assign(matchUrl({id:result.match_id, match}));
     } catch (error) {
-      showError(error);
+      showStartError(error);
     } finally {setBusy(false);}
   };
 
-  panel.querySelector('.matches-code').onclick = async () => {
+  panel.querySelector('.matches-code').onclick = async event => {
+    if (isBusy()) return;
     const code = window.prompt('Enter the six-character challenge code:');
     if (code == null) return;
-    startGameMenu.hidden = true;
-    setBusy(true, 'Joining challenge…');
+    errorStatus.textContent='';
+    setBusy(true, 'Joining challenge…',event.currentTarget);
     try {
       const match = await backend.joinChallenge(code);
       location.assign(matchUrl({ id: match.id, match }));
     } catch (error) {
-      showError(error);
-      setBusy(false);
-    }
+      showStartError(error);
+    } finally { setBusy(false); }
   };
 };

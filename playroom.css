@@ -968,3 +968,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #167fce;outline-offset:3p
   padding:12px 0;color:var(--ink);font:600 14px var(--round);
 }
 #matchBootStatus a{color:inherit;text-decoration:underline}
+
+/* Board-local connection feedback: keep the game screen visible. */
+#matchLoading{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);max-width:90%;width:max-content;box-sizing:border-box;align-items:center;gap:7px;background:#fff;color:#102650;border-radius:10px;padding:9px 11px;box-shadow:0 2px 8px #10265040;font:700 11px/1.3 Arial,sans-serif;pointer-events:none}
+#matchLoading[hidden]{display:none!important}
+#matchBootStatus>span{display:flex;align-items:center;gap:8px}

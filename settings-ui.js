@@ -148,12 +148,15 @@
   async function openSettings() {
     screen.hidden = false;
     renderPreferences();
+    const status = screen.querySelector('.settings-account-status');
+    status.classList.add('inline-wait-status');
+    const finish = window.PicRivalsInlineWait.begin(status,{status:true,show:()=>{status.textContent='Loading account…';}});
     try {
       profile = await backend.getProfile();
       renderProfile();
     } catch (error) {
-      screen.querySelector('.settings-account-status').textContent = error?.message || 'Could not load profile';
-    }
+      status.textContent = error?.message || 'Could not load profile';
+    } finally { finish(); }
   }
 
   const logoutButton = screen.querySelector('.settings-logout');
@@ -168,7 +171,8 @@
     if (!window.confirm(message)) return;
     logoutButton.disabled = true;
     const status = screen.querySelector('.settings-logout-status');
-    status.textContent = 'Logging out…';
+    status.textContent = '';
+    const finish = window.PicRivalsInlineWait.begin(logoutButton);
     try {
       // Unregister this device's alerts for the outgoing account, if possible.
       if (window.BattlePiczPush?.enabled) {
@@ -184,7 +188,7 @@
     } catch (error) {
       status.textContent = error?.message || 'Could not log out. Please try again.';
       logoutButton.disabled = false;
-    }
+    } finally { finish(); }
   };
 
   settingsButton.onclick = openSettings;
@@ -240,7 +244,7 @@
     const status = screen.querySelector('.settings-provider-status');
     status.textContent = 'Opening Google sign-in…';
     try {
-      location.assign(await backend.beginOAuth('google', { link: false }));
+      location.assign(await window.PicRivalsInlineWait.run(screen.querySelector('.settings-google-signin'),async()=>await backend.beginOAuth('google', { link: false })));
     } catch (error) {
       status.textContent = error.message || 'Could not open Google. Please retry.';
     }
@@ -262,7 +266,7 @@
         const status = screen.querySelector('.settings-provider-status');
         status.textContent = 'Opening Google…';
         try {
-          location.assign(await backend.beginOAuth('google', { link: true }));
+          location.assign(await window.PicRivalsInlineWait.run(button,async()=>await backend.beginOAuth('google', { link: true })));
         } catch (error) {
           status.textContent = error?.message || 'Could not start Google linking.';
         }

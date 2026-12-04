@@ -40,7 +40,9 @@ function setup(data) {
     },
     confirm: () => true, dispatchEvent: () => {}
   };
-  vm.runInNewContext(fs.readFileSync('categories.js','utf8'), {window,document,setTimeout,clearTimeout,CustomEvent:class {}});
+  const context={window,document,setTimeout,clearTimeout,CustomEvent:class {}};
+  vm.runInNewContext(fs.readFileSync('ui/inline-wait.js','utf8'), context);
+  vm.runInNewContext(fs.readFileSync('categories.js','utf8'), context);
   const container = new Element('div');
   const card = id => container.children.find(el => el.dataset.category === id);
   return {window,calls,container,card,advance,timers};
