@@ -8,6 +8,7 @@ test('all active packs have playable, distinct answers and existing picture asse
   if(category==='TECHNOLOGY') assert.deepEqual(duplicates,[['CAMERA',3]],'only reviewed camera variants');
   else if(category==='LANDMARKS') { assert.equal(qs.length,75); assert.equal(counts.size,50); assert.equal(duplicates.length,25); assert.ok(duplicates.every(([,n])=>n===2)); assert.ok(qs.every(q=>q.generated===true&&!q.source&&!q.license)); }
   else if(category==='TRANSPORT') { assert.equal(qs.length,89); assert.equal(counts.size,80); assert.deepEqual([...duplicates].sort(),[['BICYCLE',2],['LORRY',2],['MOTORCYCLE',2],['PICKUPTRUCK',2],['SAILBOAT',2],['SCOOTER',2],['TAXI',2],['VAN',3]]); assert.ok(qs.every(q=>q.generated===true&&!q.source&&!q.license)); }
+  else if(category==='TOOLS') { assert.equal(qs.length,100); assert.equal(counts.size,97); assert.deepEqual([...duplicates].sort(),[['DRILL',2],['HANDSAW',2],['TIMBER',2]]); }
   else assert.equal(duplicates.length,0,category);
   assert.ok(counts.size>=3,category);
   assert.equal(new Set(qs.map(q=>q.id||q.image)).size,qs.length,category+' unique picture IDs');

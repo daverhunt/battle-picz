@@ -1,6 +1,6 @@
 # Categories and coin unlocks
 
-Four categories are free: Animals, Food & Drink, Everyday Objects, Transport. Eight are permanent coin unlocks. The first paid unlock costs 15 coins; later packs cost 20–30. Only the chooser needs ownership. Existing opponents can always play a dealt round.
+The release chooser has ten completed categories. Four are free: Animals, Food & Drink, Everyday Objects, Transport. Six are permanent 20-coin unlocks: Sport, Famous Landmarks, Tools & DIY, Nature, Technology and Flags. Earlier starter packs remain stored for saved rounds but are omitted from the release chooser. Only the chooser needs ownership. Existing opponents can always play a dealt round.
 
 The server locks the buyer's profile, checks balance and availability, debits coins and grants ownership in one transaction. Repeat purchase requests are idempotent. Clients cannot write entitlements, prices or history.
 
@@ -19,3 +19,7 @@ Approved generated Animals batch (25 October 2026): ten new distinct answers, br
 ### Animals expansion: 100 pictures
 
 80 additional AI-generated animal pictures approved on 2026-10-25. Combined with the original 10 and first approved 10, Animals has 100 active pictures after applying `scripts/seed-approved-animals-80.sql`. Assets are 800px WebP. Existing round snapshots and legacy question banks are unchanged.
+
+### Tools & DIY: 100 approved pictures
+
+The full user-approved ZIP is published without image changes. There are 100 images and 97 answers, with reviewed Hand saw, Drill and Timber variants. See `tools-approved-release.md` for the source hash, visual source limitations and release verification.

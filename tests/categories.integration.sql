@@ -15,7 +15,7 @@ begin
  if not bad then raise exception 'Purchase without funds succeeded'; end if;
  update public.profiles set coins=40 where id=a;
  perform public.purchase_category('SPORT');perform public.purchase_category('SPORT');
- if (select coins from public.profiles where id=a)<>25 then raise exception 'Incorrect/double charge'; end if;
+ if (select coins from public.profiles where id=a)<>20 then raise exception 'Incorrect/double charge'; end if;
  config:=public.set_round_config(m,1,'SPORT','easy');
  again:=public.set_round_config(m,1,'FOOD','hard');
  if config<>again or jsonb_array_length(config->'questions')<>3 then raise exception 'Deal not stable'; end if;

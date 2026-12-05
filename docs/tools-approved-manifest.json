@@ -1,0 +1,1802 @@
+[
+  {
+    "file": "001-hammer.webp",
+    "answer": "Hammer",
+    "sha256": "f42ace0e5cdda989047ff791751f973faa89426fbb4a7993b9eb44d7fc3cf5fa",
+    "bytes": 19616,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:hammer",
+      "a": "HAMMER",
+      "label": "HAMMER",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/001-hammer.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "002-hand-saw.webp",
+    "answer": "Hand saw",
+    "sha256": "a4dcbe9a53a683b60326f8edd4f2a6b08d3455d8af58159515c3da742a73e520",
+    "bytes": 21162,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:handsaw",
+      "a": "HANDSAW",
+      "label": "HAND SAW",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/002-hand-saw.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "003-drill.webp",
+    "answer": "Drill",
+    "sha256": "025b41159694257043296f97ab98492ec538e241b48ff800a3bffd31aa5fa2ae",
+    "bytes": 19748,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:drill",
+      "a": "DRILL",
+      "label": "DRILL",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/003-drill.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "004-screwdriver.webp",
+    "answer": "Screwdriver",
+    "sha256": "3ff9a6f8b25ba41bea7f22a7d46eb76680000e31829514eecff9d87b32e09d67",
+    "bytes": 20680,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:screwdriver",
+      "a": "SCREWDRIVER",
+      "label": "SCREWDRIVER",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/004-screwdriver.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "005-adjustable-spanner.webp",
+    "answer": "Adjustable spanner",
+    "sha256": "77e0464d23b265243692dcf7a335ff1f4061e6081e64fa2f2cf305087d59ce33",
+    "bytes": 21456,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:adjustable-spanner",
+      "a": "ADJUSTABLESPANNER",
+      "label": "ADJUSTABLE SPANNER",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/005-adjustable-spanner.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "006-pliers.webp",
+    "answer": "Pliers",
+    "sha256": "232d0d58b545959619091cf188f3197980d0aeb4ef789e33ab0ba5f86347cb14",
+    "bytes": 19834,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:pliers",
+      "a": "PLIERS",
+      "label": "PLIERS",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/006-pliers.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "007-tape-measure.webp",
+    "answer": "Tape measure",
+    "sha256": "38a919135e1c12a01765d8b0b0ee7c9461b3b1b42447907cb04b7c11d9e553a4",
+    "bytes": 17640,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:tape-measure",
+      "a": "TAPEMEASURE",
+      "label": "TAPE MEASURE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/007-tape-measure.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "008-spirit-level.webp",
+    "answer": "Spirit level",
+    "sha256": "095a481bbee95d9c1e20afe34413cbdc1e78c8f3130277fe1e5f3ab3b4689561",
+    "bytes": 18652,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:spirit-level",
+      "a": "SPIRITLEVEL",
+      "label": "SPIRIT LEVEL",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/008-spirit-level.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "009-chisel.webp",
+    "answer": "Chisel",
+    "sha256": "38d1a767c8eccd52cfb10a33064cf02de7addf0f10c18b3ad68456a78b405305",
+    "bytes": 25204,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:chisel",
+      "a": "CHISEL",
+      "label": "CHISEL",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/009-chisel.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "010-hand-plane.webp",
+    "answer": "Hand plane",
+    "sha256": "ef90e3d325ac10b0f77748d396e9d10091e5f280f6e5dbad7803ef7a73e76b67",
+    "bytes": 21448,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:hand-plane",
+      "a": "HANDPLANE",
+      "label": "HAND PLANE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/010-hand-plane.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "011-hacksaw.webp",
+    "answer": "Hacksaw",
+    "sha256": "768251211bac6e64fc30b527b9c1eca2630b69bf21ecb21cb43cce5dbbbebe70",
+    "bytes": 18034,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:hacksaw",
+      "a": "HACKSAW",
+      "label": "HACKSAW",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/011-hacksaw.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "012-utility-knife.webp",
+    "answer": "Utility knife",
+    "sha256": "4e84aaa440e6638710d1bc86bab470cd7aa6fe1bdcc35bf64daf5e53de89779b",
+    "bytes": 21042,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:utility-knife",
+      "a": "UTILITYKNIFE",
+      "label": "UTILITY KNIFE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/012-utility-knife.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "013-scraper.webp",
+    "answer": "Scraper",
+    "sha256": "d2eb378d260897e663e2c9d67b1b1601474be29f4f91bedbdf034105ad942678",
+    "bytes": 18532,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:scraper",
+      "a": "SCRAPER",
+      "label": "SCRAPER",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/013-scraper.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "014-masking-tape.webp",
+    "answer": "Masking tape",
+    "sha256": "7beff48b60bf0ed63b9173d453790aa887890de31999e81101dcfe37b3cb09b8",
+    "bytes": 13632,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:masking-tape",
+      "a": "MASKINGTAPE",
+      "label": "MASKING TAPE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/014-masking-tape.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "015-duct-tape.webp",
+    "answer": "Duct tape",
+    "sha256": "9d88221a2ef9af1649544229ad19215eaf738762025d2ad055d0f16b56a0c764",
+    "bytes": 15144,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:duct-tape",
+      "a": "DUCTTAPE",
+      "label": "DUCT TAPE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/015-duct-tape.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "016-sandpaper.webp",
+    "answer": "Sandpaper",
+    "sha256": "84952fad32a706885f6ec6807def66044615101d2cb542d762dca7b1a29ccc57",
+    "bytes": 20234,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:sandpaper",
+      "a": "SANDPAPER",
+      "label": "SANDPAPER",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/016-sandpaper.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "017-wire-cutters.webp",
+    "answer": "Wire cutters",
+    "sha256": "135c12301f75c3bde1a847916c4eb3fadfea129dd87abc7461575645d647f085",
+    "bytes": 19928,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:wire-cutters",
+      "a": "WIRECUTTERS",
+      "label": "WIRE CUTTERS",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/017-wire-cutters.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "018-long-nose-pliers.webp",
+    "answer": "Long nose pliers",
+    "sha256": "debc74d411a1b8a03f9e60e9403f562512ad0d9f3ae2f03acdce01f7b1c3cb2b",
+    "bytes": 17478,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:long-nose-pliers",
+      "a": "LONGNOSEPLIERS",
+      "label": "LONG NOSE PLIERS",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/018-long-nose-pliers.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "019-locking-pliers.webp",
+    "answer": "Locking pliers",
+    "sha256": "84e7e69d0962516e63ef939b2c1d2ed0b9305316b0d5eaebc710ba8efb843708",
+    "bytes": 19308,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:locking-pliers",
+      "a": "LOCKINGPLIERS",
+      "label": "LOCKING PLIERS",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/019-locking-pliers.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "020-pipe-wrench.webp",
+    "answer": "Pipe wrench",
+    "sha256": "0586f782d2eaaa134caf5793d3cbe785ab15a70d4f4d0346fdbb65afc4731d72",
+    "bytes": 19790,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:pipe-wrench",
+      "a": "PIPEWRENCH",
+      "label": "PIPE WRENCH",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/020-pipe-wrench.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "021-socket-wrench.webp",
+    "answer": "Socket wrench",
+    "sha256": "c1882599d56b2c303d9113c76003524c8f635d9625c7dd78a93f13fd9ad245de",
+    "bytes": 18750,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:socket-wrench",
+      "a": "SOCKETWRENCH",
+      "label": "SOCKET WRENCH",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/021-socket-wrench.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "022-allen-keys.webp",
+    "answer": "Allen keys",
+    "sha256": "11760ed502b5305f332e99d93b47690a1fe821919b42840e3bdc8b9a9607546b",
+    "bytes": 16864,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:allen-keys",
+      "a": "ALLENKEYS",
+      "label": "ALLEN KEYS",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/022-allen-keys.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "023-spanners.webp",
+    "answer": "Spanners",
+    "sha256": "afe9db0c4179969c95caae1601d4065f253d4789c97e62c94eb48e728ca31959",
+    "bytes": 24144,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:spanners",
+      "a": "SPANNERS",
+      "label": "SPANNERS",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/023-spanners.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "024-vice.webp",
+    "answer": "Vice",
+    "sha256": "9afc1314f56c4afd43b9351d42887878c6b678470b05f616991a372cdf22be54",
+    "bytes": 22230,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:vice",
+      "a": "VICE",
+      "label": "VICE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/024-vice.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "025-clamp.webp",
+    "answer": "Clamp",
+    "sha256": "f9d794c449485597302d2afacaf7c46419b0a42a35c0fabe880ac6e83cd026d2",
+    "bytes": 18656,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:clamp",
+      "a": "CLAMP",
+      "label": "CLAMP",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/025-clamp.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "026-sealant-gun.webp",
+    "answer": "Sealant gun",
+    "sha256": "359a608aaf527cd9d59d40f9ae99c04ab700dc38f9ca9e4ed2df425f5a096408",
+    "bytes": 18660,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:sealant-gun",
+      "a": "SEALANTGUN",
+      "label": "SEALANT GUN",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/026-sealant-gun.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "027-paint-roller.webp",
+    "answer": "Paint roller",
+    "sha256": "322c952d2a277e1fcd7ae685743a6b076dc561c38d2b075533ca235a55d47586",
+    "bytes": 17376,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:paint-roller",
+      "a": "PAINTROLLER",
+      "label": "PAINT ROLLER",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/027-paint-roller.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "028-paintbrush.webp",
+    "answer": "Paintbrush",
+    "sha256": "94a83eba18f2526a865ff1d5706858a8e316a3f263d96f6eefd3b0a494303da4",
+    "bytes": 18048,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:paintbrush",
+      "a": "PAINTBRUSH",
+      "label": "PAINTBRUSH",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/028-paintbrush.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "029-paint-tray.webp",
+    "answer": "Paint tray",
+    "sha256": "9f335915c2446c1c2c3c2d0842309720b8f758e0ec93508ada18dd0b25295343",
+    "bytes": 17188,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:paint-tray",
+      "a": "PAINTTRAY",
+      "label": "PAINT TRAY",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/029-paint-tray.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "030-toolbox.webp",
+    "answer": "Toolbox",
+    "sha256": "58c98ba0b5f82911c8288a2543a65da0441b3a0092193293ebaeebff3aab5960",
+    "bytes": 14560,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:toolbox",
+      "a": "TOOLBOX",
+      "label": "TOOLBOX",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/030-toolbox.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "031-tool-bag.webp",
+    "answer": "Tool bag",
+    "sha256": "72c71082650df6495fab08ce1f3d8c55c7c3f8189d4a212e27cebe4baacc96ba",
+    "bytes": 18394,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:tool-bag",
+      "a": "TOOLBAG",
+      "label": "TOOL BAG",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/031-tool-bag.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "032-work-gloves.webp",
+    "answer": "Work gloves",
+    "sha256": "419e487bc97b8303a027c83b08a180af94afc5033874816bbb7c32a217f7e182",
+    "bytes": 20552,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:work-gloves",
+      "a": "WORKGLOVES",
+      "label": "WORK GLOVES",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/032-work-gloves.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "033-safety-goggles.webp",
+    "answer": "Safety goggles",
+    "sha256": "4974c73a7fe55cbbe0e0fece5061a5e31c1fc9818722bd335a2806aedee71ab4",
+    "bytes": 18428,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:safety-goggles",
+      "a": "SAFETYGOGGLES",
+      "label": "SAFETY GOGGLES",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/033-safety-goggles.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "034-ear-defenders.webp",
+    "answer": "Ear defenders",
+    "sha256": "5bcdd6619de7100a3e96548e13ada3f6d6b29f14244b46e58bfddcc52c92d70c",
+    "bytes": 19884,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:ear-defenders",
+      "a": "EARDEFENDERS",
+      "label": "EAR DEFENDERS",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/034-ear-defenders.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "035-dust-mask.webp",
+    "answer": "Dust mask",
+    "sha256": "0d2522b908be123fe00ba3df2d1cd61362de7ae03649fe70280b7bc2cca75a88",
+    "bytes": 18362,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:dust-mask",
+      "a": "DUSTMASK",
+      "label": "DUST MASK",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/035-dust-mask.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "036-hard-hat.webp",
+    "answer": "Hard hat",
+    "sha256": "60ac3bc14c6173b3f9a28ae3e470e7b8d4a0b1b04620f7a7802dc180432d24ca",
+    "bytes": 15130,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:hard-hat",
+      "a": "HARDHAT",
+      "label": "HARD HAT",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/036-hard-hat.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "037-high-vis-vest.webp",
+    "answer": "High vis vest",
+    "sha256": "e61a51864ce3da9f21054367f0d70aaac0264c5f238fc5a685ed44a27069689f",
+    "bytes": 13902,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:high-vis-vest",
+      "a": "HIGHVISVEST",
+      "label": "HIGH VIS VEST",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/037-high-vis-vest.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "038-workbench.webp",
+    "answer": "Workbench",
+    "sha256": "c5e1d70742f3d0c5844de026402b64b38f72d9e726d10406fc7a35d60a72db8f",
+    "bytes": 20124,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:workbench",
+      "a": "WORKBENCH",
+      "label": "WORKBENCH",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/038-workbench.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "039-stepladder.webp",
+    "answer": "Stepladder",
+    "sha256": "b85593587bf460904471df05804e2fbc4f3369a25895b96083139c0d8ec3663a",
+    "bytes": 18590,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:stepladder",
+      "a": "STEPLADDER",
+      "label": "STEPLADDER",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/039-stepladder.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "040-ladder.webp",
+    "answer": "Ladder",
+    "sha256": "47774488f23a88a813c060f6bf0232cee11331b2d66cf82c34044d13cad73921",
+    "bytes": 22918,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:ladder",
+      "a": "LADDER",
+      "label": "LADDER",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/040-ladder.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "041-wheelbarrow.webp",
+    "answer": "Wheelbarrow",
+    "sha256": "91bb490f7d1932b9dec4cf08dddc853664dbdccc28528c2c326ee4a340c568c2",
+    "bytes": 22588,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:wheelbarrow",
+      "a": "WHEELBARROW",
+      "label": "WHEELBARROW",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/041-wheelbarrow.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "042-watering-can.webp",
+    "answer": "Watering can",
+    "sha256": "461b4d1ebc29c50886790bed35a13e1f614a34081167ca48c30fac58bb2cc875",
+    "bytes": 20060,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:watering-can",
+      "a": "WATERINGCAN",
+      "label": "WATERING CAN",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/042-watering-can.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "043-spade.webp",
+    "answer": "Spade",
+    "sha256": "7d336c3c9eda4ee5cbbb4e67c4ed878f17095180b79577dcbc7de76117fd8571",
+    "bytes": 26048,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:spade",
+      "a": "SPADE",
+      "label": "SPADE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/043-spade.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "044-garden-fork.webp",
+    "answer": "Garden fork",
+    "sha256": "0fb13664d5484f9620d728f9457423172990bcb2a612aee3eac1c096ee960f76",
+    "bytes": 28066,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:garden-fork",
+      "a": "GARDENFORK",
+      "label": "GARDEN FORK",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/044-garden-fork.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "045-secateurs.webp",
+    "answer": "Secateurs",
+    "sha256": "4c71884f6b2681cf2a68859df5b7b3f66d8497157e7bcc13fa088a30981e2d22",
+    "bytes": 27862,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:secateurs",
+      "a": "SECATEURS",
+      "label": "SECATEURS",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/045-secateurs.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "046-hedge-shears.webp",
+    "answer": "Hedge shears",
+    "sha256": "5280943a3222032d6d1e2e0aede7fb54703afc1f4a2b8aa12df639b2e40958e7",
+    "bytes": 27478,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:hedge-shears",
+      "a": "HEDGESHEARS",
+      "label": "HEDGE SHEARS",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/046-hedge-shears.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "047-trowel.webp",
+    "answer": "Trowel",
+    "sha256": "76e80bcd0ab6f5c7d4bed475adfe8683bc642c2c0d4f08eb1cccee2e8083e101",
+    "bytes": 25134,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:trowel",
+      "a": "TROWEL",
+      "label": "TROWEL",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/047-trowel.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "048-rake.webp",
+    "answer": "Rake",
+    "sha256": "11c132b8c29d94f23f7dbec5be27b07da5c6165e9eaa821a4d3d3bf50cd07fcc",
+    "bytes": 28694,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:rake",
+      "a": "RAKE",
+      "label": "RAKE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/048-rake.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "049-hoe.webp",
+    "answer": "Hoe",
+    "sha256": "426c6404350912d4ad132e9584c435dac63af7b6eac630a81f48e758fb28c0cc",
+    "bytes": 26142,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:hoe",
+      "a": "HOE",
+      "label": "HOE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/049-hoe.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "050-loppers.webp",
+    "answer": "Loppers",
+    "sha256": "dbed26a999de57c315c1434fd7a1e87702a2ff6093c223be8ef55352364a9c94",
+    "bytes": 26164,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:loppers",
+      "a": "LOPPERS",
+      "label": "LOPPERS",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/050-loppers.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "051-angle-grinder.webp",
+    "answer": "Angle grinder",
+    "sha256": "cd0c29d5aa6a2afdfc177bd124dd1d8fa17ccecf34412810269f777d8beafbc9",
+    "bytes": 16062,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:angle-grinder",
+      "a": "ANGLEGRINDER",
+      "label": "ANGLE GRINDER",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/051-angle-grinder.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "052-jigsaw.webp",
+    "answer": "Jigsaw",
+    "sha256": "2da927ab2faaf8fd8f38df7253ccf7f4de2b0b5fbec12f99cc3b78098ca17fef",
+    "bytes": 17050,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:jigsaw",
+      "a": "JIGSAW",
+      "label": "JIGSAW",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/052-jigsaw.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "053-circular-saw.webp",
+    "answer": "Circular saw",
+    "sha256": "ddb59e29d2c600742b0cccd1c0bb73fbf73c7e5eb4a0a59c1019769db15a1e46",
+    "bytes": 17770,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:circular-saw",
+      "a": "CIRCULARSAW",
+      "label": "CIRCULAR SAW",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/053-circular-saw.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "054-router.webp",
+    "answer": "Router",
+    "sha256": "5d72292ceb25a100e093f6a5222ff35e2750cef85dd99676039aadd0e38f7ba8",
+    "bytes": 15484,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:router",
+      "a": "ROUTER",
+      "label": "ROUTER",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/054-router.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "055-belt-sander.webp",
+    "answer": "Belt sander",
+    "sha256": "8057a19d5dd4d6526b944f98678a8a2b9298f061cf6ccf2f00a9006eaf322aa5",
+    "bytes": 17626,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:belt-sander",
+      "a": "BELTSANDER",
+      "label": "BELT SANDER",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/055-belt-sander.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "056-orbital-sander.webp",
+    "answer": "Orbital sander",
+    "sha256": "db491656bcea75ff1ceee046533a56a9d1f86088fa9949a48f244e757554bbce",
+    "bytes": 16744,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:orbital-sander",
+      "a": "ORBITALSANDER",
+      "label": "ORBITAL SANDER",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/056-orbital-sander.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "057-heat-gun.webp",
+    "answer": "Heat gun",
+    "sha256": "d7594a548e7925b3fca2c478fdc90888cd1f5868ba288311aca325e7ce227db3",
+    "bytes": 15448,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:heat-gun",
+      "a": "HEATGUN",
+      "label": "HEAT GUN",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/057-heat-gun.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "058-glue-gun.webp",
+    "answer": "Glue gun",
+    "sha256": "5e256ff966cbb1ab95319c8a4f6b79507110295931d4360e0d6ef3f4902f5941",
+    "bytes": 17348,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:glue-gun",
+      "a": "GLUEGUN",
+      "label": "GLUE GUN",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/058-glue-gun.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "059-soldering-iron.webp",
+    "answer": "Soldering iron",
+    "sha256": "7d7738fc91305e4a864438f474a15740c52d714b062424c31bdc54ba0fb3f85a",
+    "bytes": 17968,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:soldering-iron",
+      "a": "SOLDERINGIRON",
+      "label": "SOLDERING IRON",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/059-soldering-iron.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "060-multimeter.webp",
+    "answer": "Multimeter",
+    "sha256": "a2c78cfb724681b5b5dd5599fe3066c049fd6998ff35aacab7eb74a93efb7329",
+    "bytes": 19310,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:multimeter",
+      "a": "MULTIMETER",
+      "label": "MULTIMETER",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/060-multimeter.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "061-drill-bits.webp",
+    "answer": "Drill bits",
+    "sha256": "e32f9d26565bba9b7f2a63fb4cea6e9c28eed253ad919f4fb5b3be819794a976",
+    "bytes": 16694,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:drill-bits",
+      "a": "DRILLBITS",
+      "label": "DRILL BITS",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/061-drill-bits.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "062-mallet.webp",
+    "answer": "Mallet",
+    "sha256": "744b4d56ebf1ee8b153d5e6f38488dd8417f4b1487bc6657ecb644ad44326fb5",
+    "bytes": 11620,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:mallet",
+      "a": "MALLET",
+      "label": "MALLET",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/062-mallet.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "063-axe.webp",
+    "answer": "Axe",
+    "sha256": "85a810757324005b9ca2dca7fb879c63ece0a0cd170b60aadfb07b7556a73eda",
+    "bytes": 11378,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:axe",
+      "a": "AXE",
+      "label": "AXE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/063-axe.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "064-crowbar.webp",
+    "answer": "Crowbar",
+    "sha256": "952ae962d40090c55031c4bc02681cb9d75172c2cea0d2d98b0926fc35f2f71a",
+    "bytes": 12800,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:crowbar",
+      "a": "CROWBAR",
+      "label": "CROWBAR",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/064-crowbar.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "065-hand-saw.webp",
+    "answer": "Hand saw",
+    "sha256": "00aa9e9a0f8ff9902a9403324bb527e568c0ab3cd64a5935ca6c96ae25fe413b",
+    "bytes": 13756,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:handsaw-view-2",
+      "a": "HANDSAW",
+      "label": "HAND SAW",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/065-hand-saw.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "066-file.webp",
+    "answer": "File",
+    "sha256": "646d264b40f377c5c603e94ef16da20713ec3b14f0e88365f28942a86eaf82ff",
+    "bytes": 14344,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:file",
+      "a": "FILE",
+      "label": "FILE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/066-file.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "067-rasp.webp",
+    "answer": "Rasp",
+    "sha256": "9f2a16764192a6beec2840170cfd846bacceee41b5bb058365cbe005702526c3",
+    "bytes": 14084,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:rasp",
+      "a": "RASP",
+      "label": "RASP",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/067-rasp.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "068-screws.webp",
+    "answer": "Screws",
+    "sha256": "17b4ff6baeb93d0d58d08f163df38fbe884a58e444896f771d76c293c95ec0a5",
+    "bytes": 17900,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:screws",
+      "a": "SCREWS",
+      "label": "SCREWS",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/068-screws.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "069-nails.webp",
+    "answer": "Nails",
+    "sha256": "fc7b902656c4bb903e1c94674001afbd4b8d0f2ede78f4010ee07b215d65778f",
+    "bytes": 16374,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:nails",
+      "a": "NAILS",
+      "label": "NAILS",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/069-nails.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "070-nut-and-bolt.webp",
+    "answer": "Nut and bolt",
+    "sha256": "0090fdf06b1a5ac0275dcdc347b4121e069d077ef1e9d276b24e940da227bb0b",
+    "bytes": 13784,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:nut-and-bolt",
+      "a": "NUTANDBOLT",
+      "label": "NUT AND BOLT",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/070-nut-and-bolt.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "071-hinge.webp",
+    "answer": "Hinge",
+    "sha256": "a0bcd970867362d74909bbe25b1617b0ebd28e1bfd5f2a1c9a89897b6f47362a",
+    "bytes": 11326,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:hinge",
+      "a": "HINGE",
+      "label": "HINGE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/071-hinge.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "072-padlock.webp",
+    "answer": "Padlock",
+    "sha256": "e4873dbb9bea35bb9ae66ca06653e8298c4f589f6a4cca0ead48fbeb7a091f2b",
+    "bytes": 12442,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:padlock",
+      "a": "PADLOCK",
+      "label": "PADLOCK",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/072-padlock.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "073-key.webp",
+    "answer": "Key",
+    "sha256": "11412261758f23519ede89a1b4707eb1245f1cd1841a79e63cd773969eabd443",
+    "bytes": 14898,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:key",
+      "a": "KEY",
+      "label": "KEY",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/073-key.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "074-door-handle.webp",
+    "answer": "Door handle",
+    "sha256": "8cbb4a82fb53b8d15e7881b09bc77b5e3637efaf8df4d7d9b5caaaf90b2f3503",
+    "bytes": 11636,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:door-handle",
+      "a": "DOORHANDLE",
+      "label": "DOOR HANDLE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/074-door-handle.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "075-door-knob.webp",
+    "answer": "Door knob",
+    "sha256": "35d07c62e4013e962b43871790f6c99d425ce6441c611eda314600f1a7915465",
+    "bytes": 11010,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:door-knob",
+      "a": "DOORKNOB",
+      "label": "DOOR KNOB",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/075-door-knob.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "076-doorstop.webp",
+    "answer": "Doorstop",
+    "sha256": "4e0286b1affd5dd2c6de477a65a040a9d5416849e577cf435a9112241dd44928",
+    "bytes": 10238,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:doorstop",
+      "a": "DOORSTOP",
+      "label": "DOORSTOP",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/076-doorstop.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "077-plug-socket.webp",
+    "answer": "Plug socket",
+    "sha256": "5c1f524be8462e8474b942d6d7918e41e952c7704d253ddcbd90c1f9c26f9c43",
+    "bytes": 6672,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:plug-socket",
+      "a": "PLUGSOCKET",
+      "label": "PLUG SOCKET",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/077-plug-socket.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "078-light-switch.webp",
+    "answer": "Light switch",
+    "sha256": "77cd0697c205f90534478b1239654a1d4f0d9ae3e8bf1c47712f8fb17af3ed80",
+    "bytes": 6828,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:light-switch",
+      "a": "LIGHTSWITCH",
+      "label": "LIGHT SWITCH",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/078-light-switch.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "079-light-bulb.webp",
+    "answer": "Light bulb",
+    "sha256": "e3faaf923c9dd5697bcc2b3c5f028d5a66622f4512a97784a7c953b2fa4de6c3",
+    "bytes": 9558,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:light-bulb",
+      "a": "LIGHTBULB",
+      "label": "LIGHT BULB",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/079-light-bulb.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "080-extension-lead.webp",
+    "answer": "Extension lead",
+    "sha256": "336bc68b11653ff93cc624181cf09a634b28e93c257b554232c3dbfba9540ba1",
+    "bytes": 12004,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:extension-lead",
+      "a": "EXTENSIONLEAD",
+      "label": "EXTENSION LEAD",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/080-extension-lead.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "081-plug.webp",
+    "answer": "Plug",
+    "sha256": "b26a7a74bee7c47fa04341d87e9bc04e389d47b4b714824685c3b63716f7c872",
+    "bytes": 11424,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:plug",
+      "a": "PLUG",
+      "label": "PLUG",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/081-plug.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "082-cable-reel.webp",
+    "answer": "Cable reel",
+    "sha256": "9b6048591566001898acd2f824723ee3dd8fcae5572160273810b528a2f07888",
+    "bytes": 16322,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:cable-reel",
+      "a": "CABLEREEL",
+      "label": "CABLE REEL",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/082-cable-reel.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "083-electrical-tape.webp",
+    "answer": "Electrical tape",
+    "sha256": "d0a4b0d7b06d85ac61b9e94a7186ab0c2cfd66c583d3de97e10ec7fe61214464",
+    "bytes": 12260,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:electrical-tape",
+      "a": "ELECTRICALTAPE",
+      "label": "ELECTRICAL TAPE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/083-electrical-tape.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "084-cable-ties.webp",
+    "answer": "Cable ties",
+    "sha256": "a64274647864d0e09b32e103d85551e4a39893c7efe4811ae8025fa68d24ca49",
+    "bytes": 16502,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:cable-ties",
+      "a": "CABLETIES",
+      "label": "CABLE TIES",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/084-cable-ties.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "085-garden-hose.webp",
+    "answer": "Garden hose",
+    "sha256": "f8a92e6205f280ca4b2754f10350680d2afaa695879f4cf10e7fb363b4586fd6",
+    "bytes": 16304,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:garden-hose",
+      "a": "GARDENHOSE",
+      "label": "GARDEN HOSE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/085-garden-hose.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "086-drill.webp",
+    "answer": "Drill",
+    "sha256": "2b87ba27026be1afdb16928544da8314fbc66a914088ebfc5a44d15c023c7951",
+    "bytes": 13538,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:drill-view-2",
+      "a": "DRILL",
+      "label": "DRILL",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/086-drill.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "087-timber.webp",
+    "answer": "Timber",
+    "sha256": "f337b3bedebb1ec37ea99283c7d9df309414c81139f333aa4a31a75a8a0135eb",
+    "bytes": 15798,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:timber",
+      "a": "TIMBER",
+      "label": "TIMBER",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/087-timber.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "088-brick.webp",
+    "answer": "Brick",
+    "sha256": "921ef5d3c2e3848e95700b461c97085abab4f7b85ea88ec6f1986065ad85694e",
+    "bytes": 16104,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:brick",
+      "a": "BRICK",
+      "label": "BRICK",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/088-brick.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "089-concrete-block.webp",
+    "answer": "Concrete block",
+    "sha256": "4360ec9e9e5e309436628d23b28cf1462bf8ee8a8ec14774c2d71c749d35e0b3",
+    "bytes": 14542,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:concrete-block",
+      "a": "CONCRETEBLOCK",
+      "label": "CONCRETE BLOCK",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/089-concrete-block.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "090-paving-slab.webp",
+    "answer": "Paving slab",
+    "sha256": "cbdc1ffa6ebc5d01187250c6420cd300b094c302f466a8fe2a15f1598e40103f",
+    "bytes": 14156,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:paving-slab",
+      "a": "PAVINGSLAB",
+      "label": "PAVING SLAB",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/090-paving-slab.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "091-timber.webp",
+    "answer": "Timber",
+    "sha256": "f0ffc3c34e37da5669d2d9b72542b4e20ff6220b3c1cd4f8603d99fc956e5ba0",
+    "bytes": 16446,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:timber-view-2",
+      "a": "TIMBER",
+      "label": "TIMBER",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/091-timber.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "092-plasterboard.webp",
+    "answer": "Plasterboard",
+    "sha256": "4fd586f188a605bf13a0f432ec7b241d52ec2ef5d7faef99e99c596f67070353",
+    "bytes": 10220,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:plasterboard",
+      "a": "PLASTERBOARD",
+      "label": "PLASTERBOARD",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/092-plasterboard.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "093-insulation.webp",
+    "answer": "Insulation",
+    "sha256": "16af6eb050ce5833c4624928fea3b8e7ca4be1713c8a7fd9712c278021df62b4",
+    "bytes": 15804,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:insulation",
+      "a": "INSULATION",
+      "label": "INSULATION",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/093-insulation.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "094-tile.webp",
+    "answer": "Tile",
+    "sha256": "e0a34cfc3d2a8bb713336a4213c89e287bdf332687564d1c8bf2b8dda429cddc",
+    "bytes": 11480,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:tile",
+      "a": "TILE",
+      "label": "TILE",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/094-tile.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "095-float.webp",
+    "answer": "Float",
+    "sha256": "00053745d8a088229ed2c15b2f55960c0c3d12b3d11f490be191a858155c0923",
+    "bytes": 14390,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:float",
+      "a": "FLOAT",
+      "label": "FLOAT",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/095-float.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "096-paint-tin.webp",
+    "answer": "Paint tin",
+    "sha256": "131f56d15e615f66532e64d6ff71b1d5105b58e1d56f4fc9b3ecb8ba569db7a7",
+    "bytes": 15366,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:paint-tin",
+      "a": "PAINTTIN",
+      "label": "PAINT TIN",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/096-paint-tin.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "097-sealant.webp",
+    "answer": "Sealant",
+    "sha256": "a63e2d9b6040842ba5fdd6b4be28b44c190d74834ab8db10dfe79ab123e15713",
+    "bytes": 12854,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:sealant",
+      "a": "SEALANT",
+      "label": "SEALANT",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/097-sealant.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "098-filler.webp",
+    "answer": "Filler",
+    "sha256": "9e4fbc9e98ee1bade7c08e7071afafbda286ce88a651448b39a8e6f6fa9c012c",
+    "bytes": 15748,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:filler",
+      "a": "FILLER",
+      "label": "FILLER",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/098-filler.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "099-step-stool.webp",
+    "answer": "Step stool",
+    "sha256": "2e3028febb6ceb490c363be5c4e36fe263b7b7178d2235f19494db7fcaea3259",
+    "bytes": 16294,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:step-stool",
+      "a": "STEPSTOOL",
+      "label": "STEP STOOL",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/099-step-stool.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  },
+  {
+    "file": "100-tarpaulin.webp",
+    "answer": "Tarpaulin",
+    "sha256": "3018797031bf945d8f04bb6a3982fe6cf18296b56aea1f58e1747b982f068c42",
+    "bytes": 18066,
+    "width": 384,
+    "height": 384,
+    "question": {
+      "id": "tools:tarpaulin",
+      "a": "TARPAULIN",
+      "label": "TARPAULIN",
+      "pic": "🖼️",
+      "image": "assets/images/categories/tools/ai-approved/100-tarpaulin.webp",
+      "gt": 7000,
+      "gs": 3800,
+      "generated": true
+    }
+  }
+]

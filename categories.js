@@ -1,9 +1,10 @@
 (function () {
   const catalogue = [
     ['ANIMALS','Animals',0],['FOOD','Food & Drink',0],['OBJECTS','Everyday Objects',0],['TRANSPORT','Transport',0],
-    ['SPORT','Sport',20],['LANDMARKS','Famous Landmarks',30],['MUSIC','Musical Instruments',20],['PLANTS','Plants & Flowers',20],
-    ['TOOLS','Tools & DIY',20],['JOBS','Jobs & Professions',25],['SPACE','Space',30],['CLOTHING','Clothing & Accessories',20],['NATURE','Nature',20],['TECHNOLOGY','Technology',20],['FLAGS','Flags',30]
+    ['SPORT','Sport',20],['LANDMARKS','Famous Landmarks',20],['TOOLS','Tools & DIY',20],
+    ['NATURE','Nature',20],['TECHNOLOGY','Technology',20],['FLAGS','Flags',20]
   ];
+  const releaseCategories = new Set(catalogue.map(([id]) => id));
   // Subject recognition only. The launch grid is 7×7 for all new rounds.
   const difficultyByCategory = Object.freeze({
     ANIMALS:'Easy', FOOD:'Easy', OBJECTS:'Easy', TRANSPORT:'Easy',
@@ -25,6 +26,9 @@
     const signedIn = Boolean(backend?.readSession()?.user?.id);
     try {
       const data = signedIn ? await backend.rpc('list_categories') : {coins:0,categories:catalogue.map(([id,name,price])=>({id,name,price,owned:price===0,pictureCount:window.BATTLE_PICZ_QUESTIONS[id]?.length || 0}))};
+      // Keep unfinished starter packs out of both the chooser and Random,
+      // including while a server release or cached response is catching up.
+      const categories = data.categories.filter(category => releaseCategories.has(category.id));
       if (version !== rendering || !container.isConnected) return;
       container.replaceChildren(status);
       const topCoins=document.getElementById('categoryTopCoins');
@@ -35,7 +39,7 @@
       // Resolve to a real, owned, playable category before starting a round,
       // so the server stores the actual category and both opponents get the same images.
       if (typeof onChoose === 'function') {
-        const eligible = data.categories.filter(category => category.owned && category.pictureCount >= 3);
+        const eligible = categories.filter(category => category.owned && category.pictureCount >= 3);
         if (eligible.length) {
           const random = document.createElement('button');
           random.type = 'button';
@@ -59,7 +63,7 @@
           container.append(random);
         }
       }
-      for (const category of [...data.categories].sort((a,b) => Number(b.owned) - Number(a.owned))) {
+      for (const category of [...categories].sort((a,b) => Number(b.owned) - Number(a.owned))) {
         const ready = category.pictureCount >= 3;
         const button = document.createElement('button');button.type='button';button.className='category-card' + (category.owned ? '' : ' is-locked');
         const content=document.createElement('span');content.className='category-card-content';
