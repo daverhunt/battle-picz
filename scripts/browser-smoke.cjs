@@ -59,9 +59,11 @@ async function run() {
             if(name!=='list_categories') throw Error('Unexpected test RPC: '+name);
             return {coins:20,categories:[
               {id:'FOOD',name:'Food',price:0,owned:true,pictureCount:100},
-              {id:'SPACE',name:'Space',price:30,owned:false,pictureCount:2},
-              {id:'FLAGS',name:'Flags',price:30,owned:false,pictureCount:100},
-              {id:'TECHNOLOGY',name:'Technology',price:20,owned:false,pictureCount:80}
+              {id:'NATURE',name:'Nature',price:20,owned:false,pictureCount:2},
+              {id:'FLAGS',name:'Flags',price:20,owned:false,pictureCount:100},
+              {id:'TECHNOLOGY',name:'Technology',price:20,owned:false,pictureCount:80},
+              {id:'TOOLS',name:'Tools & DIY',price:20,owned:false,pictureCount:97},
+              {id:'MUSIC',name:'Musical Instruments',price:20,owned:true,pictureCount:8}
             ]};
           }
         };
@@ -70,7 +72,7 @@ async function run() {
           chooser.classList.remove('hidden');
           await window.BattlePiczCategories.render(options,id=>{chosen=id;});
           const food=options.querySelector('[data-category="FOOD"]');
-          const soon=options.querySelector('[data-category="SPACE"]');
+          const soon=options.querySelector('[data-category="NATURE"]');
           food?.click();
           return {
             title:document.title,
@@ -80,6 +82,8 @@ async function run() {
             random:!!options.querySelector('[data-category="RANDOM"]'),
             foodPlayable:!!food&&!food.disabled,
             soonDisabled:!!soon&&soon.disabled,
+            toolsReady:options.querySelector('[data-category="TOOLS"]')?.getAttribute("aria-label")==="Unlock Tools & DIY for 20 coins, Medium category",
+            unfinishedHidden:!options.querySelector('[data-category="MUSIC"]'),
             flagsReady:!!options.querySelector('[data-category="FLAGS"]:not(:disabled)') && options.querySelector('[data-category="FLAGS"] .category-difficulty-hard')?.textContent==='Hard',
             labelsCorrect:food?.querySelector('.category-difficulty-easy')?.textContent==='Easy' && options.querySelector('[data-category="TECHNOLOGY"] .category-difficulty-medium')?.textContent==='Medium',
             noGridChooser:!document.querySelector('[data-difficulty]'),
@@ -95,6 +99,8 @@ async function run() {
       assert.equal(result.random,true);
       assert.equal(result.foodPlayable,true);
       assert.equal(result.soonDisabled,true);
+      assert.equal(result.toolsReady,true);
+      assert.equal(result.unfinishedHidden,true);
       assert.equal(result.flagsReady,true,'Flags appears as an available Hard category');
       assert.equal(result.labelsCorrect,true,'recognition labels are displayed correctly');
       assert.equal(result.noGridChooser,true,'launch flow has no grid chooser');
@@ -147,6 +153,41 @@ async function run() {
       assert.equal(await offline.locator('.pause-dialog').evaluate(dialog=>dialog.open),false);
       assert.deepEqual(gameplayErrors,[],'real offline gameplay should not throw');
       console.log('Gameplay smoke passed at '+width+'px');
+      // Use the actual approved Tools bank and real game handler. Only ownership
+      // is mocked, so the smoke never charges coins or writes a live match.
+      const toolsPage=await context.newPage();
+      const toolsErrors=[];
+      toolsPage.on('pageerror',error=>toolsErrors.push(error.message));
+      await toolsPage.route('**/supabase-config.js',route=>route.fulfill({
+        contentType:'text/javascript',body:'window.BATTLE_PICZ_SUPABASE = {};'
+      }));
+      await toolsPage.goto(url,{waitUntil:'domcontentloaded'});
+      await toolsPage.locator('#categoryOptions [data-category="TOOLS"]').waitFor({state:'visible'});
+      assert.match(await toolsPage.locator('[data-category="TOOLS"]').getAttribute('aria-label'),/20 coins/);
+      assert.equal(await toolsPage.locator('#categoryOptions .category-card:not(.category-random)').count(),10);
+      await toolsPage.evaluate(async()=>{
+        window.battlePiczBackend={
+          readSession:()=>({user:{id:'tools-test-player'}}),
+          rpc:async()=>({coins:20,categories:[{id:'TOOLS',name:'Tools & DIY',price:20,owned:true,pictureCount:97}]})
+        };
+        await window.BattlePiczCategories.render(document.getElementById('categoryOptions'),chooseCategory);
+      });
+      await toolsPage.locator('#categoryOptions [data-category="TOOLS"]').click();
+      await toolsPage.waitForFunction(()=>document.querySelectorAll('#grid .tile').length===49 && intro===false && !ended,null,{timeout:20000});
+      const toolsResult=await toolsPage.evaluate(()=>({
+        count:window.BATTLE_PICZ_QUESTIONS.TOOLS.length,
+        category:roundCategory,
+        distinct:new Set(qs.map(item=>item.a)).size,
+        approved:qs.every(item=>item.image.startsWith('assets/images/categories/tools/ai-approved/')),
+        decoded:document.getElementById('pictureImage').complete && document.getElementById('pictureImage').naturalWidth===384,
+        overflow:document.documentElement.scrollWidth>innerWidth+1
+      }));
+      assert.deepEqual(toolsResult,{count:100,category:'TOOLS',distinct:3,approved:true,decoded:true,overflow:false});
+      await toolsPage.locator('#grid .tile:not(.open)').first().click();
+      assert.equal(await toolsPage.locator('#grid .tile.open').count(),1);
+      assert.deepEqual(toolsErrors,[]);
+      console.log('Tools gameplay passed at '+width+'px',JSON.stringify(toolsResult));
+      await toolsPage.close();
       // Reproduce the real Start Game -> Challenge a Friend -> category navigation
       // with a deliberately slow match lookup, and no production backend writes.
       const startPage=await context.newPage();

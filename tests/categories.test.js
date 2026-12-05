@@ -49,24 +49,24 @@ function setup(data) {
 }
 
 test('only ready packs are selectable and owned categories choose without purchase',async()=>{
- const s=setup({coins:20,categories:[{id:'FOOD',name:'Food',price:0,owned:true,pictureCount:10},{id:'SPACE',name:'Space',price:15,owned:false,pictureCount:2}]});
+ const s=setup({coins:20,categories:[{id:'FOOD',name:'Food',price:0,owned:true,pictureCount:10},{id:'TECHNOLOGY',name:'Technology',price:20,owned:false,pictureCount:2}]});
  let chosen;
  await s.window.BattlePiczCategories.render(s.container,id=>chosen=id);
- assert.equal(s.card('SPACE').disabled,true);
+ assert.equal(s.card('TECHNOLOGY').disabled,true);
  assert.ok(s.card('RANDOM'), 'quick-play choice should exist for owned playable packs');
  await s.card('FOOD').onclick();
  assert.equal(chosen,'FOOD');
  assert.equal(s.calls.length,1);
 });
 test('insufficient coins do not send a purchase',async()=>{
- const s=setup({coins:5,categories:[{id:'SPORT',name:'Sport',price:15,owned:false,pictureCount:10}]});
+ const s=setup({coins:5,categories:[{id:'SPORT',name:'Sport',price:20,owned:false,pictureCount:10}]});
  await s.window.BattlePiczCategories.render(s.container);
  await s.card('SPORT').onclick();
- assert.match(s.container.children[0].textContent,/10 more coins/);
+ assert.match(s.container.children[0].textContent,/15 more coins/);
  assert.equal(s.calls.length,1);
 });
 test('purchase sends only the category identifier and reloads server prices',async()=>{
- const s=setup({coins:20,categories:[{id:'SPORT',name:'Sport',price:15,owned:false,pictureCount:10}]});
+ const s=setup({coins:20,categories:[{id:'SPORT',name:'Sport',price:20,owned:false,pictureCount:10}]});
  await s.window.BattlePiczCategories.render(s.container);
  await s.card('SPORT').onclick();
  assert.equal(s.calls[1][0],'purchase_category');
@@ -75,10 +75,10 @@ test('purchase sends only the category identifier and reloads server prices',asy
  assert.ok(s.card('SPORT') && !s.card('SPORT').className.includes('is-locked'));
 });
 test('purchased and free categories precede locked categories while retaining catalogue order',async()=>{
- const s=setup({coins:20,categories:[{id:'SPACE',name:'Space',price:15,owned:false,pictureCount:10},{id:'FOOD',name:'Food',price:0,owned:true,pictureCount:10},{id:'SPORT',name:'Sport',price:15,owned:true,pictureCount:10}]});
+ const s=setup({coins:20,categories:[{id:'TECHNOLOGY',name:'Technology',price:20,owned:false,pictureCount:10},{id:'FOOD',name:'Food',price:0,owned:true,pictureCount:10},{id:'SPORT',name:'Sport',price:20,owned:true,pictureCount:10}]});
  await s.window.BattlePiczCategories.render(s.container);
- assert.deepEqual(Array.from(s.container.children.filter(x=>x.dataset.category && x.dataset.category!=='RANDOM'),x=>x.dataset.category),['FOOD','SPORT','SPACE']);
- assert.match(s.card('SPACE').getAttribute?.('aria-label') || s.card('SPACE').attributes['aria-label'],/15 coins/);
+ assert.deepEqual(Array.from(s.container.children.filter(x=>x.dataset.category && x.dataset.category!=='RANDOM'),x=>x.dataset.category),['FOOD','SPORT','TECHNOLOGY']);
+ assert.match(s.card('TECHNOLOGY').getAttribute?.('aria-label') || s.card('TECHNOLOGY').attributes['aria-label'],/20 coins/);
 });
 
 test('fast category loads never show loading status and cancel pending timer',async()=>{
@@ -105,11 +105,27 @@ test('slow category loads show inline feedback after 500ms and hide it on comple
  assert.equal(s.timers.size,0);
 });
 
-test('all 15 categories have an informational recognition difficulty',()=>{
+test('all ten release categories have an informational recognition difficulty',()=>{
  const s=setup({coins:20,categories:[]});
  const {catalogue,difficultyByCategory}=s.window.BattlePiczCategories;
- assert.equal(catalogue.length,15);
+ assert.equal(catalogue.length,10);
  assert.equal(Object.keys(difficultyByCategory).length,15);
  for(const [id] of catalogue) assert.ok(['Easy','Medium','Hard'].includes(difficultyByCategory[id]),id);
  assert.equal(difficultyByCategory.FLAGS,'Hard');
+ assert.ok(catalogue.every(([, , price])=>price===0 || price===20));
+});
+
+test('unfinished starter packs stay out of the chooser and Random',async()=>{
+ const s=setup({coins:20,categories:[
+   {id:'TOOLS',name:'Tools & DIY',price:20,owned:true,pictureCount:97},
+   {id:'MUSIC',name:'Musical Instruments',price:20,owned:true,pictureCount:8}
+ ]});
+ let chosen;
+ await s.window.BattlePiczCategories.render(s.container,id=>chosen=id);
+ assert.equal(s.card('MUSIC'),undefined);
+ assert.ok(s.card('TOOLS'));
+ for(let i=0;i<10;i++){
+   await s.card('RANDOM').onclick();
+   assert.equal(chosen,'TOOLS');
+ }
 });
