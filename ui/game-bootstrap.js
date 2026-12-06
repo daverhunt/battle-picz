@@ -47,6 +47,6 @@
       };
       if (!MATCH_ID) {
         window.addEventListener("DOMContentLoaded", () => {
-          if (!window.battlePiczBackend?.configured) loadPowerUps().finally(showCategoryChooser);
+          if (!window.battlePiczBackend?.configured && !window.PicRivalsPractice?.showLobby) loadPowerUps().finally(showCategoryChooser);
         }, {once: true});
       }

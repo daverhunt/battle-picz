@@ -570,6 +570,7 @@
         };
       }
       function returnToLobby() {
+        if (window.PicRivalsPractice) return window.PicRivalsPractice.openLobby();
         let url = new URL(location.href);
         url.searchParams.delete("challenge");
         url.searchParams.delete("match");

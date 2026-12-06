@@ -1,11 +1,10 @@
 (function () {
-  // A direct practice link lets preview reviewers play without an auth redirect.
-  const practice = new URLSearchParams(location.search).get('practice') === '1';
+  const practice = window.PicRivalsPractice;
   const config = practice ? {} : (window.BATTLE_PICZ_SUPABASE || {});
   if (!window.BattlePiczBackend) return;
   const backend = new window.BattlePiczBackend(config);
   window.battlePiczBackend = backend;
-  if (!backend.configured) return;
+  if (!backend.configured && !practice?.showLobby) return;
 
   const game = document.getElementById('game');
   const ONBOARDING_KEY = 'battle-picz.onboarding-complete';
@@ -258,6 +257,36 @@
       return;
     }
     list.innerHTML = visible.map(renderCard).join('');
+  }
+
+  if (practice?.showLobby) {
+    matches = practice.fixtures();
+    currentWeek = { end: Date.now() + 115200000, wins: 2, losses: 1, draws: 0 };
+    balanceLabel.querySelector('.matches-coins-value').textContent = '503 COINS';
+    panel.classList.add('show', 'practice-lobby');
+    trigger.hidden = true;
+    game.classList.remove('hidden');
+    for (const control of panel.querySelectorAll('.pic-header-actions button')) control.disabled = true;
+    const note = document.createElement('p');
+    note.className = 'practice-lobby-note';
+    note.textContent = 'Practice preview · sample battles and scores';
+    list.before(note);
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      activeTab = tab.dataset.tab;
+      render();
+    }));
+    list.addEventListener('click', event => {
+      if (event.target.closest('.match-card-primary:not(:disabled)')) practice.openCategories();
+    });
+    const start = panel.querySelector('.matches-start');
+    start.removeAttribute('aria-haspopup');
+    start.removeAttribute('aria-controls');
+    start.textContent = '▶ START PRACTICE';
+    start.onclick = practice.openCategories;
+    render();
+    renderWeeklyRecord();
+    window.picRivalsRevealMatchScreen?.();
+    return;
   }
 
   function updateCountdown() {

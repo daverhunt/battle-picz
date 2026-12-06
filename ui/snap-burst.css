@@ -152,3 +152,8 @@
   #game { --snap-board-top: 177px; --snap-board-size: min(292px, calc(100% - 34px), max(142px, calc(100dvh - 335px))); }
   #game > .powers { top: 131px; }
 }
+#game .practice-lobby-note {
+  margin: 7px var(--snap-gutter) 0;
+  color: #294973;
+  font: 800 11px/1.35 var(--round);
+}

@@ -118,7 +118,14 @@ async function run() {
         contentType:'text/javascript',
         body:"window.BATTLE_PICZ_SUPABASE={url:'https://mock.invalid',publishableKey:'test'};"
       }));
-      await offline.goto(url+'?practice=1', {waitUntil:'domcontentloaded'});
+      await offline.goto(url+'?practice=lobby', {waitUntil:'domcontentloaded'});
+      const practiceLobby = offline.locator('.practice-lobby');
+      await practiceLobby.waitFor({state:'visible'});
+      assert.deepEqual(await practiceLobby.locator('.match-card-score b').allTextContents(), ['2','1','0','0']);
+      await practiceLobby.getByRole('button', {name:'Their Turn'}).click();
+      assert.deepEqual(await practiceLobby.locator('.match-card-score b').allTextContents(), ['1','0']);
+      await practiceLobby.getByRole('button', {name:'Start practice'}).click();
+      await offline.waitForURL('**/?practice=1');
       assert.equal(await offline.evaluate(()=>window.battlePiczBackend.configured),false);
       await offline.locator('#categoryOptions [data-category="FOOD"]').waitFor({state:'visible'});
       const categoryHeaderAligned = await offline.locator('.category-topbar').evaluate(header => {
