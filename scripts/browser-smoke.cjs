@@ -121,6 +121,13 @@ async function run() {
       await offline.goto(url+'?practice=1', {waitUntil:'domcontentloaded'});
       assert.equal(await offline.evaluate(()=>window.battlePiczBackend.configured),false);
       await offline.locator('#categoryOptions [data-category="FOOD"]').waitFor({state:'visible'});
+      const categoryHeaderAligned = await offline.locator('.category-topbar').evaluate(header => {
+        const bar = header.getBoundingClientRect();
+        const brand = header.querySelector('.pic-header-brand').getBoundingClientRect();
+        const wallet = header.querySelector('.pic-header-wallet').getBoundingClientRect();
+        return Math.abs((brand.left + brand.right - bar.left - bar.right) / 2) < 1 && wallet.right < brand.left;
+      });
+      assert.ok(categoryHeaderAligned,'category wordmark is centered and clears the wallet');
       // Lose mobile connectivity after loading the app, before the pictures.
       // Routes block the picture requests themselves, not app scripts.
       let blockPictures=true, failedPictures=0;
@@ -144,6 +151,16 @@ async function run() {
       await offline.waitForFunction(()=>document.querySelectorAll('#grid .tile').length===49);
       await offline.waitForFunction(()=>!document.getElementById('intro').classList.contains('show') && intro === false && !ended, null, {timeout:20000});
       assert.equal(await offline.locator('#matchLoading').isVisible(),false,'recovery hides loading overlay');
+      const aligned = await offline.locator('#game').evaluate(game => {
+        const frame = game.getBoundingClientRect();
+        const bounds = selector => game.querySelector(selector).getBoundingClientRect();
+        const onScreen = ['.header','.powers','.letters'].every(selector => {
+          const box = bounds(selector);
+          return box.left >= frame.left + 13 && box.right <= frame.right - 13 && box.bottom <= frame.bottom;
+        });
+        return onScreen && bounds('.board').top >= bounds('.powers').bottom + 4;
+      });
+      assert.ok(aligned,'matchup, power-ups and keyboard share safe side gutters');
       assert.equal(await offline.locator('#myscore').textContent(),'0');
       assert.equal(await offline.locator('#reveals').textContent(),'7');
       await offline.locator('#grid .tile:not(.open)').first().click();
