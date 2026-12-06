@@ -123,3 +123,10 @@
 #game .weekly-result-grid>div { background: #e8f3ff; color: #15355e; }
 #game .weekly-result-grid>div:first-child { background: #dff5eb; }
 #game .weekly-result-grid strong { font-variant-numeric: tabular-nums; }
+#game > .qtimers { box-sizing: border-box; }
+#game > .qtimers .qt { padding: 0; }
+#game > .qtimers .qt:not(.active)::before { content: none; }
+#game > .qtimers .qt:not(.active) span { width: 100%; height: 100%; border-radius: inherit; font-size: 11px; }
+#game > .qtimers .qt.active span { width: 100%; height: 100%; font-size: 14px; }
+#game .letters .ctrl.skip::after { mask: none; }
+#game .letters .ctrl.del::after { content: ''; width: 20px; height: 20px; background: white; }
