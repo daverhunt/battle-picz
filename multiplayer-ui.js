@@ -1,5 +1,7 @@
 (function () {
-  const config = window.BATTLE_PICZ_SUPABASE || {};
+  // A direct practice link lets preview reviewers play without an auth redirect.
+  const practice = new URLSearchParams(location.search).get('practice') === '1';
+  const config = practice ? {} : (window.BATTLE_PICZ_SUPABASE || {});
   if (!window.BattlePiczBackend) return;
   const backend = new window.BattlePiczBackend(config);
   window.battlePiczBackend = backend;

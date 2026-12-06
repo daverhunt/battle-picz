@@ -115,9 +115,11 @@ async function run() {
       const gameplayErrors = [];
       offline.on('pageerror', error => gameplayErrors.push(error.message));
       await offline.route('**/supabase-config.js', route => route.fulfill({
-        contentType:'text/javascript', body:'window.BATTLE_PICZ_SUPABASE = {};'
+        contentType:'text/javascript',
+        body:"window.BATTLE_PICZ_SUPABASE={url:'https://mock.invalid',publishableKey:'test'};"
       }));
-      await offline.goto(url, {waitUntil:'domcontentloaded'});
+      await offline.goto(url+'?practice=1', {waitUntil:'domcontentloaded'});
+      assert.equal(await offline.evaluate(()=>window.battlePiczBackend.configured),false);
       await offline.locator('#categoryOptions [data-category="FOOD"]').waitFor({state:'visible'});
       // Lose mobile connectivity after loading the app, before the pictures.
       // Routes block the picture requests themselves, not app scripts.
