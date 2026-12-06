@@ -74,10 +74,10 @@ test('purchase sends only the category identifier and reloads server prices',asy
  assert.equal(s.calls[2][0],'list_categories');
  assert.ok(s.card('SPORT') && !s.card('SPORT').className.includes('is-locked'));
 });
-test('purchased and free categories precede locked categories while retaining catalogue order',async()=>{
- const s=setup({coins:20,categories:[{id:'TECHNOLOGY',name:'Technology',price:20,owned:false,pictureCount:10},{id:'FOOD',name:'Food',price:0,owned:true,pictureCount:10},{id:'SPORT',name:'Sport',price:20,owned:true,pictureCount:10}]});
+test('categories sort by difficulty and then name regardless of ownership',async()=>{
+ const s=setup({coins:20,categories:[{id:'TECHNOLOGY',name:'Technology',price:20,owned:false,pictureCount:10},{id:'FOOD',name:'Food',price:0,owned:true,pictureCount:10},{id:'SPORT',name:'Sport',price:20,owned:true,pictureCount:10},{id:'NATURE',name:'Nature',price:20,owned:false,pictureCount:10},{id:'FLAGS',name:'Flags',price:20,owned:true,pictureCount:10}]});
  await s.window.BattlePiczCategories.render(s.container);
- assert.deepEqual(Array.from(s.container.children.filter(x=>x.dataset.category && x.dataset.category!=='RANDOM'),x=>x.dataset.category),['FOOD','SPORT','TECHNOLOGY']);
+ assert.deepEqual(Array.from(s.container.children.filter(x=>x.dataset.category && x.dataset.category!=='RANDOM'),x=>x.dataset.category),['FOOD','NATURE','SPORT','TECHNOLOGY','FLAGS']);
  assert.match(s.card('TECHNOLOGY').getAttribute?.('aria-label') || s.card('TECHNOLOGY').attributes['aria-label'],/20 coins/);
 });
 

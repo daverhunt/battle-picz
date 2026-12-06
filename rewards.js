@@ -1,7 +1,7 @@
 /* Decorative reward feedback; coin balances remain server-owned. */
 (function () {
   const runs = new WeakMap();
-  window.picRivalsCelebrateCoins = function (container, amount) {
+  window.picRivalsCelebrateCoins = function (container, amount, { sound = true } = {}) {
     const previous = runs.get(container);
     if (previous) previous.forEach(clearTimeout);
     container.querySelectorAll('.reward-coin-burst').forEach(node => node.remove());
@@ -20,7 +20,7 @@
       coin.style.setProperty('--coin-x', `${(i % 5 - 2) * 25}px`);
       coin.style.animationDelay = `${i * 110}ms`;
       burst.append(coin);
-      if (!reduced || i === 0) timers.push(setTimeout(() => {
+      if (sound && (!reduced || i === 0)) timers.push(setTimeout(() => {
         if (!document.hidden && container.getClientRects().length) window.battlePiczSound?.play('coin');
       }, reduced ? 0 : 280 + i * 110));
     }

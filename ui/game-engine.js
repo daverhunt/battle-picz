@@ -697,11 +697,11 @@
         start = performance.now() - Math.max(0, Number(saved?.elapsedMs) || 0);
         renderRevealAllowance();
         $("reveals").classList.remove("empty");
-        $("cat").textContent = "CATEGORY · " + String(q().cat).replaceAll("_", " ");
+        $("cat").textContent = (window.BattlePiczCategories?.catalogue.find(([id]) => id === q().cat)?.[1] || String(q().cat).replaceAll("_", " "));
         const pictureReady = positionPicture();
         $("msg").textContent = saved
           ? "GAME RESTORED"
-          : "REVEAL TILES THEN SPELL THE ANSWER";
+          : "";
         document.querySelectorAll(".qt").forEach((x, i) => {
           x.className = "qt";
           x.style.background = "";
@@ -714,7 +714,7 @@
             x.querySelector("span").textContent = i === qi ? String(Math.ceil(ROUND_MS / 1000)) : String(i + 1);
             x.setAttribute("aria-label", `Picture ${i + 1}${i === qi ? ": current" : ": upcoming"}`);
             if (i === qi)
-              x.style.background = "conic-gradient(#ff8300 360deg,#aeb8c4 0)";
+              x.style.background = "conic-gradient(#ffdb73 360deg,#8fb0d7 0)";
           }
         });
         grid();
@@ -743,7 +743,7 @@
         if (loadVersion !== pictureLoadVersion) return;
         picturePendingElapsed = null;
         window.picRivalsRevealMatchScreen?.();
-        $("msg").textContent = "REVEAL TILES THEN SPELL THE ANSWER · HOLD DEL TO CLEAR";
+        $("msg").textContent = "";
         start = performance.now() - Math.max(0, Number(saved?.elapsedMs) || 0);
         if (saved) {
           intro = false;

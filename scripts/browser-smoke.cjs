@@ -215,7 +215,10 @@ async function run() {
             Object.assign(proto,{
               readSession:()=>({user:{id:'test-player'}}),
               completeAuthRedirect:async()=>null,
-              getWeeklyDashboard:async()=>({matches:[],profile:{coins:503},current:null,previous:null}),
+              getWeeklyDashboard:async()=>({
+                matches:[{id:'score-fixture',match:{seed:'score-seed',status:'active',game_config:{}},bucket:'your-turn',action:'play',currentRound:2,myRoundsWon:2,theirRoundsWon:1,opponent:{profiles:{display_name:'Carly S'}}}],
+                profile:{coins:503},current:{end:Date.now()+60000,wins:2,losses:1,draws:0,matchesPlayed:3,opponentsPlayed:2,roundsPlayed:4,coins:20},previous:null
+              }),
               finalizeWeeklyTournaments:async()=>{},
               createChallenge:async()=>{await new Promise(r=>setTimeout(r,1100));return {match_id:'test-match',invite_code:'ABCDEF',share_url:location.origin+'/?challenge=ABCDEF'};},
               getMatch:async()=>({id:'test-match',seed:'test-seed',status:'waiting'}),
@@ -229,6 +232,17 @@ async function run() {
         await r.fulfill({contentType:'text/javascript',body:original+'\n'+stub});
       });
       await startPage.goto(url,{waitUntil:'domcontentloaded'});
+      const score = startPage.locator('.match-card-score');
+      await score.waitFor({state:'visible'});
+      assert.deepEqual(await score.locator('b').allTextContents(), ['2','1']);
+      assert.equal(await startPage.locator('.match-card-avatar .player-placeholder').count(), 1);
+      await startPage.locator('.matches-test-week').evaluate(button => button.click());
+      const summary = startPage.locator('.weekly-summary');
+      assert.equal(await summary.locator('[data-weekly="wins"]').textContent(),'0');
+      await summary.locator('.weekly-coins[data-weekly-stage="shown"]').waitFor({state:'visible'});
+      assert.deepEqual(await summary.locator('.weekly-result-grid strong').allTextContents(),['2','1','0']);
+      assert.equal(await summary.locator('dt .player-placeholder').count(),1);
+      await summary.locator('.weekly-continue').click();
       await startPage.locator('.matches-start').click();
       await startPage.locator('.matches-new').click();
       assert.equal(await startPage.locator('.matches-new').getAttribute('data-pending'),'true');

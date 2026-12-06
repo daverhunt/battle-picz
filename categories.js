@@ -12,6 +12,7 @@
     NATURE:'Medium', MUSIC:'Medium', TOOLS:'Medium', LANDMARKS:'Hard',
     FLAGS:'Hard', SPACE:'Hard', PLANTS:'Hard'
   });
+  const difficultyOrder = { Easy: 0, Medium: 1, Hard: 2 };
   let rendering = 0;
   async function selectCard(button, badge, categoryId, onChoose) {
     if (!onChoose || button.dataset.pending === 'true') return;
@@ -63,7 +64,7 @@
           container.append(random);
         }
       }
-      for (const category of [...categories].sort((a,b) => Number(b.owned) - Number(a.owned))) {
+      for (const category of [...categories].sort((a,b) => (difficultyOrder[difficultyByCategory[a.id]] ?? 3) - (difficultyOrder[difficultyByCategory[b.id]] ?? 3) || a.name.localeCompare(b.name))) {
         const ready = category.pictureCount >= 3;
         const button = document.createElement('button');button.type='button';button.className='category-card' + (category.owned ? '' : ' is-locked');
         const content=document.createElement('span');content.className='category-card-content';

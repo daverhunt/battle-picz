@@ -79,7 +79,7 @@
         <dl class="weekly-details">
           <div><dt>Completed battles</dt><dd data-weekly="matches">0</dd></div>
           <div data-weekly-expired hidden><dt>Challenges expired before an opponent joined</dt><dd data-weekly="expired">0</dd></div>
-          <div><dt>Opponents played</dt><dd data-weekly="opponents">0</dd></div>
+          <div><dt><span class="player-placeholder" aria-hidden="true"></span>Opponents played</dt><dd data-weekly="opponents">0</dd></div>
           <div><dt>Rounds played</dt><dd data-weekly="rounds">0</dd></div>
         </dl>
         <div class="weekly-coins">🪙 <strong data-weekly="coins">+0 COINS</strong><small>10 for your first visit each week + 5 per battle won</small></div>
@@ -223,7 +223,7 @@
     const nudgeAction = item.bucket === 'waiting' && item.canNudge
       ? `<button class="match-card-link nudge-link" data-action="nudge" data-id="${item.id}">🔔 NUDGE</button>` : '';
     return `<article class="match-card${resultClass}">
-      <div class="match-card-avatar${avatar ? ' has-image' : ''}">${avatar ? `<img src="${escapeHtml(avatar)}" alt="">` : '<span aria-hidden="true"></span>'}</div>
+      <div class="match-card-avatar${avatar ? ' has-image' : ''}">${avatar ? `<img src="${escapeHtml(avatar)}" alt="">` : '<span class="player-placeholder" aria-hidden="true"></span>'}</div>
       <div class="match-card-main">
         <div class="match-card-top"><strong>${escapeHtml(opponentName(item))}</strong><time>${relativeTime(item.updatedAt)}</time></div>
         <div class="match-card-meta">Round ${item.currentRound} · ${escapeHtml(category)}${difficulty ? ` · ${escapeHtml(difficulty)}` : ''}</div>
@@ -287,7 +287,7 @@
     panel.querySelector('[data-weekly="coins"]').textContent = `+${summary.coins} COINS`;
     weeklyPreviewNote.hidden = !isPreview;
     weeklySummary.hidden = false;
-    if (!isPreview) window.picRivalsCelebrateCoins?.(panel.querySelector(".weekly-coins"), summary.coins);
+    window.picRivalsAnimateWeeklyResults(weeklySummary, summary.coins, { sound: !isPreview });
   }
 
   async function maybeShowPreviousWeek() {

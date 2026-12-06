@@ -45,6 +45,14 @@
       switch (name) {
         // Two inharmonic partials make a short metallic coin clink.
         case 'coin': tone(2350,0,.13,'sine',1900); tone(3570,.014,.09,'sine',3100); break;
+        case 'weekly-count': [440, 554, 659, 880].forEach((n, i) => tone(n, i * .11, .18, 'triangle')); break;
+        case 'weekly-row': tone(740, 0, .085, 'sine', 920); break;
+        case 'weekly-coins':
+          [0, .055, .11, .2, .29].forEach((delay, i) => {
+            tone(2300 + i * 135, delay, .13, 'sine', 1800 + i * 95);
+            tone(3600 + i * 220, delay + .012, .075, 'triangle', 2900);
+          });
+          break;
         case 'ghost-score': [740,1110].forEach((n,i) => tone(n,i*.085,.13,'triangle')); break;
         case 'tile': tone(420 + Math.random() * 65, 0, .07, 'sine', 160); break;
         case 'letter': tone(650, 0, .045, 'sine', 480); break;

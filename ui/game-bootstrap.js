@@ -14,7 +14,7 @@
         let elapsed = performance.now() - start,
           remain = Math.max(0, 1 - elapsed / ROUND_MS),
           dot = document.querySelectorAll(".qt")[qi];
-        dot.style.background = `conic-gradient(#ff971e ${remain * 360}deg,#e5dfd1 0)`;
+        dot.style.background = `conic-gradient(#ffdb73 ${remain * 360}deg,#8fb0d7 0)`;
         dot.querySelector("span").textContent = String(Math.ceil(Math.max(0, ROUND_MS - elapsed) / 1000));
         const secondsLeft = Math.ceil(Math.max(0, ROUND_MS - elapsed) / 1000);
         if (secondsLeft > 0 && secondsLeft <= 5) window.battlePiczSound?.play("warning");
