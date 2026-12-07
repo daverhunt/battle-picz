@@ -32,7 +32,7 @@ test('countdown holds gameplay until all three seconds have elapsed',()=>{
  const layer={replaceChildren(){},append(...children){elements.push(...children)},classList:{add(){},remove(){}}};
  const context={window:{},intro:false,roundNo:2,q:()=>({cat:'FOOD'}),$:()=>layer,document:{createElement:()=>({setAttribute(){}})},setTimeout:(fn,delay)=>{timers.push({fn,delay});return timers.length;},clearTimeout(){},performance:{now:()=>5000},saveProgress(){}};
  vm.runInNewContext(source,context);
- context.runIntro();assert.equal(context.intro,true);assert.equal(elements[1].textContent,'3');
+ context.runIntro('Food & Drink');assert.equal(elements[0].textContent,'Round 2 · Food & Drink');assert.equal(context.intro,true);assert.equal(elements[1].textContent,'3');
  timers.find(x=>x.delay===1000).fn();assert.equal(elements[1].textContent,'2');assert.equal(context.intro,true);
  timers.find(x=>x.delay===2000).fn();assert.equal(elements[1].textContent,'1');assert.equal(context.intro,true);
  timers.find(x=>x.delay===3000).fn();assert.equal(context.intro,false);assert.equal(context.start,5000);
