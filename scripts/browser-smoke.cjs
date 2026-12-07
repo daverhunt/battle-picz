@@ -281,7 +281,7 @@ async function run() {
               readSession:()=>({user:{id:'test-player'}}),
               completeAuthRedirect:async()=>null,
               getWeeklyDashboard:async()=>({
-                matches:[{id:'score-fixture',match:{seed:'score-seed',status:'active',game_config:{}},bucket:'your-turn',action:'play',currentRound:2,myRoundsWon:2,theirRoundsWon:1,opponent:{profiles:{display_name:'Gemma hols'}}}],
+                matches:[{id:'score-fixture',match:{seed:'score-seed',status:'active',game_config:{}},bucket:'your-turn',action:'play',currentRound:2,myRoundsWon:2,theirRoundsWon:1,lastPlayedAt:Date.now()-2*3600000,opponent:{profiles:{display_name:'Gemma hols'}}}],
                 profile:{coins:503},current:{end:Date.now()+60000,wins:2,losses:1,draws:0,matchesPlayed:3,opponentsPlayed:2,roundsPlayed:4,coins:20},previous:null
               }),
               finalizeWeeklyTournaments:async()=>{},
@@ -301,6 +301,8 @@ async function run() {
       const score = startPage.locator('.match-card-score');
       await score.waitFor({state:'visible'});
       assert.deepEqual(await score.locator('b').allTextContents(), ['2','1']);
+      const lastPlayed=startPage.getByText('Played 2h ago');
+      assert.ok(await lastPlayed.isVisible());
       assert.equal(await startPage.locator('.match-card-avatar .player-initials').textContent(), 'GH');
       await startPage.locator('.matches-test-week').evaluate(button => button.click());
       const summary = startPage.locator('.weekly-summary');

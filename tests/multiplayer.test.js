@@ -370,6 +370,18 @@ test('sorts dashboard matches into my turn, their turn, and completed', () => {
   assert.equal(complete.result, 'lost');
 });
 
+test('last played reflects the latest submitted turn even after the match closes', () => {
+  const match = { id:'m', status:'complete', completed_at:'2026-12-07T00:00:00Z' };
+  const players = [{ user_id:'me', player_no:1 }];
+  const time = '2026-12-06T19:30:00Z';
+  const turns = [
+    { user_id:'them', round_no:1, completed_at:time },
+    { user_id:'me', round_no:1, completed_at:'2026-12-06T18:00:00Z' }
+  ];
+  assert.equal(BattlePiczBackend.describeMatch(match, players, turns, 'me').lastPlayedAt, Date.parse(time));
+  assert.equal(BattlePiczBackend.describeMatch(match, players, [], 'me').lastPlayedAt, 0);
+});
+
 test('completed matches reopen the latest fully paired round when the final round is incomplete', () => {
   const backend = Object.create(BattlePiczBackend.prototype);
   const context = {

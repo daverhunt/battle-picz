@@ -78,3 +78,9 @@
 #game :is(.match-card-avatar,.settings-avatar) img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
 }
+#game .match-card-age {
+  grid-column: 1 / -1;
+  margin-top: 3px;
+  color: #3b567a;
+  font: 11px/1.3 Arial, sans-serif;
+}

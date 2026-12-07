@@ -146,13 +146,12 @@
   }
 
   function relativeTime(timestamp) {
-    if (!timestamp) return 'Just now';
     const seconds = Math.max(0, Math.floor((Date.now() - timestamp) / 1000));
-    if (seconds < 60) return 'Just now';
+    if (seconds < 60) return 'just now';
     if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
     if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`;
     const days = Math.floor(seconds / 86400);
-    return days === 1 ? 'Yesterday' : `${days}d ago`;
+    return `${days}d ago`;
   }
 
   function matchUrl(item) {
@@ -222,6 +221,9 @@
     const category = item.roundConfig?.category || 'Challenge';
     const difficulty = item.roundConfig?.difficulty || '';
     const avatar = opponentAvatar(item);
+    const ageAt = item.lastPlayedAt || Date.parse(item.match.created_at);
+    const ageLabel = item.lastPlayedAt ? 'Played' : 'Created';
+    const age = ageAt ? new Date(ageAt) : null;
     const initials = window.picRivalsPlayerInitials(item.opponent ? opponentName(item) : "");
     const resultClass = item.bucket === 'completed' && !item.resultRound ? ` result-${item.result}` : '';
     const inviteAction = !item.opponent && item.match.invite_code
@@ -232,8 +234,9 @@
     return `<article class="match-card${resultClass}">
       <div class="match-card-avatar" aria-hidden="true"><span class="player-initials">${escapeHtml(initials)}</span>${avatar ? `<img src="${escapeHtml(avatar)}" alt="">` : ''}</div>
       <div class="match-card-main">
-        <div class="match-card-top"><strong>${escapeHtml(opponentName(item))}</strong><time>${relativeTime(item.updatedAt)}</time></div>
+        <div class="match-card-top"><strong>${escapeHtml(opponentName(item))}</strong></div>
         <div class="match-card-meta">Round ${item.currentRound} · ${escapeHtml(category)}${difficulty ? ` · ${escapeHtml(difficulty)}` : ''}</div>
+        ${age ? `<time class="match-card-age" data-age-label="${ageLabel}" datetime="${age.toISOString()}">${ageLabel} ${relativeTime(ageAt)}</time>` : ''}
         <div class="match-card-status">${cardStatus(item)}</div>
         ${item.resultRound ? '<div class="match-card-score">Open Results to see the score</div>' : `<div class="match-card-score"><span>You <b>${item.myRoundsWon}</b></span><span class="match-card-score-separator" aria-hidden="true">–</span><span>Them <b>${item.theirRoundsWon}</b></span></div>`}
         <div class="match-card-links">${inviteAction}${nudgeAction}</div>
@@ -478,7 +481,12 @@
     if (event.detail?.notificationsEnabled) notifyAboutNudges();
   });
   tabs.forEach(tab => tab.onclick = () => { activeTab = tab.dataset.tab; render(); });
-  setInterval(updateCountdown, 30_000);
+  setInterval(() => {
+    updateCountdown();
+    for (const time of list.querySelectorAll('.match-card-age')) {
+      time.textContent = `${time.dataset.ageLabel} ${relativeTime(Date.parse(time.dateTime))}`;
+    }
+  }, 30_000);
 
   panel.querySelector('.matches-test-week').onclick = () => {
     if (!currentWeek) return;
