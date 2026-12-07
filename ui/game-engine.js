@@ -424,15 +424,11 @@
         }
       }
 
-      function showPictureIndicator(dot, question, correct) {
-        const content = dot.querySelector("span");
-        content.replaceChildren();
-        const image = document.createElement("img");
-        image.src = question.image || "";
-        image.alt = question.a || question.answer || "Completed picture";
-        image.onerror = () => { content.textContent = correct ? "✓" : "×"; };
-        content.append(image);
-        dot.setAttribute("aria-label", `${image.alt}: ${correct ? "correct" : "not solved"}`);
+      function showPictureIndicator(dot, pictureIndex, question, correct) {
+        const number = pictureIndex + 1;
+        const answer = question.a || question.answer;
+        dot.querySelector("span").textContent = String(number);
+        dot.setAttribute("aria-label", `Picture ${number}${answer ? ", " + answer : ""}: ${correct ? "correct" : "not solved"}`);
       }
 
       function finish(ok, pass) {
@@ -470,7 +466,7 @@
         dot.classList.remove("active");
         dot.classList.add("done", ok ? "correct" : "wrong");
         dot.removeAttribute("aria-current");
-        showPictureIndicator(dot, q(), ok);
+        showPictureIndicator(dot, qi, q(), ok);
         if (pass) {
           streak = 0;
           $("msg").textContent = "PASS · " + q().a;
@@ -712,7 +708,7 @@
           if (i < roundResults.length) {
             let result = roundResults[i];
             x.classList.add("done", result.correct ? "correct" : "wrong");
-            showPictureIndicator(x, qs[i] || result, result.correct);
+            showPictureIndicator(x, i, qs[i] || result, result.correct);
           } else {
             x.classList.toggle("active", i === qi);
             x.querySelector("span").textContent = String(i + 1);

@@ -74,6 +74,11 @@
 #game > .header .score.opp { right: calc(50% - 83px); text-align: left; }
 #game > .qtimers { top: 94px !important; height: 34px; padding-right: var(--snap-gutter); justify-content: flex-end; gap: 4px; }
 #game > .qtimers .qt { width: 20px; height: 20px; border-radius: 5px; box-shadow: none; }
+#game > .qtimers .qt.done {
+  background: #eaf3ff; border-bottom: 3px solid #c94a55; color: #234878;
+}
+#game > .qtimers .qt.done.correct { border-bottom-color: #24846b; }
+#game > .qtimers .qt.done::after { content: none; }
 #game > .qtimers .qt.active { background: #2764aa; color: white; }
 #game > .picture-countdown {
   position: absolute; left: 50%; top: 77px; transform: translateX(-50%);

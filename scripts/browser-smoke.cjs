@@ -200,8 +200,14 @@ async function run() {
       await offline.getByRole('button',{name:'Pass picture'}).click();
       await pictureMarkers.nth(1).locator('xpath=self::*[@aria-current="step"]').waitFor();
       assert.equal(await pictureMarkers.count(),3);
-      assert.ok(await pictureMarkers.first().locator('img').isVisible());
-      assert.deepEqual(await pictureMarkers.locator('span').allTextContents(),['','2','3']);
+      assert.deepEqual(await pictureMarkers.locator('span').allTextContents(),['1','2','3']);
+      const missed = pictureMarkers.first();
+      assert.match(await missed.getAttribute('aria-label'),/^Picture 1.*not solved$/);
+      const markerStyle = await missed.evaluate(el=>({
+        underline:getComputedStyle(el).borderBottomColor,
+        overlay:getComputedStyle(el,'::after').content
+      }));
+      assert.deepEqual(markerStyle,{underline:'rgb(201, 74, 85)',overlay:'none'});
       assert.deepEqual(gameplayErrors,[],'real offline gameplay should not throw');
       console.log('Gameplay smoke passed at '+width+'px');
       // Use the actual approved Tools bank and real game handler. Only ownership
