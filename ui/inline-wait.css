@@ -39,3 +39,12 @@ button[data-waiting="true"]:not(.category-card)::after{margin-inline-start:7px}
  margin: auto;
  color: #1876b6;
 }
+
+#game .start-game-options button { position: relative; grid-template-columns: 33px minmax(0,1fr) 16px; }
+#game .start-game-options button[data-waiting="true"] b { visibility: hidden; }
+#game .start-game-options button[data-waiting="true"]::after {
+ position: absolute;
+ inset-block: 0;
+ inset-inline-end: 0;
+ margin: auto 0;
+}

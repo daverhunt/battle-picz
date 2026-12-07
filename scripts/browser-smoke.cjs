@@ -378,11 +378,14 @@ async function run() {
       await codeDialog.getByRole('button',{name:'Close enter code'}).click();
       assert.equal(await codeDialog.count(),0);
       await startPage.locator('.start-game-menu').waitFor({state:'visible'});
-      await startPage.locator('.matches-new').click();
+      const startOption=startPage.locator('.matches-new');
+      const optionHeight=(await startOption.boundingBox()).height;
+      await startOption.click();
       assert.equal(await startPage.locator('.matches-new').getAttribute('data-pending'),'true');
       assert.equal(await startPage.locator('.matches-new').getAttribute('data-waiting'),null);
       await startPage.waitForFunction(()=>document.querySelector('.matches-new')?.dataset.waiting==='true');
       assert.equal(await startPage.locator('.start-game-menu').isVisible(),true);
+      assert.equal((await startOption.boundingBox()).height,optionHeight,'a spinner must not resize the button');
       assert.equal(new URL(startPage.url()).searchParams.has('matchId'),false);
       await startPage.waitForURL(/matchId=test-match/);
       await startPage.locator('#categoryOptions [data-category="FOOD"]').waitFor({state:'visible'});
