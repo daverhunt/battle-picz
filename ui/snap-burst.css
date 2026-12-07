@@ -46,24 +46,24 @@
 #game > .game-brand-wordmark { top: 7px !important; }
 #game > .header { top: 49px !important; left: var(--snap-gutter); width: calc(100% - 2 * var(--snap-gutter)); height: 34px; z-index: 11; }
 #game > .header :is(.hl,.hr) {
-  top: 0; height: 32px; width: calc(50% - 19px); border-radius: 8px; border: 2px solid #e6f6ff;
+  top: 0; height: 32px; width: calc(50% - 23px); border-radius: 8px; border: 2px solid #e6f6ff;
   background: linear-gradient(#39a6f1,#1e58ab) !important; box-shadow: 0 2px #164480;
 }
 #game > .header .hr { background: linear-gradient(#31aa98,#10665c) !important; box-shadow: 0 2px #0b5a51; }
 #game > .header .avatar { display: none; }
 #game > .header .vs {
-  top: -2px; width: 40px; height: 36px; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  top: -6px; width: 52px; height: 44px; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
   background: var(--snap-gold) !important;
   clip-path: polygon(50% 0,62% 20%,84% 10%,80% 34%,100% 43%,82% 59%,92% 83%,67% 78%,54% 100%,41% 78%,14% 90%,20% 66%,0 54%,19% 40%,10% 17%,36% 23%);
 }
 #game > .header .vs::after { color: #173968; text-shadow: none; }
 #game > .header :is(.pname,.score) { top: 6px; color: #fff !important; line-height: 19px; }
-#game > .header .pname { width: calc(50% - 86px); max-width: none; }
+#game > .header .pname { width: calc(50% - 94px); max-width: none; }
 #game > .header .pname.me { left: 10px; }
 #game > .header .pname.opp { right: 10px; }
 #game > .header .score { font-size: 16px; width: 54px; max-width: none; }
-#game > .header .score.me { left: calc(50% - 76px); text-align: right; }
-#game > .header .score.opp { right: calc(50% - 76px); text-align: left; }
+#game > .header .score.me { left: calc(50% - 83px); text-align: right; }
+#game > .header .score.opp { right: calc(50% - 83px); text-align: left; }
 #game > .qtimers { top: 94px !important; height: 34px; padding-right: var(--snap-gutter); justify-content: flex-end; gap: 4px; }
 #game > .qtimers .qt { width: 20px; height: 20px; border-radius: 5px; box-shadow: none; }
 #game > .qtimers .qt.active { background: #2764aa; color: white; }

@@ -165,7 +165,9 @@ async function run() {
           const box = bounds(selector);
           return box.left >= frame.left + 13 && box.right <= frame.right - 13 && box.bottom <= frame.bottom;
         });
-        return onScreen && bounds('.board').top >= bounds('.powers').bottom + 4;
+        const burst = bounds('.header .vs');
+        const scoreClearance = bounds('#myscore').right < burst.left && bounds('#opscore').left > burst.right;
+        return onScreen && bounds('.board').top >= bounds('.powers').bottom + 4 && burst.width >= 50 && scoreClearance;
       });
       assert.ok(aligned,'matchup, power-ups and keyboard share safe side gutters');
       const pictureMarkers = offline.locator('.qtimers .qt');
