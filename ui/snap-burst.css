@@ -53,8 +53,16 @@
 #game > .header .avatar { display: none; }
 #game > .header .vs {
   top: -6px; width: 52px; height: 44px; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
-  background: var(--snap-gold) !important;
-  clip-path: polygon(50% 0,62% 20%,84% 10%,80% 34%,100% 43%,82% 59%,92% 83%,67% 78%,54% 100%,41% 78%,14% 90%,20% 66%,0 54%,19% 40%,10% 17%,36% 23%);
+  background: none !important;
+}
+#game > .header .vs svg { display: block; width: 100%; height: 100%; overflow: visible; }
+#game .burst-track { fill: url(#burstGold); stroke: #173968; stroke-width: 2.5; stroke-linejoin: round; }
+#game .burst-remaining {
+  fill: none; stroke: #fff9d1; stroke-width: 2;
+  stroke-linejoin: round; stroke-linecap: round;
+  stroke-dasharray: var(--burst-remaining, 100) 100; visibility: hidden;
+}
+#game:has(> .qtimers .qt.active) .burst-remaining { visibility: visible;
 }
 #game > .header .vs::after { color: #173968; text-shadow: none; }
 #game > .header :is(.pname,.score) { top: 6px; color: #fff !important; line-height: 19px; }
@@ -69,10 +77,9 @@
 #game > .qtimers .qt.active { background: #2764aa; color: white; }
 #game > .picture-countdown {
   position: absolute; left: 50%; top: 94px; transform: translateX(-50%);
-  display: none; place-items: center; width: 34px; height: 34px; border-radius: 50%;
-  background: radial-gradient(circle, #224b83 0 55%, transparent 57%),
-    conic-gradient(#ffdb73 var(--remaining-angle, 360deg), #8fb0d7 0);
-  color: white; font: 800 14px/1 var(--round); font-variant-numeric: tabular-nums;
+  display: none; place-items: center; width: 33px; height: 24px; border-radius: 8px; margin-top: 5px;
+  background: #dceafa; border: 1px solid #8faed4;
+  color: #1b4177; font: 800 14px/1 var(--round); font-variant-numeric: tabular-nums;
 }
 #game:has(> .qtimers .qt.active) > .picture-countdown { display: grid; }
 #game > #cat { display: block; top: 101px; left: var(--snap-gutter); width: calc(50% - 40px); text-align: left; font-size: 11px; color: #183964; }

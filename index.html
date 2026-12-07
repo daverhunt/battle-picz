@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="categories.css?v=inline-wait-2" />
     <link rel="stylesheet" href="ui/inline-wait.css?v=1" />
   <link rel="stylesheet" href="playroom.css?v=inline-wait-1">
-    <link rel="stylesheet" href="ui/snap-burst.css?v=6">
+    <link rel="stylesheet" href="ui/snap-burst.css?v=7">
   </head>
   <body>
     <div id="game">
@@ -67,7 +67,20 @@
       <div class="header">
         <div class="hl"></div>
         <div class="hr"></div>
-        <div class="vs"></div>
+        <div class="vs" aria-label="Versus">
+          <svg id="versusTimer" viewBox="0 0 52 44" aria-hidden="true">
+            <defs>
+              <linearGradient id="burstGold" x2="0%" y2="100%">
+                <stop stop-color="#fff19a" />
+                <stop offset=".6" stop-color="#ffd347" />
+                <stop offset="1" stop-color="#ffaf25" />
+              </linearGradient>
+              <polygon id="burstShape" pathLength="100" points="26,2 32,10 42,6 41,15 50,19 42,25 46,35 35,33 28,42 22,34 9,38 12,29 2,24 11,18 7,9 19,12" />
+            </defs>
+            <use href="#burstShape" class="burst-track" />
+            <use href="#burstShape" class="burst-remaining" />
+          </svg>
+        </div>
         
         <div class="avatar meav"></div>
         <div class="avatar opav"></div>
@@ -120,7 +133,7 @@
     <script src="game-state.js"></script>
     <script src="image-preloader.js?v=connection-recovery-1"></script>
     <script src="ui/game-assets.js?v=screen-refactor-1"></script>
-    <script src="ui/game-engine.js?v=picture-progress-1"></script>
+    <script src="ui/game-engine.js?v=burst-timer-1"></script>
     <script src="ui/popups/coin-reward.js?v=screen-refactor-1"></script>
     <script src="ui/popups/pause-menu.js?v=screen-refactor-1"></script>
     <script src="ui/popups/power-up-shop.js?v=inline-wait-2"></script>
@@ -129,7 +142,7 @@
     <script src="ui/screens/category-screen.js?v=picture-progress-1"></script>
     <script src="ui/screens/round-results-screen.js?v=inline-wait-2"></script>
     <script src="ui/screens/practice-lobby.js"></script>
-    <script src="ui/game-bootstrap.js?v=picture-progress-1"></script>
+    <script src="ui/game-bootstrap.js?v=burst-timer-1"></script>
     <script src="preferences.js"></script>
     <script src="sounds.js"></script>
     <script src="rewards.js"></script>

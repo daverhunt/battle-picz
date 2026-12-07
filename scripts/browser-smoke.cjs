@@ -151,8 +151,12 @@ async function run() {
       assert.equal(await offline.locator('#matchLoading').evaluate(el=>el.parentElement.classList.contains('board')),true,'picture feedback stays inside the board');
       assert.equal(await offline.locator('#matchLoading .inline-load-spinner').isVisible(),true);
       const frozen=await offline.locator('#pictureSeconds').textContent();
+      const burstTimer=offline.locator('#versusTimer');
+      const remaining=()=>burstTimer.evaluate(el=>Number(el.style.getPropertyValue('--burst-remaining')));
+      const frozenOutline=await remaining();
       await offline.waitForTimeout(1200);
       assert.equal(await offline.locator('#pictureSeconds').textContent(),frozen,'timer stays paused during signal loss');
+      assert.equal(await remaining(),frozenOutline,'VS outline stays paused during signal loss');
       assert.equal(await offline.evaluate(()=>intro),true);
       blockPictures=false;
       await offline.waitForFunction(()=>document.querySelectorAll('#grid .tile').length===49);
@@ -174,6 +178,8 @@ async function run() {
       assert.deepEqual(await pictureMarkers.allTextContents(), ['1','2','3']);
       assert.equal(await pictureMarkers.first().getAttribute('aria-current'),'step');
       assert.ok(await offline.locator('.picture-countdown').isVisible());
+      await offline.waitForFunction(()=>Number(document.getElementById('versusTimer').style.getPropertyValue('--burst-remaining'))<100);
+      assert.ok(await burstTimer.locator('.burst-remaining').isVisible());
       assert.equal(await offline.locator('#myscore').textContent(),'0');
       assert.equal(await offline.locator('#reveals').textContent(),'7');
       await offline.locator('#grid .tile:not(.open)').first().click();

@@ -704,7 +704,7 @@
           ? "GAME RESTORED"
           : "";
         $("pictureSeconds").textContent = String(Math.ceil(ROUND_MS / 1000));
-        document.querySelector(".picture-countdown").style.setProperty("--remaining-angle", "360deg");
+        $("versusTimer").style.setProperty("--burst-remaining", "100");
         document.querySelectorAll(".qt").forEach((x, i) => {
           x.className = "qt";
           x.removeAttribute("aria-current");
