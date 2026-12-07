@@ -52,17 +52,53 @@ window.PicRivalsInitStartGame = function ({panel, backend, isBusy, setBusy, show
     } finally {setBusy(false);}
   };
 
-  panel.querySelector('.matches-code').onclick = async event => {
+  const codeButton = panel.querySelector('.matches-code');
+  const joinDialog = document.createElement('dialog');
+  joinDialog.className = 'snap-join-dialog';
+  joinDialog.setAttribute('aria-labelledby', 'join-code-title');
+  joinDialog.innerHTML = `
+    <h2 id="join-code-title">Enter code</h2>
+    <button class="snap-dialog-close" type="button" aria-label="Close enter code">×</button>
+    <form>
+      <label for="join-code-input">Challenge code</label>
+      <input id="join-code-input" name="code" required maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false">
+      <button data-join-submit type="submit">JOIN &amp; PLAY</button>
+      <p role="status" hidden></p>
+    </form>`;
+  panel.append(joinDialog);
+  const codeInput = joinDialog.querySelector('input');
+  const submit = joinDialog.querySelector('[data-join-submit]');
+  const joinStatus = joinDialog.querySelector('[role=status]');
+  codeButton.onclick = () => {
     if (isBusy()) return;
-    const code = window.prompt('Enter the six-character challenge code:');
-    if (code == null) return;
-    errorStatus.textContent='';
-    setBusy(true, 'Joining challenge…',event.currentTarget);
+    codeInput.value = '';
+    joinStatus.hidden = true;
+    startGameMenu.hidden = true;
+    joinDialog.showModal();
+    codeInput.focus();
+  };
+  joinDialog.querySelector('.snap-dialog-close').onclick = () => {
+    if (!isBusy()) joinDialog.close();
+  };
+  joinDialog.addEventListener('close', () => {
+    startGameMenu.hidden = false;
+    codeButton.focus({ preventScroll: true });
+  });
+  joinDialog.addEventListener('cancel', event => {
+    if (isBusy()) event.preventDefault();
+  });
+  joinDialog.querySelector('form').onsubmit = async event => {
+    event.preventDefault();
+    const code = codeInput.value.trim();
+    if (isBusy() || !code) return;
+    joinStatus.hidden = true;
+    setBusy(true, 'Joining challenge…', submit);
     try {
       const match = await backend.joinChallenge(code);
       location.assign(matchUrl({ id: match.id, match }));
     } catch (error) {
-      showStartError(error);
+      joinStatus.textContent = error?.message || 'Connection lost. Please try again.';
+      joinStatus.hidden = false;
     } finally { setBusy(false); }
   };
 };

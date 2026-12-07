@@ -1,0 +1,70 @@
+#game .snap-screen-brand {
+  position: absolute;
+  inset: 0 0 0 50%;
+  width: clamp(96px, 32%, 137px);
+  display: grid;
+  place-items: center;
+  transform: translateX(-50%);
+}
+#game .snap-screen-brand img { display: block; width: 100%; max-height: 40px; object-fit: contain; }
+#game :is(.settings-header,.snap-result-header) {
+  position: relative;
+  min-height: 64px;
+  background: var(--snap-header);
+  border-bottom: 2px solid #ffd05c;
+}
+#game .settings-header { display: flex; align-items: center; padding: 8px var(--snap-gutter); }
+#game .settings-back { background: var(--pale); color: #185384; border: 1px solid #e4f3ff; border-radius: 10px; }
+#game .settings-scroll { padding: 12px var(--snap-gutter) 20px; }
+#game .settings-title { font: 900 23px/1.2 var(--round); margin: 2px 0 10px; }
+#game .settings-section-title { font: 800 14px var(--round); text-transform: none; letter-spacing: 0; margin: 13px 0 6px; }
+#game .settings-card { border: 1px solid #bcd3ed; border-radius: 14px; box-shadow: none; padding-inline: 9px; }
+#game .settings-row { border-color: #c5d7ee; padding-inline: 5px; }
+#game .settings-row-icon { background: linear-gradient(#4a9aeb,#2058a4); color: white; border-radius: 50%; }
+#game .settings-link-status { color: #405a7c; }
+#game .settings-segment { background: #dceafb; }
+#game .settings-segment button.active { background: #2464aa; color: white; }
+
+#game .round-summary { padding: 0 var(--snap-gutter) 16px; }
+#game .snap-result-header { margin: 0 calc(-1 * var(--snap-gutter)) 14px; }
+#game .round-summary h2 { color: var(--ink); text-align: left; font: 900 23px/1.2 var(--round); }
+#game .round-summary h2::after { content: none; }
+#game .summary-players, #game .summary-totals { padding-inline: 8px; }
+#game .round-rows { border-color: #b9d0e9; border-radius: 14px; box-shadow: none; }
+#game .summary-row { border-color: #bdd2e9; }
+#game .summary-picture b { border-radius: 8px; }
+#game .round-summary .result-actions button { border-radius: 10px; }
+#game .welcome-card { padding-inline: var(--snap-gutter); }
+#game .welcome-screen :is(.welcome-name-form,.welcome-email-form) {
+  padding: 12px; background: #f1f7ff; border: 1px solid #bed4ee; border-radius: 13px;
+}
+#game .welcome-screen :is(.welcome-name-form,.welcome-email-form) input { border-color: #aac7e8; }
+
+#game #intro { border-radius: 12px; }
+#game #intro .intro-label { color: white; }
+#game #intro .intro-countdown { color: #ffdf72; text-shadow: 0 2px #173968; }
+#game :is(.category-shop,.settings-modal-card) { background: linear-gradient(#f4f8ff,#e0edfc); }
+#game .weekly-strip { background: linear-gradient(95deg,#c5ddfc,#c4e5df); color: var(--ink); box-shadow: none; }
+#game .matches-tabs button:not(.active) { background: #c9d9f2; color: #263f6a; }
+#game .matches-tabs button.active { background: linear-gradient(#3b91e6,#215ac1); color: #fff; }
+#game .match-card { border-color: #8ca7d185; }
+#game .category-chooser #chooserTitle {
+  margin: 4px 0 3px; padding: 0 4px; min-height: 0;
+  background: none; box-shadow: none; font: 900 23px/1.2 var(--round); text-align: left;
+}
+#game .category-chooser #chooserPlayer {
+  display: block; margin: 2px 4px 11px; color: #405a7c; text-align: left;
+}
+#game.match-booting .category-chooser #chooserPlayer { display: none; }
+#game .category-chooser .category-random .category-card-badge {
+  flex: 1; max-width: none; min-height: 35px; font-size: 14px;
+}
+#game .category-chooser .category-random strong { display: none; }
+#game .settings-profile { padding: 9px 5px; gap: 8px; }
+#game .settings-avatar { width: 38px; height: 38px; flex: none; }
+#game .settings-player-name { font: 900 16px var(--round); }
+#game .settings-stats>div { display: flex; justify-content: center; align-items: baseline; gap: 3px; padding: 7px 2px; }
+#game .settings-stats strong, #game .settings-stats span { font: 800 11px var(--round); color: #294973; text-transform: none; }
+#game .settings-card .settings-row { background: transparent; }
+#game .settings-card .settings-row strong { font: 800 14px var(--round); }
+#game .settings-google-signin { background: transparent; border-color: transparent; font: 800 13px var(--round); }

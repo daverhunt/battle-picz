@@ -72,6 +72,7 @@
         <span class="weekly-cup">🏆</span>
         <p class="weekly-kicker">WEEK COMPLETE</p>
         <h2 id="weekly-summary-title">Weekly tournament results</h2>
+        <button class="snap-dialog-close" type="button" aria-label="Close weekly results">×</button>
         <div class="weekly-result-grid">
           <div><strong data-weekly="wins">0</strong><span>Battles won</span></div>
           <div><strong data-weekly="losses">0</strong><span>Battles lost</span></div>
@@ -478,7 +479,9 @@
     if (!currentWeek) return;
     showWeeklySummary(currentWeek, true);
   };
-  panel.querySelector('.weekly-continue').onclick = async () => {
+  const continueWeek = panel.querySelector('.weekly-continue');
+  weeklySummary.querySelector('.snap-dialog-close').onclick = () => continueWeek.click();
+  continueWeek.onclick = async () => {
     const acknowledged = shownSummaryKey;
     weeklySummary.hidden = true;
     shownSummaryKey = '';

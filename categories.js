@@ -52,7 +52,7 @@
           const badge = document.createElement('span');
           badge.className = 'category-card-badge';
           badge.setAttribute('aria-hidden', 'true');
-          badge.textContent = '🎲 PLAY';
+          badge.textContent = '🎲 RANDOM CATEGORY';
           random.append(label, badge);
           random.onclick = () => {
             const values = new Uint32Array(1);

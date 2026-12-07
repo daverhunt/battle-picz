@@ -23,7 +23,7 @@ window.PicRivalsCreateAlertsPrompt = function ({backend, game}) {
     dialog.setAttribute('aria-labelledby', 'pic-alert-intro-title');
     dialog.innerHTML = `
       <section class="pic-alert-intro-card">
-        <span class="pic-alert-intro-icon" aria-hidden="true">🔔</span>
+        <button class="snap-dialog-close" type="button" aria-label="Close turn alerts">×</button>
         <h2 id="pic-alert-intro-title">Never miss your turn!</h2>
         <p>Enable alerts to get updates when a friend plays, when it's your turn and when a result is ready.</p>
         ${requiresInstall ? '<p class="pic-alert-install-note">On iPhone, first add Pic Rivals to your Home Screen using Safari’s Share menu, then open it from there to enable notifications.</p>' : ''}
@@ -33,6 +33,7 @@ window.PicRivalsCreateAlertsPrompt = function ({backend, game}) {
       </section>`;
     const done = () => { dialog.remove(); alertsPromptOpen = false; };
     dialog.querySelector('.pic-alert-intro-later').onclick = done;
+    dialog.querySelector('.snap-dialog-close').onclick = done;
     dialog.querySelector('.pic-alert-intro-allow').onclick = () => {
       if (requiresInstall) { done(); return; }
       const allow = dialog.querySelector('.pic-alert-intro-allow');

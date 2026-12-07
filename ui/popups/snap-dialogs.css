@@ -1,0 +1,99 @@
+#game {
+  --snap-dialog: linear-gradient(#f3f8ff,#e0ecfc);
+  --snap-divider: #bcd2ec;
+  --snap-secondary: linear-gradient(#ebf8ff,#b9ddf3);
+  --snap-shade: #172e5868;
+}
+#game :is(.start-game-menu,.weekly-summary,.settings-modal,.pic-alert-intro,.snap-invite-overlay) {
+  background: var(--snap-shade); padding: 14px; backdrop-filter: none;
+}
+#game .snap-invite-overlay { position: absolute; inset: 0; z-index: 9999; display: grid; place-items: center; }
+#game :is(.pause-dialog,.picrivals-coin-dialog,.snap-join-dialog)::backdrop { background: var(--snap-shade); backdrop-filter: none; }
+#game :is(.start-game-card,.weekly-summary-card,.pause-dialog,.picrivals-coin-dialog,.settings-modal-card,.pic-alert-intro-card,.snap-invite-card,.snap-join-dialog) {
+  box-sizing: border-box; width: min(340px, calc(100vw - 28px)); max-height: min(88dvh, 680px); overflow: auto;
+  position: relative; padding: 14px; border: 2px solid #fff; border-radius: 18px;
+  background: var(--snap-dialog); color: var(--ink); text-align: left;
+  box-shadow: 0 14px 30px #122a5040; font-family: var(--round);
+}
+#game :is(.pause-dialog,.picrivals-coin-dialog,.snap-join-dialog) { position: fixed; }
+#game :is(.start-game-card,.weekly-summary-card,.pause-dialog,.picrivals-coin-dialog,.pic-alert-intro-card,.snap-invite-card,.snap-join-dialog)>h2,
+#game .settings-modal-card>h3 {
+  margin: 0 0 9px; padding: 0 38px 10px 0; color: var(--ink); font: 900 20px/1.2 var(--round);
+  border-bottom: 1px solid var(--snap-divider); text-shadow: none;
+}
+#game :is(.snap-dialog-close,.start-game-close) {
+  position: absolute; top: 12px; right: 12px; width: 32px; min-height: 32px; padding: 0;
+  border: 1px solid #eaf7ff; border-radius: 9px; background: var(--snap-secondary);
+  color: #175384; box-shadow: 0 1px #9bc8e1; font: 900 17px/1 var(--round);
+}
+#game :is(.start-game-symbol,.pic-alert-intro-icon) { display: none; }
+#game :is(.start-game-card,.pic-alert-intro-card,.snap-invite-card,.picrivals-coin-dialog)>p { color: #405a7c; text-align: left; line-height: 1.4; }
+#game :is(.start-game-card,.snap-invite-card) button:not(.snap-dialog-close):not(.start-game-close),
+#game :is(.pic-alert-intro-allow,.pic-alert-intro-later,.coin-purchase-close,.settings-save-name),
+#game .settings-modal-actions button,
+#game .snap-join-dialog button:not(.snap-dialog-close),
+#game .pause-menu button, #game .pause-dialog [data-pause=back], #game .shop-item button {
+  min-height: 42px; border: 1px solid #eaf7ff; border-radius: 10px;
+  background: var(--snap-secondary); color: #175384; text-shadow: none;
+  box-shadow: inset 0 1px #fff9, 0 2px #94bdda; font: 800 14px var(--round);
+}
+#game :is(.pic-alert-intro-allow,.settings-save-name,.weekly-continue,[data-invite-share],[data-join-submit]),
+#game .pause-menu [data-pause=resume],
+#game :is(.snap-invite-card,.snap-join-dialog) button:is([data-invite-share],[data-join-submit]),
+#game .shop-item button {
+  background: var(--snap-gold); border-color: #ffdf78; color: #392204;
+  box-shadow: inset 0 1px #fff9, 0 2px #c67920;
+}
+#game .snap-invite-card button:not(.snap-dialog-close), #game .snap-join-dialog button[data-join-submit] { width: 100%; margin-top: 7px; }
+#game :is(.pic-alert-intro-later,[data-invite-later]) { box-shadow: none; background: transparent; border-color: transparent; }
+#game .start-game-card :is(.matches-new,.matches-random,.matches-code) {
+  display: grid; grid-template-columns: 32px minmax(0,1fr) auto; gap: 8px; align-items: center;
+  width: 100%; margin: 0; padding: 8px; background: transparent; color: var(--ink);
+  border: 0; border-bottom: 1px solid var(--snap-divider); border-radius: 0; box-shadow: none; text-align: left;
+}
+#game .start-game-card button small { color: #405a7c; }
+#game .start-game-card button>span:first-child,
+#game .coin-purchase-pack::before,
+#game .shop-item::before {
+  display: grid; place-items: center; width: 29px; height: 29px; content: '◉';
+  background: linear-gradient(#449cf0,#2157aa); color: white; border-radius: 50%; font-size: 15px;
+}
+#game :is(.coin-purchase-options,.shop-items,.weekly-details) { margin: 8px 0; border: 1px solid var(--snap-divider); border-radius: 13px; padding: 0 9px; background: #eef6ff70; }
+#game .coin-purchase-pack, #game .shop-item {
+  display: grid; grid-template-columns: 29px minmax(0,1fr) auto; align-items: center; gap: 7px;
+  width: 100%; padding: 8px 0; margin: 0; background: transparent; color: var(--ink);
+  border: 0; border-bottom: 1px solid var(--snap-divider); border-radius: 0; box-shadow: none;
+}
+#game .coin-purchase-pack:last-child, #game .shop-item:last-child { border-bottom: 0; }
+#game .coin-purchase-pack>span { color: #175384; font-size: 12px; }
+#game .shop-item-bomb::before { content: '💣'; }
+#game .shop-item-remove::before { content: '×'; }
+#game .shop-item-reveal::before { content: '💡'; }
+#game .shop-item p { margin: 0; font: 800 13px var(--round); }
+#game .shop-item small { display: block; color: #405a7c; font-size: 11px; }
+#game .shop-item button { min-height: 35px; width: auto; padding: 3px 9px; white-space: nowrap; font-size: 12px; }
+#game .pause-detail { color: #29466c; }
+#game .weekly-details>div { padding: 8px 0; border-bottom: 1px solid var(--snap-divider); }
+#game .weekly-details>div:last-child { border-bottom: 0; }
+#game .weekly-coins { border: 1px solid #e4b94d; background: linear-gradient(#fff4b6,#ffe18c); color: #603b13; border-radius: 12px; }
+#game .pic-alert-install-note { background: #dcebfc; border-color: #a9c6e6; }
+#game :is(.snap-join-dialog,.settings-modal-card) input {
+  box-sizing: border-box; width: 100%; padding: 10px; border: 1px solid #aac7e8; border-radius: 9px;
+  background: #fff; color: var(--ink); font: 16px var(--round);
+}
+#game .snap-join-dialog form { display: grid; gap: 8px; }
+#game .snap-join-dialog label { color: #405a7c; font: 800 13px var(--round); }
+#game .weekly-details dt { display: flex; align-items: center; gap: 7px; }
+#game .weekly-details .player-placeholder,
+#game .weekly-details dt:has(+ [data-weekly=matches])::before,
+#game .weekly-details dt:has(+ [data-weekly=rounds])::before {
+  display: inline-grid; place-items: center; flex: none; width: 25px; height: 25px;
+  border-radius: 50%; color: white; background: linear-gradient(#449cf0,#2157aa);
+}
+#game .weekly-details dt:has(+ [data-weekly=matches])::before { content: '✓'; }
+#game .weekly-details dt:has(+ [data-weekly=rounds])::before { content: '▦'; }
+#game .shop-balance {
+  display: table; margin: 8px 0; padding: 3px 8px; border: 1px solid #e2cf9d; border-radius: 14px;
+  background: #fff9e7; color: #66461a; font: 800 12px var(--round);
+}
+#game .pause-detail > [role=status] { color: #405a7c; font: 13px/1.4 Arial,sans-serif; }

@@ -9,9 +9,9 @@ window.PicRivalsInitBuyCoins = function ({backend, panel}) {
   const coinDialog = document.createElement('dialog');
   coinDialog.className = 'picrivals-coin-dialog';
   coinDialog.setAttribute('aria-label','Buy coins');
-  coinDialog.innerHTML = '<h2>Buy Coins</h2><p class="coin-purchase-intro">Top up your coins to unlock more power-ups.</p><div class="coin-purchase-options"></div><p class="coin-purchase-message" role="status"></p><button class="coin-purchase-close" type="button">Close</button>';
+  coinDialog.innerHTML = '<h2>Buy coins</h2><button class="snap-dialog-close" type="button" aria-label="Close buy coins">×</button><p class="coin-purchase-intro">Top up your coins to unlock more power-ups.</p><div class="coin-purchase-options"></div><p class="coin-purchase-message" role="status"></p><button class="coin-purchase-close" type="button">Close</button>';
   document.getElementById('game').append(coinDialog);
-  coinDialog.querySelector('.coin-purchase-close').onclick = () => coinDialog.close();
+  for (const close of coinDialog.querySelectorAll('.coin-purchase-close, .snap-dialog-close')) close.onclick = () => coinDialog.close();
   panel.querySelector('.matches-add-coins').onclick = async () => {
     const list = coinDialog.querySelector('.coin-purchase-options');
     const status = coinDialog.querySelector('.coin-purchase-message');
