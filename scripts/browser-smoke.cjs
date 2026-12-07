@@ -309,10 +309,13 @@ async function run() {
       const shareInvite = startPage.getByRole('button',{name:/^share invite$/i});
       assert.ok(await waitingButton.isDisabled());
       assert.ok(await shareInvite.isEnabled());
-      const waitingBox = await waitingButton.boundingBox();
+      const row = startPage.locator('.match-card').filter({has:waitingButton});
+      const rowBox = await row.boundingBox();
+      const scoreBox = await row.locator('.match-card-score').boundingBox();
       const inviteBox = await shareInvite.boundingBox();
-      assert.ok(inviteBox.y >= waitingBox.y + waitingBox.height);
-      assert.equal(inviteBox.x,waitingBox.x);
+      assert.ok(inviteBox.y >= scoreBox.y + scoreBox.height);
+      assert.ok(Math.abs(inviteBox.x + inviteBox.width/2 - scoreBox.x - scoreBox.width/2) < 1);
+      assert.ok(Math.abs(rowBox.y + rowBox.height/2 - scoreBox.y - scoreBox.height/2) < 1);
       await startPage.locator('[data-tab="your-turn"]').click();
       await startPage.evaluate(()=>{
         const original=window.battlePiczBackend.getMatchContext.bind(window.battlePiczBackend);
