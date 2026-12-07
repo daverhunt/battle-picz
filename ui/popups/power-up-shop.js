@@ -35,13 +35,21 @@
           balance.className = "shop-balance";
           balance.textContent = `${profile.coins} coins` + (lobbyShopOpen ? "" : " · game paused");
           detail.append(balance);
+          const items = document.createElement("div");
+          items.className = "shop-items";
+          detail.append(items);
           for (const [type, [name, price]] of Object.entries(shopItems)) {
             const row = document.createElement("div");
-            row.className = "shop-item" + (selected === type ? " selected" : "");
+            row.className = "shop-item shop-item-" + type + (selected === type ? " selected" : "");
             const label = document.createElement("p");
-            label.textContent = `${name} · ${powerUps[type]} left`;
+            const title = document.createElement("strong");
+            title.textContent = name;
+            const quantity = document.createElement("small");
+            quantity.textContent = `${powerUps[type]} left`;
+            label.append(title, quantity);
             const buy = document.createElement("button");
-            buy.textContent = `Buy 1 · ${price} coins`;
+            buy.textContent = `Buy · ${price}`;
+            buy.setAttribute("aria-label", `Buy one ${name} for ${price} coins`);
             buy.disabled = Number(profile.coins) < price;
             buy.onclick = async () => {
               if (shopBusy) return;
@@ -57,7 +65,7 @@
               } finally { finishPurchase(); shopBusy = false; }
             };
             row.append(label, buy);
-            detail.append(row);
+            items.append(row);
           }
           const status = document.createElement("p");
           status.setAttribute("role", "status");

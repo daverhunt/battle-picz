@@ -29,14 +29,16 @@ window.PicRivalsInitInviteFriend = function ({backend, game}) {
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-label', 'Invite your friend');
-    Object.assign(overlay.style, {position:'absolute',inset:'0',zIndex:'9999',display:'grid',
-      placeItems:'center',background:'rgba(4,12,44,.84)',padding:'22px'});
-    overlay.innerHTML = '<div style="width:100%;max-width:340px;border:2px solid #ff9b26;border-radius:20px;background:#103a83;color:white;padding:26px 20px;text-align:center;box-shadow:0 18px 60px #0008">' +
-      '<div style="font-size:44px">🏆</div><h2 style="margin:10px 0">Round 1 complete!</h2>' +
-      '<p style="line-height:1.5">Now challenge a friend to beat your score.</p>' +
-      '<button data-invite-share style="width:100%;padding:15px;border:0;border-radius:12px;background:#ff9419;color:#192047;font-weight:900;font-size:17px">SHARE CHALLENGE</button>' +
-      '<button data-invite-copy style="width:100%;margin-top:10px;padding:12px;border:1px solid #a4cfff;border-radius:12px;background:transparent;color:white;font-weight:700">COPY LINK</button>' +
-      '<button data-invite-later style="margin-top:14px;padding:9px;border:0;background:transparent;color:#c9dcff">NOT NOW</button></div>';
+    overlay.className = 'snap-invite-overlay';
+    overlay.innerHTML = `
+      <section class="snap-invite-card">
+        <h2>Round 1 complete!</h2>
+        <button data-invite-close class="snap-dialog-close" type="button" aria-label="Close invite">×</button>
+        <p>Now challenge a friend to beat your score.</p>
+        <button data-invite-share type="button">Share challenge</button>
+        <button data-invite-copy type="button">Copy link</button>
+        <button data-invite-later type="button">Not now</button>
+      </section>`;
     const dismiss = () => {overlay.remove(); onClose?.();};
     overlay.querySelector('[data-invite-share]').onclick = () => shareChallenge(backend.buildShareUrl(code));
     overlay.querySelector('[data-invite-copy]').onclick = async () => {
@@ -45,6 +47,7 @@ window.PicRivalsInitInviteFriend = function ({backend, game}) {
       catch {window.prompt('Copy invite link:',url);}
     };
     overlay.querySelector('[data-invite-later]').onclick = dismiss;
+    overlay.querySelector('[data-invite-close]').onclick = dismiss;
     game.appendChild(overlay);
     return true;
   };

@@ -2,7 +2,7 @@
       const pauseDialog = document.createElement("dialog");
       pauseDialog.className = "pause-dialog";
       pauseDialog.setAttribute("aria-labelledby", "pauseTitle");
-      pauseDialog.innerHTML = `<h2 id="pauseTitle">Paused</h2><div class="pause-menu"><button data-pause="resume">Resume</button><button data-pause="lobby">Lobby</button><button data-pause="shop">Shop</button><button data-pause="help">How to Play</button><button data-pause="sound" role="switch" aria-checked="true">Sound: On</button></div><div class="pause-detail" hidden></div><button data-pause="back" hidden>Back</button>`;
+      pauseDialog.innerHTML = `<h2 id="pauseTitle">Paused</h2><button type="button" class="snap-dialog-close" data-pause="dismiss" aria-label="Close pause menu">×</button><div class="pause-menu"><button data-pause="resume">Resume</button><button data-pause="lobby">Lobby</button><button data-pause="shop">Shop</button><button data-pause="help">How to Play</button><button data-pause="sound" role="switch" aria-checked="true">Sound: On</button></div><div class="pause-detail" hidden></div><button data-pause="back" hidden>Back</button>`;
       document.getElementById("game").append(pauseDialog);
       function resumePausedGame() {
         if (shopBusy) return;
@@ -49,7 +49,7 @@
         }
         if (shopBusy) return;
         const action = event.target.closest("[data-pause]")?.dataset.pause;
-        if (action === "resume") resumePausedGame();
+        if (action === "resume" || action === "dismiss") resumePausedGame();
         else if (action === "lobby") { saveProgress(); returnToLobby(); }
         else if (action === "back") { if (lobbyShopOpen) resumePausedGame(); else showPauseMenu(); }
         else if (action === "sound") {

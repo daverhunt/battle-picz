@@ -15,9 +15,10 @@
   screen.innerHTML = `
     <header class="settings-header">
       <button class="settings-back" type="button" aria-label="Back to matches">‹</button>
-      <h2>Settings</h2><span></span>
+      <span class="snap-screen-brand"><img src="/assets/images/pic-rivals-wordmark-final.webp" alt="Pic Rivals"></span>
     </header>
     <div class="settings-scroll">
+      <h2 class="settings-title">Settings</h2>
       <h3 class="settings-section-title">Profile</h3>
       <section class="settings-card">
         <div class="settings-profile">

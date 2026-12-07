@@ -208,6 +208,14 @@ async function run() {
         overlay:getComputedStyle(el,'::after').content
       }));
       assert.deepEqual(markerStyle,{underline:'rgb(201, 74, 85)',overlay:'none'});
+      for (const index of [2,3]) {
+        await offline.waitForFunction(()=>intro===false);
+        await offline.getByRole('button',{name:'Pass picture'}).click();
+        if (index===2) await offline.locator('.qtimers .qt[aria-current=step]').filter({hasText:'3'}).waitFor();
+      }
+      const results=offline.locator('#roundSummary.show');
+      await results.locator('.snap-result-header img').waitFor({state:'visible'});
+      assert.equal(await results.locator('.summary-row').count(),3);
       assert.deepEqual(gameplayErrors,[],'real offline gameplay should not throw');
       console.log('Gameplay smoke passed at '+width+'px');
       // Use the actual approved Tools bank and real game handler. Only ownership
@@ -277,6 +285,7 @@ async function run() {
                 profile:{coins:503},current:{end:Date.now()+60000,wins:2,losses:1,draws:0,matchesPlayed:3,opponentsPlayed:2,roundsPlayed:4,coins:20},previous:null
               }),
               finalizeWeeklyTournaments:async()=>{},
+              getProfile:async()=>({coins:503,display_name:'Test',power_bomb:2,power_remove:10,power_reveal:5}),
               createChallenge:async()=>{await new Promise(r=>setTimeout(r,1100));return {match_id:'test-match',invite_code:'ABCDEF',share_url:location.origin+'/?challenge=ABCDEF'};},
               getMatch:async()=>({id:'test-match',seed:'test-seed',status:'waiting'}),
               getMatchContext:async()=>{
@@ -300,7 +309,37 @@ async function run() {
       assert.deepEqual(await summary.locator('.weekly-result-grid strong').allTextContents(),['2','1','0']);
       assert.equal(await summary.locator('dt .player-placeholder').count(),1);
       await summary.locator('.weekly-continue').click();
+      await startPage.locator('.matches-settings').click();
+      const settings=startPage.locator('.settings-screen');
+      await settings.locator('.settings-title').waitFor({state:'visible'});
+      assert.equal(await settings.locator('.snap-screen-brand img').getAttribute('alt'),'Pic Rivals');
+      await settings.locator('.settings-edit-name').click();
+      await settings.locator('.settings-modal:not([hidden]) input').waitFor({state:'visible'});
+      await settings.locator('.settings-cancel-name').click();
+      await settings.locator('.settings-back').click();
+      await startPage.locator('.matches-add-coins').click();
+      const buyCoins=startPage.locator('.picrivals-coin-dialog[open]');
+      await buyCoins.waitFor({state:'visible'});
+      assert.equal(await buyCoins.locator('.coin-purchase-pack').count(),3);
+      await buyCoins.getByRole('button',{name:'Close buy coins'}).click();
+      await startPage.locator('.matches-shop').click();
+      const shop=startPage.locator('.pause-dialog[open]');
+      await shop.locator('.shop-items .shop-item').first().waitFor({state:'visible'});
+      assert.equal(await shop.locator('.shop-items .shop-item').count(),3);
+      await shop.getByRole('button',{name:'Close pause menu'}).click();
+      await startPage.evaluate(()=>{
+        window.showPicRivalsInvitePopup({match:{id:'invite-fixture',mode:'challenge',status:'waiting',invite_code:'ABCDEF'},currentRound:1});
+      });
+      const invite=startPage.locator('.snap-invite-card');
+      await invite.getByRole('heading',{name:'Round 1 complete!'}).waitFor({state:'visible'});
+      await invite.getByRole('button',{name:'Close invite'}).click();
       await startPage.locator('.matches-start').click();
+      await startPage.locator('.matches-code').click();
+      const codeDialog=startPage.locator('.snap-join-dialog[open]');
+      await codeDialog.getByLabel('Challenge code').fill('ABCDEF');
+      await codeDialog.getByRole('button',{name:'Close enter code'}).click();
+      assert.equal(await codeDialog.count(),0);
+      await startPage.locator('.start-game-menu').waitFor({state:'visible'});
       await startPage.locator('.matches-new').click();
       assert.equal(await startPage.locator('.matches-new').getAttribute('data-pending'),'true');
       assert.equal(await startPage.locator('.matches-new').getAttribute('data-waiting'),null);
