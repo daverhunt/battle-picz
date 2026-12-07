@@ -2,7 +2,8 @@
       let qs = [];
       const SEARCH_PARAMS = new URLSearchParams(location.search),
         MATCH_ID = SEARCH_PARAMS.get("matchId"),
-        ROUND_MS = 120000, // Temporary playtest limit: two minutes per picture.
+        // Live matches share their timer and score validation with production.
+        ROUND_MS = MATCH_ID ? 120000 : 30000,
         ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
         MATCH_SEED =
           SEARCH_PARAMS.get("match") ||

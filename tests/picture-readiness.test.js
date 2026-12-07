@@ -9,7 +9,7 @@ test('next round restores the board and keeps inputs/timer paused until the pict
   const node={classList:{remove:()=>{}},style:{setProperty(){}},textContent:''};
   const context={window:{picRivalsRevealMatchScreen(){}},clearTimeout(){},powerHintTimer:null,renderRevealAllowance(){},pictureLoadVersion:0, pictureLoadController:null, picturePendingElapsed:null, AbortController, intro:false, performance:{now:()=>10000},
     document:{querySelector:()=>({style:{setProperty(){}},classList:{remove:(...v)=>removed.push(...v)}}),querySelectorAll:()=>[]},
-    $:()=>node, ROUND_MS:120000, makePool:()=>[], q:()=>({cat:'FOOD'}), difficulty:{label:'Easy'},qi:0,roundResults:[],
+    $:()=>node, ROUND_MS:30000, makePool:()=>[], q:()=>({cat:'FOOD'}), difficulty:{label:'Easy'},qi:0,roundResults:[],
     positionPicture:()=>loaded,grid:()=>{},letters:()=>{},ans:()=>{},saveProgress:()=>{},
     runIntro:()=>{introRuns++},requestAnimationFrame:fn=>fn()};
   vm.createContext(context);

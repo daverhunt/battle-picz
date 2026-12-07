@@ -151,6 +151,7 @@ async function run() {
       assert.equal(await offline.locator('#matchLoading').evaluate(el=>el.parentElement.classList.contains('board')),true,'picture feedback stays inside the board');
       assert.equal(await offline.locator('#matchLoading .inline-load-spinner').isVisible(),true);
       const frozen=await offline.locator('#pictureSeconds').textContent();
+      assert.equal(frozen,'30','a practice picture starts with 30 seconds');
       const burstTimer=offline.locator('#versusTimer');
       const remaining=()=>burstTimer.evaluate(el=>Number(el.style.getPropertyValue('--burst-remaining')));
       const frozenOutline=await remaining();

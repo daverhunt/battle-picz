@@ -261,7 +261,7 @@
 
   if (practice?.showLobby) {
     matches = practice.fixtures();
-    currentWeek = { end: Date.now() + 115200000, wins: 2, losses: 1, draws: 0 };
+    currentWeek = { ...window.BattlePiczBackend.utcWeekWindow(), wins: 2, losses: 1, draws: 0 };
     balanceLabel.querySelector('.matches-coins-value').textContent = '503 COINS';
     panel.classList.add('show', 'practice-lobby');
     trigger.hidden = true;
