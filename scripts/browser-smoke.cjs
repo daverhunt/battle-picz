@@ -305,8 +305,8 @@ async function run() {
       await startPage.locator('.match-card-age').filter({hasText:/^2h ago$/}).waitFor();
       assert.equal(await startPage.locator('.match-card-avatar .player-initials').textContent(), 'GH');
       await startPage.locator('[data-tab="waiting"]').click();
-      const waitingButton = startPage.getByRole('button',{name:'Waiting',exact:true});
-      const shareInvite = startPage.getByRole('button',{name:'Share Invite',exact:true});
+      const waitingButton = startPage.getByRole('button',{name:/^waiting$/i});
+      const shareInvite = startPage.getByRole('button',{name:/^share invite$/i});
       assert.ok(await waitingButton.isDisabled());
       assert.ok(await shareInvite.isEnabled());
       const waitingBox = await waitingButton.boundingBox();
