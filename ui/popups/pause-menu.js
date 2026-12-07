@@ -50,7 +50,7 @@
         if (shopBusy) return;
         const action = event.target.closest("[data-pause]")?.dataset.pause;
         if (action === "resume" || action === "dismiss") resumePausedGame();
-        else if (action === "lobby") { saveProgress(); returnToLobby(); }
+        else if (action === "lobby") { saveProgress(); window.PicRivalsInlineWait.navigate(event.target.closest("[data-pause]"), returnToLobby); }
         else if (action === "back") { if (lobbyShopOpen) resumePausedGame(); else showPauseMenu(); }
         else if (action === "sound") {
           const prefs = window.battlePiczPreferences;
@@ -58,7 +58,7 @@
           window.dispatchEvent(new CustomEvent("battle-picz:settings-changed"));
           showPauseMenu();
         }
-        else if (action === "shop") showPowerUpShop();
+        else if (action === "shop") void openPausedShop(event.target.closest("[data-pause]"));
         else if (action === "help") {
           pauseDialog.querySelector(".pause-menu").hidden = true;
           const detail = pauseDialog.querySelector(".pause-detail");

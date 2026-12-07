@@ -151,18 +151,17 @@
     }
   }
 
-  async function openSettings() {
-    screen.hidden = false;
+  async function openSettings(button) {
+    if (button?.dataset.pending) return;
     renderPreferences();
     const status = screen.querySelector('.settings-account-status');
-    status.classList.add('inline-wait-status');
-    const finish = window.PicRivalsInlineWait.begin(status,{status:true,show:()=>{status.textContent='Loading account…';}});
+    const finish = window.PicRivalsInlineWait.begin(button);
     try {
       profile = await backend.getProfile();
       renderProfile();
     } catch (error) {
       status.textContent = error?.message || 'Could not load profile';
-    } finally { finish(); }
+    } finally { finish(); screen.hidden = false; }
   }
 
   const logoutButton = screen.querySelector('.settings-logout');
@@ -197,7 +196,7 @@
     } finally { finish(); }
   };
 
-  settingsButton.onclick = openSettings;
+  settingsButton.onclick = event => openSettings(event.currentTarget);
   screen.querySelector('.settings-back').onclick = () => { screen.hidden = true; };
   soundSwitch.onclick = () => {
     prefs.soundEnabled = !prefs.soundEnabled;
@@ -212,15 +211,18 @@
   });
   window.addEventListener('battle-picz:push-changed', renderPreferences);
   notificationsSwitch.onclick = async () => {
+    if (notificationsSwitch.dataset.pending) return;
     try {
-      if (window.BattlePiczPush.enabled) await window.BattlePiczPush.disable();
-      else await window.BattlePiczPush.enable();
+      await window.PicRivalsInlineWait.run(notificationsSwitch, () => window.BattlePiczPush.enabled
+        ? window.BattlePiczPush.disable() : window.BattlePiczPush.enable());
       renderPreferences();
     } catch (error) { screen.querySelector('.settings-notification-copy').textContent = error.message; }
   };
-  screen.querySelector('.settings-test-push').onclick = async () => {
+  screen.querySelector('.settings-test-push').onclick = async event => {
+    const button = event.currentTarget;
+    if (button.dataset.pending) return;
     try {
-      await window.BattlePiczPush.test();
+      await window.PicRivalsInlineWait.run(button, () => window.BattlePiczPush.test());
       screen.querySelector('.settings-notification-copy').textContent = 'Test queued. Allow up to a minute for delivery.';
     } catch (error) { screen.querySelector('.settings-notification-copy').textContent = error.message; }
   };
@@ -235,9 +237,11 @@
   screen.querySelector('.settings-cancel-email').onclick = () => { emailModal.hidden = true; };
   modal.querySelector('form').onsubmit = async event => {
     event.preventDefault();
-    modalStatus.textContent = 'Saving…';
+    const button = event.currentTarget.querySelector('[type=submit]');
+    if (button.dataset.pending) return;
+    modalStatus.textContent = '';
     try {
-      const updated = await backend.updateDisplayName(nameInput.value);
+      const updated = await window.PicRivalsInlineWait.run(button, () => backend.updateDisplayName(nameInput.value));
       profile = { ...profile, ...updated };
       renderProfile();
       modal.hidden = true;
@@ -286,9 +290,11 @@
 
   emailModal.querySelector('form').onsubmit = async event => {
     event.preventDefault();
-    emailStatus.textContent = 'Sending verification email…';
+    const button = event.currentTarget.querySelector('[type=submit]');
+    if (button.dataset.pending || emailInput.disabled) return;
+    emailStatus.textContent = '';
     try {
-      await backend.linkEmailIdentity(emailInput.value);
+      await window.PicRivalsInlineWait.run(button, () => backend.linkEmailIdentity(emailInput.value));
       emailStatus.textContent = 'Email sent. Open the link on this device to finish securing your player.';
       emailInput.disabled = true;
     } catch (error) {

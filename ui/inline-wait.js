@@ -41,5 +41,32 @@
     root.addEventListener('pageshow',cleanup);
     try { action(); } catch(error) { cleanup(); throw error; }
   }
-  root.PicRivalsInlineWait = Object.freeze({DELAY_MS,begin,run,navigate});
+  function block(container, message) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'pic-network-dialog';
+    dialog.setAttribute('aria-label', 'Saving round');
+    dialog.innerHTML = '<span class="inline-load-spinner" aria-hidden="true"></span><p role="status"></p>';
+    const status = dialog.querySelector('p');
+    const setMessage = (value) => { status.textContent = value; };
+    setMessage(message);
+    dialog.addEventListener('cancel', event => event.preventDefault());
+    container.append(dialog);
+    dialog.showModal();
+    return {
+      setMessage,
+      close() { dialog.close(); dialog.remove(); },
+      showError(message, returnToLobby) {
+        dialog.setAttribute('aria-label', 'Round save failed');
+        dialog.querySelector('.inline-load-spinner').remove();
+        setMessage(message);
+        const back = document.createElement('button');
+        back.type = 'button';
+        back.textContent = 'Back to lobby';
+        back.onclick = returnToLobby;
+        dialog.append(back);
+        back.focus();
+      }
+    };
+  }
+  root.PicRivalsInlineWait = Object.freeze({DELAY_MS,begin,run,navigate,block});
 })(window);

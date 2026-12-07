@@ -291,7 +291,7 @@ async function run() {
               getMatch:async()=>({id:'test-match',seed:'test-seed',status:'waiting'}),
               getMatchContext:async()=>{
                 await new Promise(r=>setTimeout(r,1300));
-                return {match:{id:'test-match',status:'waiting'},me:{user_id:'test-player',profiles:{display_name:'Test',power_bomb:5,power_remove:5,power_reveal:5}},opponent:null,roundResults:[],currentRound:1,canChoose:true,canPlay:false,roundConfig:null};
+                return {match:{id:'test-match',seed:'test-seed',status:'waiting'},me:{user_id:'test-player',profiles:{display_name:'Test',power_bomb:5,power_remove:5,power_reveal:5}},opponent:null,roundResults:[],currentRound:1,canChoose:true,canPlay:false,roundConfig:null};
               },
               rpc:async name=>name==='list_categories'?{coins:503,categories:[{id:'FOOD',name:'Food',price:0,owned:true,pictureCount:100}]}:null
             });
@@ -314,6 +314,19 @@ async function run() {
       assert.ok(inviteBox.y >= waitingBox.y + waitingBox.height);
       assert.equal(inviteBox.x,waitingBox.x);
       await startPage.locator('[data-tab="your-turn"]').click();
+      await startPage.evaluate(()=>{
+        const original=window.battlePiczBackend.getMatchContext.bind(window.battlePiczBackend);
+        window.battlePiczBackend.getMatchContext=async id=>{
+          if (id==='score-fixture') throw new TypeError('Connection dropped while opening battle');
+          return original(id);
+        };
+        window.__lobbyDocument=true;
+      });
+      const playMatch=startPage.locator('.match-card-primary[data-action="play"]');
+      await playMatch.click();
+      await startPage.locator('.matches-state.error').filter({hasText:'Connection dropped'}).waitFor();
+      assert.equal(await playMatch.getAttribute('data-pending'),null);
+      assert.equal(new URL(startPage.url()).searchParams.has('matchId'),false);
       await startPage.locator('.matches-test-week').evaluate(button => button.click());
       const summary = startPage.locator('.weekly-summary');
       assert.equal(await summary.locator('[data-weekly="wins"]').textContent(),'0');
@@ -365,17 +378,21 @@ async function run() {
       await codeDialog.getByRole('button',{name:'Close enter code'}).click();
       assert.equal(await codeDialog.count(),0);
       await startPage.locator('.start-game-menu').waitFor({state:'visible'});
-      await startPage.locator('.matches-new').click();
+      const startOption=startPage.locator('.matches-new');
+      const optionHeight=(await startOption.boundingBox()).height;
+      await startOption.click();
       assert.equal(await startPage.locator('.matches-new').getAttribute('data-pending'),'true');
       assert.equal(await startPage.locator('.matches-new').getAttribute('data-waiting'),null);
       await startPage.waitForFunction(()=>document.querySelector('.matches-new')?.dataset.waiting==='true');
       assert.equal(await startPage.locator('.start-game-menu').isVisible(),true);
+      assert.equal((await startOption.boundingBox()).height,optionHeight,'a spinner must not resize the button');
+      assert.equal(new URL(startPage.url()).searchParams.has('matchId'),false);
       await startPage.waitForURL(/matchId=test-match/);
-      await startPage.locator('#matchBootStatus').waitFor({state:'visible'});
-      assert.equal(await startPage.locator('#matchLoading').isVisible(),false,'slow category entry must not display picture overlay');
       await startPage.locator('#categoryOptions [data-category="FOOD"]').waitFor({state:'visible'});
-      assert.equal(await startPage.evaluate(()=>window.__overlayFlashed),false,'Start Game to categories must never flash the full-screen overlay');
-      assert.equal(await startPage.locator('#matchBootStatus').isVisible(),false);
+      assert.equal(await startPage.evaluate(()=>window.__overlayFlashed),false,'Start Game to categories must never flash the picture spinner');
+      assert.equal(await startPage.locator('#matchBootStatus').count(),0);
+      assert.equal(await startPage.evaluate(()=>window.__lobbyDocument),true);
+      assert.equal(await startPage.locator('.start-game-menu').isVisible(),false);
       assert.equal(await startPage.locator('#categoryTopCoins').textContent(),'503 COINS');
       await startPage.evaluate(()=>{
         window.__roundAttempts=0;
@@ -394,6 +411,40 @@ async function run() {
       assert.equal(await startPage.locator('#matchLoading').isVisible(),false);
       await startPage.waitForFunction(()=>window.__roundAttempts>=2);
       assert.equal(await selected.getAttribute('data-pending'),'true');
+      await startPage.evaluate(()=>{
+        window.battlePiczBackend.setRoundConfig=async()=>({category:'FOOD',difficulty:'easy'});
+        const originalContext=window.battlePiczBackend.getMatchContext.bind(window.battlePiczBackend);
+        window.__submitCalls=0;
+        window.__savedTurnReads=0;
+        window.battlePiczBackend.submitTurn=async()=>{
+          window.__submitCalls++;
+          throw new TypeError('The server response was lost');
+        };
+        window.battlePiczBackend.getMatchContext=async id=>{
+          window.__savedTurnReads++;
+          if (window.__savedTurnReads===1) throw new TypeError('Offline while checking the save');
+          const context=await originalContext(id);
+          context.match.mode='challenge';
+          context.turns=[{user_id:'test-player',round_no:1,score:0}];
+          context.me.player_no=1;
+          context.ownTurn=context.turns[0];
+          return context;
+        };
+      });
+      await startPage.waitForFunction(()=>document.querySelectorAll('#grid .tile').length===49 && intro===false);
+      for (let picture=0;picture<3;picture++) {
+        await startPage.getByRole('button',{name:'Pass picture'}).click();
+        if (picture<2) await startPage.waitForFunction(index=>qi===index && intro===false,picture+1);
+      }
+      const saveDialog=startPage.getByRole('dialog',{name:'Saving round'});
+      await saveDialog.waitFor();
+      assert.ok(await saveDialog.getByText('Reconnecting…').isVisible());
+      assert.equal(await startPage.evaluate(()=>document.querySelector('.pic-network-dialog')?.matches(':modal')),true);
+      await startPage.keyboard.press('Escape');
+      assert.ok(await saveDialog.isVisible());
+      await startPage.locator('.snap-invite-card').waitFor();
+      assert.equal(await saveDialog.count(),0);
+      assert.equal(await startPage.evaluate(()=>window.__submitCalls),1,'confirm a saved turn without submitting it again');
       assert.deepEqual(startErrors,[],'mock multiplayer start must not throw');
       await startPage.close();
       await context.close();

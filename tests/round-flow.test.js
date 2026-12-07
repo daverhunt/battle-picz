@@ -143,7 +143,7 @@ test("gates first launch behind guest onboarding with honest provider states", (
 test('links guest accounts from settings without replacing the player', () => {
   const settings = fs.readFileSync(path.join(__dirname, '..', 'settings-ui.js'), 'utf8');
   const config = fs.readFileSync(path.join(__dirname, '..', 'supabase-config.js'), 'utf8');
-  assert.match(settings, /await backend\.linkEmailIdentity\(emailInput\.value\)/);
+  assert.match(settings, /InlineWait\.run\(button, \(\) => backend\.linkEmailIdentity\(emailInput\.value\)\)/);
   assert.match(settings, /await backend\.beginOAuth\('google', \{ link: true \}\)/);
   assert.match(settings, /battle-picz:auth-linked/);
   assert.match(settings, /user\.email_confirmed_at/);

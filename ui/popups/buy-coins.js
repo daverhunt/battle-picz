@@ -12,15 +12,17 @@ window.PicRivalsInitBuyCoins = function ({backend, panel}) {
   coinDialog.innerHTML = '<h2>Buy coins</h2><button class="snap-dialog-close" type="button" aria-label="Close buy coins">×</button><p class="coin-purchase-intro">Top up your coins to unlock more power-ups.</p><div class="coin-purchase-options"></div><p class="coin-purchase-message" role="status"></p><button class="coin-purchase-close" type="button">Close</button>';
   document.getElementById('game').append(coinDialog);
   for (const close of coinDialog.querySelectorAll('.coin-purchase-close, .snap-dialog-close')) close.onclick = () => coinDialog.close();
-  panel.querySelector('.matches-add-coins').onclick = async () => {
+  panel.querySelector('.matches-add-coins').onclick = async event => {
+    const opener = event.currentTarget;
+    if (opener.dataset.pending) return;
     const list = coinDialog.querySelector('.coin-purchase-options');
     const status = coinDialog.querySelector('.coin-purchase-message');
     const bridge = window.PicRivalsNativeIAP;
     const available = Boolean(bridge && typeof bridge.purchase === 'function' && typeof bridge.getProducts === 'function');
     list.replaceChildren();
     status.textContent = available ? '' : 'Coin purchases will be available in the iOS and Android apps. No payments are being taken here.';
-    coinDialog.showModal();
     if (!available) {
+      coinDialog.showModal();
       for (const pack of coinPacks) {
         const row = document.createElement('div');
         row.className = 'coin-purchase-pack';
@@ -32,11 +34,10 @@ window.PicRivalsInitBuyCoins = function ({backend, panel}) {
       }
       return;
     }
-    status.classList.add('inline-wait-status');
-    const finish = window.PicRivalsInlineWait.begin(status,{status:true,show:()=>{status.textContent='Checking store prices…';}});
+    const finish = window.PicRivalsInlineWait.begin(opener);
     try {
       const products = await bridge.getProducts(coinPacks.map(pack => pack.id));
-      if (!coinDialog.open) return;
+      coinDialog.showModal();
       const byId = new Map((Array.isArray(products) ? products : []).map(item=>[item.id,item]));
       let listed = 0;
       for (const pack of coinPacks) {
@@ -49,6 +50,7 @@ window.PicRivalsInitBuyCoins = function ({backend, panel}) {
         button.onclick = async () => {
           list.querySelectorAll('button').forEach(x=>x.disabled=true);
           status.textContent = 'Complete your purchase in the store…';
+          const finishPurchase = window.PicRivalsInlineWait.begin(button);
           try {
             // Bridge must complete receipt validation and server-side crediting.
             // This web UI never grants currency from a client purchase response.
@@ -59,6 +61,7 @@ window.PicRivalsInitBuyCoins = function ({backend, panel}) {
           } catch(error) {
             status.textContent = 'Purchase was cancelled or could not be verified. No coins were granted by this screen.';
           } finally {
+            finishPurchase();
             list.querySelectorAll('button').forEach(x=>x.disabled=false);
           }
         };
@@ -67,6 +70,7 @@ window.PicRivalsInitBuyCoins = function ({backend, panel}) {
       status.textContent = listed ? 'Prices are supplied by your app store.' : 'Coin packs are not yet configured in your app store.';
     } catch(error) {
       status.textContent = 'Unable to load purchases. Please try again later.';
+      if (!coinDialog.open) coinDialog.showModal();
     } finally { finish(); }
   };
 };

@@ -10,3 +10,41 @@ button[data-waiting="true"]:not(.category-card)::after{margin-inline-start:7px}
 .inline-wait-status[data-waiting="true"]::before{margin-inline-end:7px}
 @keyframes picInlineSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){button[data-waiting="true"]:not(.category-card)::after,.inline-wait-status[data-waiting="true"]::before,.inline-load-spinner,#game .category-card[data-waiting="true"] .category-card-badge::after{animation-duration:2s}}
+
+.pic-network-dialog {
+ color: #102650;
+ background: #f0f7ff;
+ border: 1px solid #bdd7ef;
+ border-radius: 14px;
+ box-shadow: 0 8px 24px #10265040;
+ padding: 18px 24px;
+ max-width: min(80vw, 320px);
+ text-align: center;
+ font: 700 14px/1.4 Arial, sans-serif;
+}
+.pic-network-dialog::backdrop { background: #10265059; }
+.pic-network-dialog .inline-load-spinner { width: 24px; height: 24px; }
+.pic-network-dialog p { margin: 8px 0 0; }
+.pic-network-dialog button { margin-top: 12px; }
+
+#game :is(.pic-header-button,.snap-dialog-close)[data-waiting="true"] {
+ position: relative;
+ color: transparent;
+}
+#game .snap-dialog-close[data-waiting="true"] { position: absolute; }
+#game :is(.pic-header-button,.snap-dialog-close)[data-waiting="true"] svg { visibility: hidden; }
+#game :is(.pic-header-button,.snap-dialog-close)[data-waiting="true"]::after {
+ position: absolute;
+ inset: 0;
+ margin: auto;
+ color: #1876b6;
+}
+
+#game .start-game-options button { position: relative; grid-template-columns: 33px minmax(0,1fr) 16px; }
+#game .start-game-options button[data-waiting="true"] b { visibility: hidden; }
+#game .start-game-options button[data-waiting="true"]::after {
+ position: absolute;
+ inset-block: 0;
+ inset-inline-end: 0;
+ margin: auto 0;
+}

@@ -16,7 +16,7 @@
         $("categoryOptions").inert = false;
         $("categoryChooser").classList.remove("hidden");
         window.picRivalsRevealMatchScreen?.();
-        window.BattlePiczCategories.render($("categoryOptions"), chooseCategory);
+        return window.BattlePiczCategories.render($("categoryOptions"), chooseCategory);
       }
       async function chooseCategory(cat) {
         if (categoryStarting) return;
@@ -44,6 +44,11 @@
           window.addEventListener("online",done,{once:true});
         });
       }
+      function isRoundConnectionError(error) {
+        return error?.name === "TypeError" || error?.name === "AbortError" ||
+          error?.status === 408 || error?.status === 429 || error?.status >= 500 ||
+          (typeof navigator !== "undefined" && navigator.onLine === false);
+      }
       async function saveCategoryRound(key) {
         let delay = 1000;
         for (;;) {
@@ -54,9 +59,7 @@
           try {
             return await window.battlePiczBackend.setRoundConfig(MATCH_ID,roundNo,roundCategory,key);
           } catch (error) {
-            if (!(error?.name === "TypeError" || error?.name === "AbortError" ||
-              error?.status === 408 || error?.status === 429 || error?.status >= 500 ||
-              (typeof navigator !== "undefined" && navigator.onLine === false))) throw error;
+            if (!isRoundConnectionError(error)) throw error;
             await waitForRoundConnection(delay);
             delay = Math.min(15000,delay*2);
           }

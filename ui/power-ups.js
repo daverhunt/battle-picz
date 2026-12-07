@@ -42,11 +42,15 @@
       }
       async function consumePowerUp(type, effect) {
         if (intro || ended || powerUpBusy || powerUps[type] < 1) return;
+        const online = MATCH_ID && window.battlePiczBackend;
+        const finish = online
+          ? window.PicRivalsInlineWait.begin(document.querySelector('[data-power="' + type + '"]'))
+          : () => {};
         let waitStarted = performance.now();
         powerUpBusy = true;
         renderPowerUps();
         try {
-          if (MATCH_ID && window.battlePiczBackend)
+          if (online)
             powerUps = normalisePowerUps(
               await window.battlePiczBackend.consumePowerUp(type),
             );
@@ -63,6 +67,7 @@
           $("msg").textContent = error.message || "POWER-UP FAILED";
           await loadPowerUps();
         } finally {
+          finish();
           powerUpBusy = false;
           renderPowerUps();
         }
