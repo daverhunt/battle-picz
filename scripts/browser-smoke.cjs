@@ -281,7 +281,8 @@ async function run() {
               readSession:()=>({user:{id:'test-player'}}),
               completeAuthRedirect:async()=>null,
               getWeeklyDashboard:async()=>({
-                matches:[{id:'score-fixture',match:{seed:'score-seed',status:'active',game_config:{}},bucket:'your-turn',action:'play',currentRound:2,myRoundsWon:2,theirRoundsWon:1,lastPlayedAt:Date.now()-2*3600000,opponent:{profiles:{display_name:'Gemma hols'}}}],
+                matches:[{id:'score-fixture',match:{seed:'score-seed',status:'active',game_config:{}},bucket:'your-turn',action:'play',currentRound:2,myRoundsWon:2,theirRoundsWon:1,lastPlayedAt:Date.now()-2*3600000,opponent:{profiles:{display_name:'Gemma hols'}}},
+                  {id:'waiting-fixture',match:{seed:'waiting-seed',status:'waiting',invite_code:'ABCDEF',created_at:new Date(Date.now()-3600000).toISOString(),game_config:{}},bucket:'waiting',action:'waiting',currentRound:1,myRoundsWon:0,theirRoundsWon:0}],
                 profile:{coins:503},current:{end:Date.now()+60000,wins:2,losses:1,draws:0,matchesPlayed:3,opponentsPlayed:2,roundsPlayed:4,coins:20},previous:null
               }),
               finalizeWeeklyTournaments:async()=>{},
@@ -301,9 +302,18 @@ async function run() {
       const score = startPage.locator('.match-card-score');
       await score.waitFor({state:'visible'});
       assert.deepEqual(await score.locator('b').allTextContents(), ['2','1']);
-      const lastPlayed=startPage.getByText('Played 2h ago');
-      assert.ok(await lastPlayed.isVisible());
+      await startPage.locator('.match-card-age').filter({hasText:/^2h ago$/}).waitFor();
       assert.equal(await startPage.locator('.match-card-avatar .player-initials').textContent(), 'GH');
+      await startPage.locator('[data-tab="waiting"]').click();
+      const waitingButton = startPage.getByRole('button',{name:'Waiting',exact:true});
+      const shareInvite = startPage.getByRole('button',{name:'Share Invite',exact:true});
+      assert.ok(await waitingButton.isDisabled());
+      assert.ok(await shareInvite.isEnabled());
+      const waitingBox = await waitingButton.boundingBox();
+      const inviteBox = await shareInvite.boundingBox();
+      assert.ok(inviteBox.y >= waitingBox.y + waitingBox.height);
+      assert.equal(inviteBox.x,waitingBox.x);
+      await startPage.locator('[data-tab="your-turn"]').click();
       await startPage.locator('.matches-test-week').evaluate(button => button.click());
       const summary = startPage.locator('.weekly-summary');
       assert.equal(await summary.locator('[data-weekly="wins"]').textContent(),'0');
