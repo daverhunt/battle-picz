@@ -68,3 +68,13 @@
 #game .settings-card .settings-row { background: transparent; }
 #game .settings-card .settings-row strong { font: 800 14px var(--round); }
 #game .settings-google-signin { background: transparent; border-color: transparent; font: 800 13px var(--round); }
+
+#game :is(.match-card-avatar,.settings-avatar) {
+  display: grid; place-items: center; background: linear-gradient(#e8f6ff,#bbd9f8);
+}
+#game .player-initials { color: #19477e; font: 900 14px/1 var(--round); }
+#game :is(.match-card-avatar,.settings-avatar) .player-initials::before,
+#game :is(.match-card-avatar,.settings-avatar) .player-initials::after { content: none; }
+#game :is(.match-card-avatar,.settings-avatar) img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}

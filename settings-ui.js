@@ -22,7 +22,7 @@
       <h3 class="settings-section-title">Profile</h3>
       <section class="settings-card">
         <div class="settings-profile">
-          <div class="settings-avatar"><span></span></div>
+          <div class="settings-avatar" aria-hidden="true"><span class="player-initials">P</span></div>
           <div><h3 class="settings-player-name">Player</h3><p class="settings-account-status">Guest account · this device</p></div>
         </div>
         <div class="settings-stats">
@@ -118,7 +118,10 @@
 
   function renderProfile() {
     if (!profile) return;
-    screen.querySelector('.settings-player-name').textContent = profile.display_name || 'Player';
+    const displayName = profile.display_name || 'Player';
+    screen.querySelector('.settings-player-name').textContent = displayName;
+    const avatar = screen.querySelector('.settings-avatar');
+    avatar.querySelector('.player-initials').textContent = window.picRivalsPlayerInitials(displayName);
     screen.querySelector('[data-stat="coins"]').textContent = Number(profile.coins || 0).toLocaleString();
     screen.querySelector('[data-stat="xp"]').textContent = Number(profile.xp || 0).toLocaleString();
     screen.querySelector('[data-stat="wins"]').textContent = Number(profile.games_won || 0).toLocaleString();
@@ -136,12 +139,14 @@
       button.disabled = connected;
     });
     const avatarUrl = user.user_metadata?.avatar_url || user.user_metadata?.picture || '';
+    const previousPhoto = avatar.querySelector('img');
+    if (previousPhoto?.getAttribute('src') === avatarUrl) return;
+    previousPhoto?.remove();
     if (avatarUrl && /^https?:\/\//i.test(avatarUrl)) {
-      const avatar = screen.querySelector('.settings-avatar');
-      avatar.querySelector('img')?.remove();
       const image = document.createElement('img');
-      image.src = avatarUrl;
       image.alt = '';
+      image.addEventListener('error', () => image.remove(), { once: true });
+      image.src = avatarUrl;
       avatar.append(image);
     }
   }
