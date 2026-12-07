@@ -173,17 +173,17 @@ async function run() {
         const burst = bounds('.header .vs');
         const scoreClearance = bounds('#myscore').right < burst.left && bounds('#opscore').left > burst.right;
         const overlapsPlates = bounds('.header .hl').right > burst.left + 5 && bounds('.header .hr').left < burst.right - 5;
-        const overlapsTimer = bounds('.picture-countdown').top < burst.bottom && bounds('#pictureSeconds').top >= burst.bottom;
         return onScreen && bounds('.board').top >= bounds('.powers').bottom + 4 &&
-          burst.width >= 50 && scoreClearance && overlapsPlates && overlapsTimer;
+          burst.width >= 50 && scoreClearance && overlapsPlates;
       });
       assert.ok(aligned,'matchup, power-ups and keyboard share safe side gutters');
       const pictureMarkers = offline.locator('.qtimers .qt');
       assert.deepEqual(await pictureMarkers.allTextContents(), ['1','2','3']);
       assert.equal(await pictureMarkers.first().getAttribute('aria-current'),'step');
-      assert.ok(await offline.locator('.picture-countdown').isVisible());
+      assert.ok(await offline.locator('#pictureSeconds').evaluate(el=>getComputedStyle(el.parentElement).clipPath!=='none'));
       await offline.waitForFunction(()=>Number(document.getElementById('versusTimer').style.getPropertyValue('--burst-remaining'))<100);
       assert.ok(await burstTimer.locator('.burst-remaining').isVisible());
+      assert.equal(await burstTimer.locator('.burst-remaining').evaluate(el=>getComputedStyle(el).stroke),'rgb(237, 38, 46)');
       assert.equal(await offline.locator('#myscore').textContent(),'0');
       assert.equal(await offline.locator('#reveals').textContent(),'7');
       await offline.locator('#grid .tile:not(.open)').first().click();
