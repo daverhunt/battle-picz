@@ -84,3 +84,12 @@
   color: #3b567a;
   font: 11px/1.3 Arial, sans-serif;
 }
+
+#game .match-card-actions {
+  display: grid;
+  gap: 5px;
+}
+#game .match-card-actions .match-card-link {
+  min-height: 24px;
+  margin: 0;
+}

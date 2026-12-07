@@ -223,7 +223,7 @@
     const difficulty = item.roundConfig?.difficulty || '';
     const avatar = opponentAvatar(item);
     const ageAt = item.lastPlayedAt || Date.parse(item.match.created_at);
-    const ageLabel = item.lastPlayedAt ? 'Played' : 'Created';
+    const agePrefix = item.lastPlayedAt ? '' : 'Created ';
     const age = ageAt ? new Date(ageAt) : null;
     const initials = window.picRivalsPlayerInitials(item.opponent ? opponentName(item) : "");
     const resultClass = item.bucket === 'completed' && !item.resultRound ? ` result-${item.result}` : '';
@@ -237,12 +237,15 @@
       <div class="match-card-main">
         <div class="match-card-top"><strong>${escapeHtml(opponentName(item))}</strong></div>
         <div class="match-card-meta">Round ${item.currentRound} · ${escapeHtml(category)}${difficulty ? ` · ${escapeHtml(difficulty)}` : ''}</div>
-        ${age ? `<time class="match-card-age" data-age-label="${ageLabel}" datetime="${age.toISOString()}">${ageLabel} ${relativeTime(ageAt)}</time>` : ''}
+        ${age ? `<time class="match-card-age" data-age-prefix="${agePrefix}" datetime="${age.toISOString()}">${agePrefix}${relativeTime(ageAt)}</time>` : ''}
         <div class="match-card-status">${cardStatus(item)}</div>
         ${item.resultRound ? '<div class="match-card-score">Open Results to see the score</div>' : `<div class="match-card-score"><span>You <b>${item.myRoundsWon}</b></span><span class="match-card-score-separator" aria-hidden="true">–</span><span>Them <b>${item.theirRoundsWon}</b></span></div>`}
-        <div class="match-card-links">${inviteAction}${nudgeAction}</div>
+        <div class="match-card-links">${nudgeAction}</div>
       </div>
-      <button class="match-card-primary" data-action="${item.bucket === 'completed' ? 'rematch' : item.action}" data-id="${item.id}" ${item.action === 'waiting' ? 'disabled' : ''}>${primaryLabel(item)}</button>
+      <div class="match-card-actions">
+        <button class="match-card-primary" data-action="${item.bucket === 'completed' ? 'rematch' : item.action}" data-id="${item.id}" ${item.action === 'waiting' ? 'disabled' : ''}>${primaryLabel(item)}</button>
+        ${inviteAction}
+      </div>
     </article>`;
   }
 
@@ -485,7 +488,7 @@
   setInterval(() => {
     updateCountdown();
     for (const time of list.querySelectorAll('.match-card-age')) {
-      time.textContent = `${time.dataset.ageLabel} ${relativeTime(Date.parse(time.dateTime))}`;
+      time.textContent = `${time.dataset.agePrefix}${relativeTime(Date.parse(time.dateTime))}`;
     }
   }, 30_000);
 
