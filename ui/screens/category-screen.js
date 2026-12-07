@@ -100,7 +100,8 @@
           document.querySelectorAll(".qt").forEach((x, i) => {
             x.className = "qt";
             x.style.background = "";
-            x.querySelector("span").textContent = i === qi ? String(Math.ceil(ROUND_MS / 1000)) : String(i + 1);
+            x.querySelector("span").textContent = String(i + 1);
+            x.removeAttribute("aria-current");
             x.setAttribute("aria-label", `Picture ${i + 1}${i === qi ? ": current" : ": upcoming"}`);
           });
         }

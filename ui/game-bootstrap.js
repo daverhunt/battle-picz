@@ -12,11 +12,10 @@
       setInterval(() => {
         if (qi >= qs.length || ended || intro || document.hidden) return;
         let elapsed = performance.now() - start,
-          remain = Math.max(0, 1 - elapsed / ROUND_MS),
-          dot = document.querySelectorAll(".qt")[qi];
-        dot.style.background = `conic-gradient(#ffdb73 ${remain * 360}deg,#8fb0d7 0)`;
-        dot.querySelector("span").textContent = String(Math.ceil(Math.max(0, ROUND_MS - elapsed) / 1000));
+          remain = Math.max(0, 1 - elapsed / ROUND_MS);
         const secondsLeft = Math.ceil(Math.max(0, ROUND_MS - elapsed) / 1000);
+        $("pictureSeconds").textContent = String(secondsLeft);
+        document.querySelector(".picture-countdown").style.setProperty("--remaining-angle", `${remain * 360}deg`);
         if (secondsLeft > 0 && secondsLeft <= 5) window.battlePiczSound?.play("warning");
         if (!ghost && elapsed >= q().gt) {
           award();

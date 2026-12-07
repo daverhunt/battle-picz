@@ -150,9 +150,9 @@ async function run() {
       await offline.locator('#matchLoading').waitFor({state:'visible'});
       assert.equal(await offline.locator('#matchLoading').evaluate(el=>el.parentElement.classList.contains('board')),true,'picture feedback stays inside the board');
       assert.equal(await offline.locator('#matchLoading .inline-load-spinner').isVisible(),true);
-      const frozen=await offline.locator('.qt.active span').textContent();
+      const frozen=await offline.locator('#pictureSeconds').textContent();
       await offline.waitForTimeout(1200);
-      assert.equal(await offline.locator('.qt.active span').textContent(),frozen,'timer stays paused during signal loss');
+      assert.equal(await offline.locator('#pictureSeconds').textContent(),frozen,'timer stays paused during signal loss');
       assert.equal(await offline.evaluate(()=>intro),true);
       blockPictures=false;
       await offline.waitForFunction(()=>document.querySelectorAll('#grid .tile').length===49);
@@ -168,6 +168,10 @@ async function run() {
         return onScreen && bounds('.board').top >= bounds('.powers').bottom + 4;
       });
       assert.ok(aligned,'matchup, power-ups and keyboard share safe side gutters');
+      const pictureMarkers = offline.locator('.qtimers .qt');
+      assert.deepEqual(await pictureMarkers.allTextContents(), ['1','2','3']);
+      assert.equal(await pictureMarkers.first().getAttribute('aria-current'),'step');
+      assert.ok(await offline.locator('.picture-countdown').isVisible());
       assert.equal(await offline.locator('#myscore').textContent(),'0');
       assert.equal(await offline.locator('#reveals').textContent(),'7');
       await offline.locator('#grid .tile:not(.open)').first().click();
@@ -177,6 +181,11 @@ async function run() {
       await offline.locator('.pause-dialog[open]').waitFor({state:'visible'});
       await offline.locator('[data-pause="resume"]').click();
       assert.equal(await offline.locator('.pause-dialog').evaluate(dialog=>dialog.open),false);
+      await offline.getByRole('button',{name:'Pass picture'}).click();
+      await pictureMarkers.nth(1).locator('xpath=self::*[@aria-current="step"]').waitFor();
+      assert.equal(await pictureMarkers.count(),3);
+      assert.ok(await pictureMarkers.first().locator('img').isVisible());
+      assert.deepEqual(await pictureMarkers.locator('span').allTextContents(),['','2','3']);
       assert.deepEqual(gameplayErrors,[],'real offline gameplay should not throw');
       console.log('Gameplay smoke passed at '+width+'px');
       // Use the actual approved Tools bank and real game handler. Only ownership

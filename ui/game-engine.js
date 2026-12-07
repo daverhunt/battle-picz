@@ -468,7 +468,7 @@
         let dot = document.querySelectorAll(".qt")[qi];
         dot.classList.remove("active");
         dot.classList.add("done", ok ? "correct" : "wrong");
-        dot.style.background = "";
+        dot.removeAttribute("aria-current");
         showPictureIndicator(dot, q(), ok);
         if (pass) {
           streak = 0;
@@ -703,19 +703,20 @@
         $("msg").textContent = saved
           ? "GAME RESTORED"
           : "";
+        $("pictureSeconds").textContent = String(Math.ceil(ROUND_MS / 1000));
+        document.querySelector(".picture-countdown").style.setProperty("--remaining-angle", "360deg");
         document.querySelectorAll(".qt").forEach((x, i) => {
           x.className = "qt";
-          x.style.background = "";
+          x.removeAttribute("aria-current");
           if (i < roundResults.length) {
             let result = roundResults[i];
             x.classList.add("done", result.correct ? "correct" : "wrong");
             showPictureIndicator(x, qs[i] || result, result.correct);
           } else {
             x.classList.toggle("active", i === qi);
-            x.querySelector("span").textContent = i === qi ? String(Math.ceil(ROUND_MS / 1000)) : String(i + 1);
+            x.querySelector("span").textContent = String(i + 1);
             x.setAttribute("aria-label", `Picture ${i + 1}${i === qi ? ": current" : ": upcoming"}`);
-            if (i === qi)
-              x.style.background = "conic-gradient(#ffdb73 360deg,#8fb0d7 0)";
+            if (i === qi) x.setAttribute("aria-current", "step");
           }
         });
         grid();

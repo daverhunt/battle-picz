@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="categories.css?v=inline-wait-2" />
     <link rel="stylesheet" href="ui/inline-wait.css?v=1" />
   <link rel="stylesheet" href="playroom.css?v=inline-wait-1">
-    <link rel="stylesheet" href="ui/snap-burst.css?v=4">
+    <link rel="stylesheet" href="ui/snap-burst.css?v=5">
   </head>
   <body>
     <div id="game">
@@ -76,10 +76,11 @@
         <div class="pname opp">Carly S</div>
         <div class="score opp roundscore" id="opscore">0</div>
       </div>
-      <div class="qtimers">
-        <div class="qt active"><span>?</span></div>
-        <div class="qt"><span>?</span></div>
-        <div class="qt"><span>?</span></div>
+      <div class="picture-countdown" role="timer" aria-label="Seconds remaining"><span id="pictureSeconds">120</span></div>
+      <div class="qtimers" role="group" aria-label="Picture progress">
+        <div class="qt active" aria-current="step"><span>1</span></div>
+        <div class="qt"><span>2</span></div>
+        <div class="qt"><span>3</span></div>
       </div>
       <div class="cat" id="cat">ANIMALS</div>
       <button class="pause" aria-label="Pause game"></button>
@@ -119,16 +120,16 @@
     <script src="game-state.js"></script>
     <script src="image-preloader.js?v=connection-recovery-1"></script>
     <script src="ui/game-assets.js?v=screen-refactor-1"></script>
-    <script src="ui/game-engine.js?v=practice-lobby-inline-wait-1"></script>
+    <script src="ui/game-engine.js?v=picture-progress-1"></script>
     <script src="ui/popups/coin-reward.js?v=screen-refactor-1"></script>
     <script src="ui/popups/pause-menu.js?v=screen-refactor-1"></script>
     <script src="ui/popups/power-up-shop.js?v=inline-wait-2"></script>
     <script src="ui/popups/round-intro.js?v=screen-refactor-1"></script>
     <script src="ui/power-ups.js?v=screen-refactor-1"></script>
-    <script src="ui/screens/category-screen.js?v=inline-wait-1"></script>
+    <script src="ui/screens/category-screen.js?v=picture-progress-1"></script>
     <script src="ui/screens/round-results-screen.js?v=inline-wait-2"></script>
     <script src="ui/screens/practice-lobby.js"></script>
-    <script src="ui/game-bootstrap.js?v=practice-lobby-1"></script>
+    <script src="ui/game-bootstrap.js?v=picture-progress-1"></script>
     <script src="preferences.js"></script>
     <script src="sounds.js"></script>
     <script src="rewards.js"></script>
