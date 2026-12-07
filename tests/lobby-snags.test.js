@@ -3,8 +3,9 @@ const assert=require('node:assert/strict');
 const vm=require('node:vm');
 const fs=require('node:fs');
 const ui=fs.readFileSync(require('node:path').join(__dirname,'../multiplayer-ui.js'),'utf8');
-const ctx={opponentAvatar:()=>'',opponentName:()=> 'Opponent',relativeTime:()=> 'Now',escapeHtml:s=>s};
+const ctx={window:{},opponentAvatar:()=>'',opponentName:()=> 'Opponent',relativeTime:()=> 'Now',escapeHtml:s=>s};
 vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../ui/player-initials.js'),'utf8'),ctx);
 vm.runInContext(ui.slice(ui.indexOf('  function cardStatus'),ui.indexOf('  function emptyMessage')),ctx);
 const item={id:'m',match:{},opponent:{},bucket:'your-turn',action:'result',currentRound:2,resultRound:2,myRoundsWon:0,theirRoundsWon:2,roundConfig:{category:'FOOD'}};
 test('unread result cards contain neither player scores nor winner styling',()=>{
@@ -19,4 +20,13 @@ test('viewed results may show scores and early waiting cards have no nudge contr
 });
 test('eligible waiting cards offer a nudge',()=>{
  assert.match(ctx.renderCard({...item,resultRound:0,action:'waiting',bucket:'waiting',canNudge:true}),/data-action="nudge"/);
+});
+
+test('player initials handle single names, multiple words and accented letters',()=>{
+ const initials=ctx.window.picRivalsPlayerInitials;
+ assert.equal(initials('Dave'),'D');
+ assert.equal(initials('  Gemma   hols  '),'GH');
+ assert.equal(initials('Élodie 李'),'É李');
+ assert.equal(initials('  '),'?');
+ assert.match(ctx.renderCard(item),/class="player-initials">O</);
 });

@@ -110,6 +110,10 @@
   const showWelcomeScreen = window.PicRivalsCreateWelcomeScreen({config, backend, game, trigger, ONBOARDING_KEY, providerNames, startApplication});
 
   const list = panel.querySelector('.matches-list');
+  list.addEventListener('error', event => {
+    const image = event.target;
+    if (image.matches?.('.match-card-avatar img')) image.remove();
+  }, true);
   const state = panel.querySelector('.matches-state');
   const tabs = [...panel.querySelectorAll('.matches-tabs button')];
   const pullStatus = panel.querySelector('.matches-pull');
@@ -218,6 +222,7 @@
     const category = item.roundConfig?.category || 'Challenge';
     const difficulty = item.roundConfig?.difficulty || '';
     const avatar = opponentAvatar(item);
+    const initials = window.picRivalsPlayerInitials(item.opponent ? opponentName(item) : "");
     const resultClass = item.bucket === 'completed' && !item.resultRound ? ` result-${item.result}` : '';
     const inviteAction = !item.opponent && item.match.invite_code
       ? `<button class="match-card-link" data-action="share" data-id="${item.id}">SHARE INVITE</button>` : '';
@@ -225,7 +230,7 @@
     const nudgeAction = item.bucket === 'waiting' && item.canNudge
       ? `<button class="match-card-link nudge-link" data-action="nudge" data-id="${item.id}">🔔 NUDGE</button>` : '';
     return `<article class="match-card${resultClass}">
-      <div class="match-card-avatar${avatar ? ' has-image' : ''}">${avatar ? `<img src="${escapeHtml(avatar)}" alt="">` : '<span class="player-placeholder" aria-hidden="true"></span>'}</div>
+      <div class="match-card-avatar" aria-hidden="true"><span class="player-initials">${escapeHtml(initials)}</span>${avatar ? `<img src="${escapeHtml(avatar)}" alt="">` : ''}</div>
       <div class="match-card-main">
         <div class="match-card-top"><strong>${escapeHtml(opponentName(item))}</strong><time>${relativeTime(item.updatedAt)}</time></div>
         <div class="match-card-meta">Round ${item.currentRound} · ${escapeHtml(category)}${difficulty ? ` · ${escapeHtml(difficulty)}` : ''}</div>

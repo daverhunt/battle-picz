@@ -281,11 +281,11 @@ async function run() {
               readSession:()=>({user:{id:'test-player'}}),
               completeAuthRedirect:async()=>null,
               getWeeklyDashboard:async()=>({
-                matches:[{id:'score-fixture',match:{seed:'score-seed',status:'active',game_config:{}},bucket:'your-turn',action:'play',currentRound:2,myRoundsWon:2,theirRoundsWon:1,opponent:{profiles:{display_name:'Carly S'}}}],
+                matches:[{id:'score-fixture',match:{seed:'score-seed',status:'active',game_config:{}},bucket:'your-turn',action:'play',currentRound:2,myRoundsWon:2,theirRoundsWon:1,opponent:{profiles:{display_name:'Gemma hols'}}}],
                 profile:{coins:503},current:{end:Date.now()+60000,wins:2,losses:1,draws:0,matchesPlayed:3,opponentsPlayed:2,roundsPlayed:4,coins:20},previous:null
               }),
               finalizeWeeklyTournaments:async()=>{},
-              getProfile:async()=>({coins:503,display_name:'Test',power_bomb:2,power_remove:10,power_reveal:5}),
+              getProfile:async()=>({coins:503,display_name:'Dave',power_bomb:2,power_remove:10,power_reveal:5}),
               createChallenge:async()=>{await new Promise(r=>setTimeout(r,1100));return {match_id:'test-match',invite_code:'ABCDEF',share_url:location.origin+'/?challenge=ABCDEF'};},
               getMatch:async()=>({id:'test-match',seed:'test-seed',status:'waiting'}),
               getMatchContext:async()=>{
@@ -301,7 +301,7 @@ async function run() {
       const score = startPage.locator('.match-card-score');
       await score.waitFor({state:'visible'});
       assert.deepEqual(await score.locator('b').allTextContents(), ['2','1']);
-      assert.equal(await startPage.locator('.match-card-avatar .player-placeholder').count(), 1);
+      assert.equal(await startPage.locator('.match-card-avatar .player-initials').textContent(), 'GH');
       await startPage.locator('.matches-test-week').evaluate(button => button.click());
       const summary = startPage.locator('.weekly-summary');
       assert.equal(await summary.locator('[data-weekly="wins"]').textContent(),'0');
@@ -313,6 +313,7 @@ async function run() {
       const settings=startPage.locator('.settings-screen');
       await settings.locator('.settings-title').waitFor({state:'visible'});
       assert.equal(await settings.locator('.snap-screen-brand img').getAttribute('alt'),'Pic Rivals');
+      await settings.locator('.settings-avatar .player-initials').filter({hasText:'D'}).waitFor();
       await settings.locator('.settings-edit-name').click();
       await settings.locator('.settings-modal:not([hidden]) input').waitFor({state:'visible'});
       await settings.locator('.settings-cancel-name').click();
