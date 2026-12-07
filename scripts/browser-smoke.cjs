@@ -272,7 +272,7 @@ async function run() {
         contentType:'text/javascript',body:"window.BATTLE_PICZ_SUPABASE={url:'https://mock.invalid',publishableKey:'test'};"
       }));
       await startPage.route('https://mock.invalid/**',r=>r.abort());
-      await startPage.route('**/multiplayer.js',async r=>{
+      await startPage.route(/\/multiplayer\.js(?:\?|$)/,async r=>{
         const original=await fs.readFile(path.join(root,'multiplayer.js'),'utf8');
         const stub=`
           (() => {
