@@ -332,10 +332,12 @@ async function run() {
       });
       assert.ok(scoreFits);
       assert.ok(Math.abs(inviteRow.y + inviteRow.height/2 - scoreBox.y - scoreBox.height/2) < 1);
-      const waitingBox = await waitingButton.boundingBox();
+      assert.ok(inviteRow.height < 100);
+      const timeBox = await rows.last().locator('.match-card-age').boundingBox();
       const inviteBox = await shareInvite.boundingBox();
-      assert.ok(inviteBox.y >= waitingBox.y + waitingBox.height);
-      assert.ok(inviteBox.y + inviteBox.height <= inviteRow.y + inviteRow.height);
+      assert.ok(inviteBox.x >= timeBox.x + timeBox.width);
+      assert.ok(Math.abs(inviteBox.y + inviteBox.height/2 - timeBox.y - timeBox.height/2) < 1);
+      assert.ok(inviteBox.x + inviteBox.width <= inviteRow.x + inviteRow.width);
       await startPage.locator('[data-tab="your-turn"]').click();
       await startPage.evaluate(()=>{
         const original=window.battlePiczBackend.getMatchContext.bind(window.battlePiczBackend);

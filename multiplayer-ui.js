@@ -242,18 +242,17 @@
         <div class="match-card-details">
           <div class="match-card-top"><strong>${escapeHtml(opponentName(item))}</strong></div>
           <div class="match-card-meta">Round ${item.currentRound} · ${escapeHtml(category)}</div>
-          ${age ? `<time class="match-card-age" data-age-prefix="${agePrefix}" datetime="${age.toISOString()}">${agePrefix}${relativeTime(ageAt)}</time>` : ''}
-          <div class="match-card-status">${cardStatus(item)}</div>
-          <div class="match-card-links">${nudgeAction}</div>
+          <div class="match-card-timing">
+            ${age ? `<time class="match-card-age" data-age-prefix="${agePrefix}" datetime="${age.toISOString()}">${agePrefix}${relativeTime(ageAt)}</time>` : ''}
+            ${inviteAction}${nudgeAction}
+            <div class="match-card-status">${cardStatus(item)}</div>
+          </div>
         </div>
         <div class="match-card-scoreboard">
           ${item.resultRound ? '<div class="match-card-score">Open Results to see the score</div>' : `<div class="match-card-score"><span>You <b>${item.myRoundsWon}</b></span><span class="match-card-score-separator" aria-hidden="true">–</span><span>Them <b>${item.theirRoundsWon}</b></span></div>`}
         </div>
       </div>
-      <div class="match-card-actions">
-        <button class="match-card-primary" data-action="${item.bucket === 'completed' ? 'rematch' : item.action}" data-id="${item.id}" ${item.action === 'waiting' ? 'disabled' : ''}>${primaryLabel(item)}</button>
-        ${inviteAction}
-      </div>
+      <button class="match-card-primary" data-action="${item.bucket === 'completed' ? 'rematch' : item.action}" data-id="${item.id}" ${item.action === 'waiting' ? 'disabled' : ''}>${primaryLabel(item)}</button>
     </article>`;
   }
 
