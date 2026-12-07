@@ -1,9 +1,10 @@
 (function () {
-  const config = window.BATTLE_PICZ_SUPABASE || {};
+  const practice = window.PicRivalsPractice;
+  const config = practice ? {} : (window.BATTLE_PICZ_SUPABASE || {});
   if (!window.BattlePiczBackend) return;
   const backend = new window.BattlePiczBackend(config);
   window.battlePiczBackend = backend;
-  if (!backend.configured) return;
+  if (!backend.configured && !practice?.showLobby) return;
 
   const game = document.getElementById('game');
   const ONBOARDING_KEY = 'battle-picz.onboarding-complete';
@@ -79,7 +80,7 @@
         <dl class="weekly-details">
           <div><dt>Completed battles</dt><dd data-weekly="matches">0</dd></div>
           <div data-weekly-expired hidden><dt>Challenges expired before an opponent joined</dt><dd data-weekly="expired">0</dd></div>
-          <div><dt>Opponents played</dt><dd data-weekly="opponents">0</dd></div>
+          <div><dt><span class="player-placeholder" aria-hidden="true"></span>Opponents played</dt><dd data-weekly="opponents">0</dd></div>
           <div><dt>Rounds played</dt><dd data-weekly="rounds">0</dd></div>
         </dl>
         <div class="weekly-coins">🪙 <strong data-weekly="coins">+0 COINS</strong><small>10 for your first visit each week + 5 per battle won</small></div>
@@ -223,7 +224,7 @@
     const nudgeAction = item.bucket === 'waiting' && item.canNudge
       ? `<button class="match-card-link nudge-link" data-action="nudge" data-id="${item.id}">🔔 NUDGE</button>` : '';
     return `<article class="match-card${resultClass}">
-      <div class="match-card-avatar${avatar ? ' has-image' : ''}">${avatar ? `<img src="${escapeHtml(avatar)}" alt="">` : '<span aria-hidden="true"></span>'}</div>
+      <div class="match-card-avatar${avatar ? ' has-image' : ''}">${avatar ? `<img src="${escapeHtml(avatar)}" alt="">` : '<span class="player-placeholder" aria-hidden="true"></span>'}</div>
       <div class="match-card-main">
         <div class="match-card-top"><strong>${escapeHtml(opponentName(item))}</strong><time>${relativeTime(item.updatedAt)}</time></div>
         <div class="match-card-meta">Round ${item.currentRound} · ${escapeHtml(category)}${difficulty ? ` · ${escapeHtml(difficulty)}` : ''}</div>
@@ -258,6 +259,36 @@
     list.innerHTML = visible.map(renderCard).join('');
   }
 
+  if (practice?.showLobby) {
+    matches = practice.fixtures();
+    currentWeek = { ...window.BattlePiczBackend.utcWeekWindow(), wins: 2, losses: 1, draws: 0 };
+    balanceLabel.querySelector('.matches-coins-value').textContent = '503 COINS';
+    panel.classList.add('show', 'practice-lobby');
+    trigger.hidden = true;
+    game.classList.remove('hidden');
+    for (const control of panel.querySelectorAll('.pic-header-actions button')) control.disabled = true;
+    const note = document.createElement('p');
+    note.className = 'practice-lobby-note';
+    note.textContent = 'Practice preview · sample battles and scores';
+    list.before(note);
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      activeTab = tab.dataset.tab;
+      render();
+    }));
+    list.addEventListener('click', event => {
+      if (event.target.closest('.match-card-primary:not(:disabled)')) practice.openCategories();
+    });
+    const start = panel.querySelector('.matches-start');
+    start.removeAttribute('aria-haspopup');
+    start.removeAttribute('aria-controls');
+    start.textContent = '▶ START PRACTICE';
+    start.onclick = practice.openCategories;
+    render();
+    renderWeeklyRecord();
+    window.picRivalsRevealMatchScreen?.();
+    return;
+  }
+
   function updateCountdown() {
     if (!currentWeek) return;
     const remaining = Math.max(0, currentWeek.end - Date.now());
@@ -287,7 +318,7 @@
     panel.querySelector('[data-weekly="coins"]').textContent = `+${summary.coins} COINS`;
     weeklyPreviewNote.hidden = !isPreview;
     weeklySummary.hidden = false;
-    if (!isPreview) window.picRivalsCelebrateCoins?.(panel.querySelector(".weekly-coins"), summary.coins);
+    window.picRivalsAnimateWeeklyResults(weeklySummary, summary.coins, { sound: !isPreview });
   }
 
   async function maybeShowPreviousWeek() {

@@ -115,10 +115,26 @@ async function run() {
       const gameplayErrors = [];
       offline.on('pageerror', error => gameplayErrors.push(error.message));
       await offline.route('**/supabase-config.js', route => route.fulfill({
-        contentType:'text/javascript', body:'window.BATTLE_PICZ_SUPABASE = {};'
+        contentType:'text/javascript',
+        body:"window.BATTLE_PICZ_SUPABASE={url:'https://mock.invalid',publishableKey:'test'};"
       }));
-      await offline.goto(url, {waitUntil:'domcontentloaded'});
+      await offline.goto(url+'?practice=lobby', {waitUntil:'domcontentloaded'});
+      const practiceLobby = offline.locator('.practice-lobby');
+      await practiceLobby.waitFor({state:'visible'});
+      assert.deepEqual(await practiceLobby.locator('.match-card-score b').allTextContents(), ['2','1','0','0']);
+      await practiceLobby.getByRole('button', {name:'Their Turn'}).click();
+      assert.deepEqual(await practiceLobby.locator('.match-card-score b').allTextContents(), ['1','0']);
+      await practiceLobby.getByRole('button', {name:'Start practice'}).click();
+      await offline.waitForURL('**/?practice=1');
+      assert.equal(await offline.evaluate(()=>window.battlePiczBackend.configured),false);
       await offline.locator('#categoryOptions [data-category="FOOD"]').waitFor({state:'visible'});
+      const categoryHeaderAligned = await offline.locator('.category-topbar').evaluate(header => {
+        const bar = header.getBoundingClientRect();
+        const brand = header.querySelector('.pic-header-brand').getBoundingClientRect();
+        const wallet = header.querySelector('.pic-header-wallet').getBoundingClientRect();
+        return Math.abs((brand.left + brand.right - bar.left - bar.right) / 2) < 1 && wallet.right < brand.left;
+      });
+      assert.ok(categoryHeaderAligned,'category wordmark is centered and clears the wallet');
       // Lose mobile connectivity after loading the app, before the pictures.
       // Routes block the picture requests themselves, not app scripts.
       let blockPictures=true, failedPictures=0;
@@ -134,14 +150,44 @@ async function run() {
       await offline.locator('#matchLoading').waitFor({state:'visible'});
       assert.equal(await offline.locator('#matchLoading').evaluate(el=>el.parentElement.classList.contains('board')),true,'picture feedback stays inside the board');
       assert.equal(await offline.locator('#matchLoading .inline-load-spinner').isVisible(),true);
-      const frozen=await offline.locator('.qt.active span').textContent();
+      const frozen=await offline.locator('#pictureSeconds').textContent();
+      assert.equal(frozen,'30','a practice picture starts with 30 seconds');
+      const burstTimer=offline.locator('#versusTimer');
+      const remaining=()=>burstTimer.evaluate(el=>Number(el.style.getPropertyValue('--burst-remaining')));
+      const frozenOutline=await remaining();
       await offline.waitForTimeout(1200);
-      assert.equal(await offline.locator('.qt.active span').textContent(),frozen,'timer stays paused during signal loss');
+      assert.equal(await offline.locator('#pictureSeconds').textContent(),frozen,'timer stays paused during signal loss');
+      assert.equal(await remaining(),frozenOutline,'VS outline stays paused during signal loss');
       assert.equal(await offline.evaluate(()=>intro),true);
       blockPictures=false;
       await offline.waitForFunction(()=>document.querySelectorAll('#grid .tile').length===49);
       await offline.waitForFunction(()=>!document.getElementById('intro').classList.contains('show') && intro === false && !ended, null, {timeout:20000});
       assert.equal(await offline.locator('#matchLoading').isVisible(),false,'recovery hides loading overlay');
+      const aligned = await offline.locator('#game').evaluate(game => {
+        const frame = game.getBoundingClientRect();
+        const bounds = selector => game.querySelector(selector).getBoundingClientRect();
+        const onScreen = ['.header','.powers','.letters'].every(selector => {
+          const box = bounds(selector);
+          return box.left >= frame.left + 13 && box.right <= frame.right - 13 && box.bottom <= frame.bottom;
+        });
+        const burst = bounds('.header .vs');
+        const scoreClearance = bounds('#myscore').right < burst.left && bounds('#opscore').left > burst.right;
+        const overlapsPlates = bounds('.header .hl').right > burst.left + 5 && bounds('.header .hr').left < burst.right - 5;
+        const overlapsTimer = bounds('.picture-countdown').top < burst.bottom && bounds('#pictureSeconds').top >= burst.bottom;
+        return onScreen && bounds('.board').top >= bounds('.powers').bottom + 4 &&
+          burst.width >= 50 && scoreClearance && overlapsPlates && overlapsTimer;
+      });
+      assert.ok(aligned,'matchup, power-ups and keyboard share safe side gutters');
+      const pictureMarkers = offline.locator('.qtimers .qt');
+      assert.deepEqual(await pictureMarkers.allTextContents(), ['1','2','3']);
+      assert.equal(await pictureMarkers.first().getAttribute('aria-current'),'step');
+      assert.ok(await offline.locator('.picture-countdown').isVisible());
+      await offline.waitForFunction(()=>Number(document.getElementById('versusTimer').style.getPropertyValue('--burst-remaining'))<100);
+      assert.ok(await burstTimer.locator('.burst-remaining').isVisible());
+      const elapsedStroke = await burstTimer.locator('.burst-track').evaluate(el=>getComputedStyle(el).stroke);
+      const remainingStroke = await burstTimer.locator('.burst-remaining').evaluate(el=>getComputedStyle(el).stroke);
+      assert.equal(elapsedStroke,'rgb(237, 38, 46)');
+      assert.equal(remainingStroke,'rgb(255, 249, 209)');
       assert.equal(await offline.locator('#myscore').textContent(),'0');
       assert.equal(await offline.locator('#reveals').textContent(),'7');
       await offline.locator('#grid .tile:not(.open)').first().click();
@@ -151,6 +197,17 @@ async function run() {
       await offline.locator('.pause-dialog[open]').waitFor({state:'visible'});
       await offline.locator('[data-pause="resume"]').click();
       assert.equal(await offline.locator('.pause-dialog').evaluate(dialog=>dialog.open),false);
+      await offline.getByRole('button',{name:'Pass picture'}).click();
+      await pictureMarkers.nth(1).locator('xpath=self::*[@aria-current="step"]').waitFor();
+      assert.equal(await pictureMarkers.count(),3);
+      assert.deepEqual(await pictureMarkers.locator('span').allTextContents(),['1','2','3']);
+      const missed = pictureMarkers.first();
+      assert.match(await missed.getAttribute('aria-label'),/^Picture 1.*not solved$/);
+      const markerStyle = await missed.evaluate(el=>({
+        underline:getComputedStyle(el).borderBottomColor,
+        overlay:getComputedStyle(el,'::after').content
+      }));
+      assert.deepEqual(markerStyle,{underline:'rgb(201, 74, 85)',overlay:'none'});
       assert.deepEqual(gameplayErrors,[],'real offline gameplay should not throw');
       console.log('Gameplay smoke passed at '+width+'px');
       // Use the actual approved Tools bank and real game handler. Only ownership
@@ -215,7 +272,10 @@ async function run() {
             Object.assign(proto,{
               readSession:()=>({user:{id:'test-player'}}),
               completeAuthRedirect:async()=>null,
-              getWeeklyDashboard:async()=>({matches:[],profile:{coins:503},current:null,previous:null}),
+              getWeeklyDashboard:async()=>({
+                matches:[{id:'score-fixture',match:{seed:'score-seed',status:'active',game_config:{}},bucket:'your-turn',action:'play',currentRound:2,myRoundsWon:2,theirRoundsWon:1,opponent:{profiles:{display_name:'Carly S'}}}],
+                profile:{coins:503},current:{end:Date.now()+60000,wins:2,losses:1,draws:0,matchesPlayed:3,opponentsPlayed:2,roundsPlayed:4,coins:20},previous:null
+              }),
               finalizeWeeklyTournaments:async()=>{},
               createChallenge:async()=>{await new Promise(r=>setTimeout(r,1100));return {match_id:'test-match',invite_code:'ABCDEF',share_url:location.origin+'/?challenge=ABCDEF'};},
               getMatch:async()=>({id:'test-match',seed:'test-seed',status:'waiting'}),
@@ -229,6 +289,17 @@ async function run() {
         await r.fulfill({contentType:'text/javascript',body:original+'\n'+stub});
       });
       await startPage.goto(url,{waitUntil:'domcontentloaded'});
+      const score = startPage.locator('.match-card-score');
+      await score.waitFor({state:'visible'});
+      assert.deepEqual(await score.locator('b').allTextContents(), ['2','1']);
+      assert.equal(await startPage.locator('.match-card-avatar .player-placeholder').count(), 1);
+      await startPage.locator('.matches-test-week').evaluate(button => button.click());
+      const summary = startPage.locator('.weekly-summary');
+      assert.equal(await summary.locator('[data-weekly="wins"]').textContent(),'0');
+      await summary.locator('.weekly-coins[data-weekly-stage="shown"]').waitFor({state:'visible'});
+      assert.deepEqual(await summary.locator('.weekly-result-grid strong').allTextContents(),['2','1','0']);
+      assert.equal(await summary.locator('dt .player-placeholder').count(),1);
+      await summary.locator('.weekly-continue').click();
       await startPage.locator('.matches-start').click();
       await startPage.locator('.matches-new').click();
       assert.equal(await startPage.locator('.matches-new').getAttribute('data-pending'),'true');

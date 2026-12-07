@@ -12,11 +12,10 @@
       setInterval(() => {
         if (qi >= qs.length || ended || intro || document.hidden) return;
         let elapsed = performance.now() - start,
-          remain = Math.max(0, 1 - elapsed / ROUND_MS),
-          dot = document.querySelectorAll(".qt")[qi];
-        dot.style.background = `conic-gradient(#ff971e ${remain * 360}deg,#e5dfd1 0)`;
-        dot.querySelector("span").textContent = String(Math.ceil(Math.max(0, ROUND_MS - elapsed) / 1000));
+          remain = Math.max(0, 1 - elapsed / ROUND_MS);
         const secondsLeft = Math.ceil(Math.max(0, ROUND_MS - elapsed) / 1000);
+        $("pictureSeconds").textContent = String(secondsLeft);
+        $("versusTimer").style.setProperty("--burst-remaining", String(remain * 100));
         if (secondsLeft > 0 && secondsLeft <= 5) window.battlePiczSound?.play("warning");
         if (!ghost && elapsed >= q().gt) {
           award();
@@ -47,6 +46,6 @@
       };
       if (!MATCH_ID) {
         window.addEventListener("DOMContentLoaded", () => {
-          if (!window.battlePiczBackend?.configured) loadPowerUps().finally(showCategoryChooser);
+          if (!window.battlePiczBackend?.configured && !window.PicRivalsPractice?.showLobby) loadPowerUps().finally(showCategoryChooser);
         }, {once: true});
       }

@@ -6,10 +6,10 @@ const html=fs.readFileSync(require('node:path').join(__dirname,'../ui/game-engin
 test('next round restores the board and keeps inputs/timer paused until the picture has loaded', async()=>{
   let ready, introRuns=0, removed=[];
   const loaded=new Promise(r=>ready=r);
-  const node={classList:{remove:()=>{}},style:{},textContent:''};
+  const node={classList:{remove:()=>{}},style:{setProperty(){}},textContent:''};
   const context={window:{picRivalsRevealMatchScreen(){}},clearTimeout(){},powerHintTimer:null,renderRevealAllowance(){},pictureLoadVersion:0, pictureLoadController:null, picturePendingElapsed:null, AbortController, intro:false, performance:{now:()=>10000},
-    document:{querySelector:()=>({classList:{remove:(...v)=>removed.push(...v)}}),querySelectorAll:()=>[]},
-    $:()=>node, makePool:()=>[], q:()=>({cat:'FOOD'}), difficulty:{label:'Easy'},qi:0,roundResults:[],
+    document:{querySelector:()=>({style:{setProperty(){}},classList:{remove:(...v)=>removed.push(...v)}}),querySelectorAll:()=>[]},
+    $:()=>node, ROUND_MS:30000, makePool:()=>[], q:()=>({cat:'FOOD'}), difficulty:{label:'Easy'},qi:0,roundResults:[],
     positionPicture:()=>loaded,grid:()=>{},letters:()=>{},ans:()=>{},saveProgress:()=>{},
     runIntro:()=>{introRuns++},requestAnimationFrame:fn=>fn()};
   vm.createContext(context);

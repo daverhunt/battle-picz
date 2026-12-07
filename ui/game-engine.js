@@ -2,7 +2,8 @@
       let qs = [];
       const SEARCH_PARAMS = new URLSearchParams(location.search),
         MATCH_ID = SEARCH_PARAMS.get("matchId"),
-        ROUND_MS = 120000, // Temporary playtest limit: two minutes per picture.
+        // Live matches share their timer and score validation with production.
+        ROUND_MS = MATCH_ID ? 120000 : 30000,
         ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
         MATCH_SEED =
           SEARCH_PARAMS.get("match") ||
@@ -423,15 +424,11 @@
         }
       }
 
-      function showPictureIndicator(dot, question, correct) {
-        const content = dot.querySelector("span");
-        content.replaceChildren();
-        const image = document.createElement("img");
-        image.src = question.image || "";
-        image.alt = question.a || question.answer || "Completed picture";
-        image.onerror = () => { content.textContent = correct ? "✓" : "×"; };
-        content.append(image);
-        dot.setAttribute("aria-label", `${image.alt}: ${correct ? "correct" : "not solved"}`);
+      function showPictureIndicator(dot, pictureIndex, question, correct) {
+        const number = pictureIndex + 1;
+        const answer = question.a || question.answer;
+        dot.querySelector("span").textContent = String(number);
+        dot.setAttribute("aria-label", `Picture ${number}${answer ? ", " + answer : ""}: ${correct ? "correct" : "not solved"}`);
       }
 
       function finish(ok, pass) {
@@ -468,8 +465,8 @@
         let dot = document.querySelectorAll(".qt")[qi];
         dot.classList.remove("active");
         dot.classList.add("done", ok ? "correct" : "wrong");
-        dot.style.background = "";
-        showPictureIndicator(dot, q(), ok);
+        dot.removeAttribute("aria-current");
+        showPictureIndicator(dot, qi, q(), ok);
         if (pass) {
           streak = 0;
           $("msg").textContent = "PASS · " + q().a;
@@ -570,6 +567,7 @@
         };
       }
       function returnToLobby() {
+        if (window.PicRivalsPractice) return window.PicRivalsPractice.openLobby();
         let url = new URL(location.href);
         url.searchParams.delete("challenge");
         url.searchParams.delete("match");
@@ -697,24 +695,25 @@
         start = performance.now() - Math.max(0, Number(saved?.elapsedMs) || 0);
         renderRevealAllowance();
         $("reveals").classList.remove("empty");
-        $("cat").textContent = "CATEGORY · " + String(q().cat).replaceAll("_", " ");
+        $("cat").textContent = (window.BattlePiczCategories?.catalogue.find(([id]) => id === q().cat)?.[1] || String(q().cat).replaceAll("_", " "));
         const pictureReady = positionPicture();
         $("msg").textContent = saved
           ? "GAME RESTORED"
-          : "REVEAL TILES THEN SPELL THE ANSWER";
+          : "";
+        $("pictureSeconds").textContent = String(Math.ceil(ROUND_MS / 1000));
+        $("versusTimer").style.setProperty("--burst-remaining", "100");
         document.querySelectorAll(".qt").forEach((x, i) => {
           x.className = "qt";
-          x.style.background = "";
+          x.removeAttribute("aria-current");
           if (i < roundResults.length) {
             let result = roundResults[i];
             x.classList.add("done", result.correct ? "correct" : "wrong");
-            showPictureIndicator(x, qs[i] || result, result.correct);
+            showPictureIndicator(x, i, qs[i] || result, result.correct);
           } else {
             x.classList.toggle("active", i === qi);
-            x.querySelector("span").textContent = i === qi ? String(Math.ceil(ROUND_MS / 1000)) : String(i + 1);
+            x.querySelector("span").textContent = String(i + 1);
             x.setAttribute("aria-label", `Picture ${i + 1}${i === qi ? ": current" : ": upcoming"}`);
-            if (i === qi)
-              x.style.background = "conic-gradient(#ff8300 360deg,#aeb8c4 0)";
+            if (i === qi) x.setAttribute("aria-current", "step");
           }
         });
         grid();
@@ -743,7 +742,7 @@
         if (loadVersion !== pictureLoadVersion) return;
         picturePendingElapsed = null;
         window.picRivalsRevealMatchScreen?.();
-        $("msg").textContent = "REVEAL TILES THEN SPELL THE ANSWER · HOLD DEL TO CLEAR";
+        $("msg").textContent = "";
         start = performance.now() - Math.max(0, Number(saved?.elapsedMs) || 0);
         if (saved) {
           intro = false;
