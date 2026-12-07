@@ -222,6 +222,7 @@
           window.BATTLE_PICZ_MATCH = next;
           window.startBattlePicz(next);
         } catch (error) {
+          if (window.picRivalsReturnFromRemovedMatch?.(error)) return;
           button.disabled = false;
           button.textContent = "TRY AGAIN";
           $("msg").textContent = error.message || "COULD NOT START NEXT ROUND";

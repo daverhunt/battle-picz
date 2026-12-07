@@ -66,6 +66,9 @@
       <button type="button" class="settings-row settings-test-push">Send test alert</button>
       <button type="button" class="settings-logout">↪ LOG OUT</button>
       <p class="settings-logout-status" role="status" aria-live="polite"></p>
+      <p><a href="/privacy.html">Privacy Policy</a></p>
+      <button type="button" class="settings-logout settings-delete-account">Delete account</button>
+      <p class="settings-delete-status" role="status" aria-live="polite"></p>
       <p class="settings-version">PIC RIVALS · TEST BUILD</p>
     </div>
     <div class="settings-modal" hidden>
@@ -164,7 +167,7 @@
     } finally { finish(); screen.hidden = false; }
   }
 
-  const logoutButton = screen.querySelector('.settings-logout');
+  const logoutButton = screen.querySelector('.settings-logout:not(.settings-delete-account)');
   logoutButton.onclick = async () => {
     const session = backend.readSession();
     const user = session?.user || {};
@@ -194,6 +197,27 @@
       status.textContent = error?.message || 'Could not log out. Please try again.';
       logoutButton.disabled = false;
     } finally { finish(); }
+  };
+
+  const deleteButton = screen.querySelector('.settings-delete-account');
+  deleteButton.onclick = async () => {
+    if (deleteButton.disabled || logoutButton.disabled) return;
+    if (!window.confirm('Permanently delete your Pic Rivals account? Your profile, coins, unlocks and shared battles will be removed. This cannot be undone.')) return;
+    const status = screen.querySelector('.settings-delete-status');
+    deleteButton.disabled = true;
+    logoutButton.disabled = true;
+    status.textContent = '';
+    try {
+      await window.PicRivalsInlineWait.run(deleteButton, () => backend.deleteMyAccount());
+      localStorage.removeItem('battle-picz.onboarding-complete');
+      sessionStorage.removeItem('battle-picz.pending-share-url');
+      sessionStorage.removeItem('battle-picz.pending-share-code');
+      location.replace(new URL('/', location.origin).toString());
+    } catch (error) {
+      status.textContent = error?.message || 'Could not confirm account deletion. Please try again.';
+      deleteButton.disabled = false;
+      logoutButton.disabled = false;
+    }
   };
 
   settingsButton.onclick = event => openSettings(event.currentTarget);

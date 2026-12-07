@@ -601,6 +601,11 @@
           )) return;
           returnToLobby();
         }, (error) => {
+          if (error.code === "OPPONENT_ACCOUNT_DELETED") {
+            clearProgress();
+            save.close();
+            if (window.picRivalsReturnFromRemovedMatch?.(error)) return;
+          }
           save.showError(error.message || "Could not save the round.", returnToLobby);
         });
       }

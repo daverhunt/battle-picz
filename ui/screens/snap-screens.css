@@ -141,3 +141,16 @@
 #game .match-card-timing .match-card-status {
   margin: 0;
 }
+
+#game .match-card-removed p {
+  margin: 4px 0 0;
+  color: #3b567a;
+  font: 12px/1.35 Arial, sans-serif;
+}
+#game .match-card-removed .match-card-primary[data-action="remove-ended"] {
+  background: linear-gradient(#c43844, #ab2637);
+  border-color: #f3757a;
+  color: #fff;
+  text-shadow: 0 1px #791b29;
+  box-shadow: inset 0 1px #ffffff40, 0 2px #871e2c;
+}
