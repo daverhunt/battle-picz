@@ -148,9 +148,9 @@
   font: 12px/1.35 Arial, sans-serif;
 }
 #game .match-card-removed .match-card-primary[data-action="remove-ended"] {
-  background: linear-gradient(#eef7ff, #c5dff6);
-  border-color: #f0f8ff;
-  color: #154878;
-  text-shadow: none;
-  box-shadow: 0 2px #9bbfe0;
+  background: linear-gradient(#c43844, #ab2637);
+  border-color: #f3757a;
+  color: #fff;
+  text-shadow: 0 1px #791b29;
+  box-shadow: inset 0 1px #ffffff40, 0 2px #871e2c;
 }
