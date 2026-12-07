@@ -59,12 +59,13 @@
     <div id="start-game-menu" class="start-game-menu" hidden>
       <section class="start-game-card" role="dialog" aria-modal="true" aria-labelledby="start-game-title">
         <button class="start-game-close" type="button" aria-label="Close">×</button>
-        <div class="start-game-symbol" aria-hidden="true">🎮</div>
-        <h2 id="start-game-title">START A GAME</h2>
+        <h2 id="start-game-title">Start a game</h2>
         <p>Who are you playing?</p>
-        <button class="matches-new" type="button"><span aria-hidden="true">👥</span><span><strong>CHALLENGE A FRIEND</strong><small>Invite someone with a link</small></span><b aria-hidden="true">›</b></button>
-        <button class="matches-random" type="button"><span aria-hidden="true">🎲</span><span><strong>RANDOM OPPONENT</strong><small>Find someone new to play</small></span><b aria-hidden="true">›</b></button>
-        <button class="matches-code" type="button"><span aria-hidden="true">⌗</span><span><strong>ENTER CODE</strong><small>Join a friend's challenge</small></span><b aria-hidden="true">›</b></button>
+        <div class="start-game-options">
+          <button class="matches-new" type="button"><span aria-hidden="true">👥</span><span><strong>Challenge a friend</strong><small>Invite someone with a link</small></span><b aria-hidden="true">›</b></button>
+          <button class="matches-random" type="button"><span aria-hidden="true">🎲</span><span><strong>Random opponent</strong><small>Find someone new to play</small></span><b aria-hidden="true">›</b></button>
+          <button class="matches-code" type="button"><span aria-hidden="true">⌗</span><span><strong>Enter code</strong><small>Join a friend's challenge</small></span><b aria-hidden="true">›</b></button>
+        </div>
       </section>
     </div>
     <div class="weekly-summary" hidden>

@@ -26,7 +26,7 @@ async function run() {
     args:process.env.PIC_RIVALS_BROWSER_PATH ? ['--no-sandbox','--disable-dev-shm-usage'] : []
   });
   try {
-    for (const width of [375, 320]) {
+    for (const width of [393, 320]) {
       const context = await browser.newContext({viewport:{width,height:812},isMobile:true,hasTouch:true,deviceScaleFactor:2});
       const page = await context.newPage();
       const errors=[];
@@ -337,6 +337,18 @@ async function run() {
       await invite.getByRole('heading',{name:'Round 1 complete!'}).waitFor({state:'visible'});
       await invite.getByRole('button',{name:'Close invite'}).click();
       await startPage.locator('.matches-start').click();
+      const startLayout=await startPage.locator('.start-game-options').evaluate(panel=>{
+        const bounds=panel.getBoundingClientRect();
+        const rows=[...panel.querySelectorAll('button')];
+        return rows.length===3 && rows.every(row=>{
+          const box=row.getBoundingClientRect();
+          const style=getComputedStyle(row);
+          return box.left>=bounds.left+10 && box.right<=bounds.right-10 &&
+            box.height>=54 && box.height<=64 && style.backgroundColor==='rgba(0, 0, 0, 0)' &&
+            style.backgroundImage==='none';
+        });
+      });
+      assert.ok(startLayout,'start options share one inset panel with compact, flat rows');
       await startPage.locator('.matches-code').click();
       const codeDialog=startPage.locator('.snap-join-dialog[open]');
       await codeDialog.getByLabel('Challenge code').fill('ABCDEF');
