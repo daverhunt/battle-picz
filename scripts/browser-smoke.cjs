@@ -282,6 +282,7 @@ async function run() {
               completeAuthRedirect:async()=>null,
               getWeeklyDashboard:async()=>({
                 matches:[{id:'score-fixture',match:{seed:'score-seed',status:'active',game_config:{}},bucket:'your-turn',action:'play',currentRound:2,myRoundsWon:2,theirRoundsWon:1,lastPlayedAt:Date.now()-2*3600000,roundConfig:{category:'FOOD',difficulty:'easy'},opponent:{profiles:{display_name:'Gemma hols'}}},
+                  {id:'waiting-without-invite',match:{seed:'prior-seed',status:'waiting',game_config:{}},bucket:'waiting',action:'waiting',currentRound:1,myRoundsWon:12,theirRoundsWon:34,lastPlayedAt:Date.now()-3600000},
                   {id:'waiting-fixture',match:{seed:'waiting-seed',status:'waiting',invite_code:'ABCDEF',created_at:new Date(Date.now()-3600000).toISOString(),game_config:{}},bucket:'waiting',action:'waiting',currentRound:1,myRoundsWon:0,theirRoundsWon:0}],
                 profile:{coins:503},current:{end:Date.now()+60000,wins:2,losses:1,draws:0,matchesPlayed:3,opponentsPlayed:2,roundsPlayed:4,coins:20},previous:null
               }),
@@ -306,17 +307,35 @@ async function run() {
       await startPage.locator('.match-card-age').filter({hasText:/^2h ago$/}).waitFor();
       assert.equal(await startPage.locator('.match-card-avatar .player-initials').textContent(), 'GH');
       await startPage.locator('[data-tab="waiting"]').click();
-      const waitingButton = startPage.getByRole('button',{name:/^waiting$/i});
+      const waitingButtons = startPage.getByRole('button',{name:/^waiting$/i});
+      const waitingButton = waitingButtons.last();
       const shareInvite = startPage.getByRole('button',{name:/^share invite$/i});
       assert.ok(await waitingButton.isDisabled());
       assert.ok(await shareInvite.isEnabled());
-      const row = startPage.locator('.match-card').filter({has:waitingButton});
-      const rowBox = await row.boundingBox();
-      const scoreBox = await row.locator('.match-card-score').boundingBox();
+      const rows = startPage.locator('.match-card');
+      assert.equal(await rows.count(), 2);
+      const firstRow = await rows.first().boundingBox();
+      const inviteRow = await rows.last().boundingBox();
+      const firstScore = rows.first().locator('.match-card-score');
+      const inviteScore = rows.last().locator('.match-card-score');
+      assert.deepEqual(await firstScore.locator('b').allTextContents(), ['12','34']);
+      assert.equal(firstRow.height, inviteRow.height);
+      const scoreBox = await inviteScore.boundingBox();
+      const firstDash = await firstScore.locator('.match-card-score-separator').boundingBox();
+      const inviteDash = await inviteScore.locator('.match-card-score-separator').boundingBox();
+      assert.equal(firstDash.x, inviteDash.x);
+      const scoreFits = await firstScore.evaluate(el => {
+        const digits = [...el.querySelectorAll('b')].map(b => b.getBoundingClientRect());
+        const dash = el.querySelector('.match-card-score-separator').getBoundingClientRect();
+        return digits[0].right <= dash.left && digits[1].left >= dash.right &&
+          el.scrollWidth <= el.clientWidth;
+      });
+      assert.ok(scoreFits);
+      assert.ok(Math.abs(inviteRow.y + inviteRow.height/2 - scoreBox.y - scoreBox.height/2) < 1);
+      const waitingBox = await waitingButton.boundingBox();
       const inviteBox = await shareInvite.boundingBox();
-      assert.ok(inviteBox.y >= scoreBox.y + scoreBox.height);
-      assert.ok(Math.abs(inviteBox.x + inviteBox.width/2 - scoreBox.x - scoreBox.width/2) < 1);
-      assert.ok(Math.abs(rowBox.y + rowBox.height/2 - scoreBox.y - scoreBox.height/2) < 1);
+      assert.ok(inviteBox.y >= waitingBox.y + waitingBox.height);
+      assert.ok(inviteBox.y + inviteBox.height <= inviteRow.y + inviteRow.height);
       await startPage.locator('[data-tab="your-turn"]').click();
       await startPage.evaluate(()=>{
         const original=window.battlePiczBackend.getMatchContext.bind(window.battlePiczBackend);
