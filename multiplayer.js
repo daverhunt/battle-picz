@@ -440,7 +440,14 @@
         + 'players:match_players!match_players_match_id_fkey(user_id,player_no,total_score,accepted_at,profiles!match_players_user_id_fkey(display_name,power_bomb,power_remove,power_reveal)),'
         + 'turns:match_turns!match_turns_match_id_fkey(user_id,round_no,score,answers,ghost_timeline,is_final,completed_at)';
       const rows = await this.request(`matches?id=eq.${encodeURIComponent(matchId)}&select=${select}&turns.order=round_no&players.order=player_no`);
-      if (!rows?.[0]) throw new Error('Match not found');
+      if (!rows?.[0]) {
+        if (await this.hasRemovedMatchNotice(matchId).catch(() => false)) {
+          const error = new Error('This match ended because your opponent deleted their account.');
+          error.code = 'OPPONENT_ACCOUNT_DELETED';
+          throw error;
+        }
+        throw new Error('Match not found');
+      }
       const {players, turns, ...match} = rows[0];
       const userId = session.user?.id;
       const me = players.find(player => player.user_id === userId);
@@ -637,6 +644,27 @@
 
     async getMatchesDashboard() {
       return (await this.readLobby()).items;
+    }
+
+    async getRemovedMatchNotices(matchId = null) {
+      if (matchId && !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(matchId)) return [];
+      try {
+        const rows = await this.rpc('removed_match_notices', {p_match_id:matchId});
+        return Array.isArray(rows) ? rows.map(row => row.match_id) : [];
+      } catch (error) {
+        // During rollout the notice RPC may be absent from the backend.
+        if (error?.status === 404) return [];
+        throw error;
+      }
+    }
+
+    async hasRemovedMatchNotice(matchId) {
+      if (!matchId) return false;
+      return (await this.getRemovedMatchNotices(matchId)).length > 0;
+    }
+
+    removeEndedMatch(matchId) {
+      return this.rpc('remove_ended_match', {p_match_id:matchId});
     }
 
     hasAcknowledgedWeeklySummary(weekStart) {

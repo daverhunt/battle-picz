@@ -978,3 +978,18 @@ test('account deletion preserves the session if the server cannot confirm deleti
   assert.equal(storage.getItem(SESSION_KEY),null);
   assert.equal(storage.getItem(MATCH_KEY),null);
 });
+
+test('match lookup distinguishes a removed opponent from an unknown match', async () => {
+  const matchId = '76abb01b-efaa-4ad9-8b76-3357dee75c92';
+  const client = new BattlePiczBackend();
+  client.ensureSession = async () => ({user:{id:'survivor'}});
+  client.request = async () => [];
+  client.rpc = async (name,args) => {
+    assert.equal(name,'removed_match_notices');
+    assert.deepEqual(args,{p_match_id:matchId});
+    return [{match_id:matchId}];
+  };
+  await assert.rejects(client.getMatchContext(matchId), {code:'OPPONENT_ACCOUNT_DELETED'});
+  client.rpc = async () => [];
+  await assert.rejects(client.getMatchContext(matchId), /Match not found/);
+});

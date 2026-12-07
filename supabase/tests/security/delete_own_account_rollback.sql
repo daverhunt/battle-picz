@@ -36,6 +36,20 @@ begin
       or not exists(select 1 from public.matches where id = unrelated_match) then
     raise exception 'Deletion removed unrelated data';
   end if;
+  perform public.remove_ended_match(shared_match);
+  if exists(select 1 from public.removed_match_notices()) then
+    raise exception 'Deleting player received a notice';
+  end if;
+  perform set_config('request.jwt.claim.sub',other_player::text,true);
+  perform set_config('request.jwt.claims',jsonb_build_object('sub',other_player)::text,true);
+  if (select count(*) from public.removed_match_notices() where match_id = shared_match) <> 1 then
+    raise exception 'Remaining player did not receive one notice';
+  end if;
+  perform public.remove_ended_match(shared_match);
+  perform public.remove_ended_match(shared_match);
+  if exists(select 1 from private.removed_match_notices where match_id = shared_match) then
+    raise exception 'Remove did not delete the ended-match row';
+  end if;
 end;
 $test$;
 rollback;

@@ -256,6 +256,18 @@
     </article>`;
   }
 
+  let endedMatchIds = [];
+  function renderEndedMatch(matchId) {
+    return `<article class="match-card match-card-removed">
+      <div class="match-card-avatar" aria-hidden="true"><span class="player-initials">?</span></div>
+      <div class="match-card-details">
+        <div class="match-card-top"><strong>Opponent</strong></div>
+        <p>Your opponent deleted their account.</p>
+      </div>
+      <button type="button" class="match-card-primary" data-action="remove-ended" data-id="${escapeHtml(matchId)}">Remove</button>
+    </article>`;
+  }
+
   function emptyMessage(tab) {
     if (tab === 'your-turn') return ['You’re all caught up', 'Start a new battle or check games waiting on friends.'];
     if (tab === 'waiting') return ['Nobody’s keeping you waiting', 'Battles you’ve played or invited friends to will appear here.'];
@@ -265,18 +277,20 @@
   function render() {
     const keys = ['your-turn', 'waiting', 'completed'];
     const counts = Object.fromEntries(keys.map(key => [key, matches.filter(item => item.bucket === key).length]));
+    counts['your-turn'] += endedMatchIds.length;
     tabs.forEach(tab => {
       tab.classList.toggle('active', tab.dataset.tab === activeTab);
       tab.querySelector('b').textContent = counts[tab.dataset.tab];
     });
     const visible = matches.filter(item => item.bucket === activeTab);
     state.hidden = true;
-    if (!visible.length) {
+    const ended = activeTab === 'your-turn' ? endedMatchIds : [];
+    if (!visible.length && !ended.length) {
       const [title, copy] = emptyMessage(activeTab);
       list.innerHTML = `<div class="matches-empty"><span>⚔</span><strong>${title}</strong><p>${copy}</p></div>`;
       return;
     }
-    list.innerHTML = visible.map(renderCard).join('');
+    list.innerHTML = ended.map(renderEndedMatch).join('') + visible.map(renderCard).join('');
   }
 
   if (practice?.showLobby) {
@@ -398,11 +412,21 @@
     state.textContent = (error?.message || 'Connection lost. Your player has been kept.') + ' Pull down and release to retry, or use Settings to sign in.';
   }
 
+  window.picRivalsReturnFromRemovedMatch = error => {
+    if (error?.code !== 'OPPONENT_ACCOUNT_DELETED') return false;
+    returnToLobby();
+    return true;
+  };
+
   async function loadMatches(message = 'Loading battles…') {
     if (busy) return;
     setBusy(true, message);
     try {
-      const dashboard = await backend.getWeeklyDashboard();
+      const [dashboard, ended] = await Promise.all([
+        backend.getWeeklyDashboard(),
+        backend.getRemovedMatchNotices().catch(() => endedMatchIds)
+      ]);
+      endedMatchIds = ended;
       matches = dashboard.matches.map(exposeUnreadRoundResult);
       currentWeek = dashboard.current;
       previousWeek = dashboard.previous;
@@ -536,6 +560,22 @@
   list.onclick = async event => {
     const button = event.target.closest('button[data-action]');
     if (!button || busy) return;
+    if (button.dataset.action === 'remove-ended') {
+      const matchId = button.dataset.id;
+      setBusy(true, undefined, button);
+      try {
+        await backend.removeEndedMatch(matchId);
+        // Fetch the next ended match when removing one from a full page.
+        if (endedMatchIds.length === 20) refreshOnOpen = true;
+        endedMatchIds = endedMatchIds.filter(id => id !== matchId);
+        render();
+      } catch (error) {
+        showError(error);
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
     const item = matches.find(candidate => candidate.id === button.dataset.id);
     if (!item) return;
     const action = button.dataset.action;
@@ -562,7 +602,11 @@
         return await openMatch({ id: rematch.match_id });
       }
     } catch (error) {
-      showError(error);
+      if (error?.code !== 'OPPONENT_ACCOUNT_DELETED' &&
+          await backend.hasRemovedMatchNotice(item.id).catch(() => false)) {
+        error = {code:'OPPONENT_ACCOUNT_DELETED'};
+      }
+      if (!window.picRivalsReturnFromRemovedMatch(error)) showError(error);
     } finally {
       setBusy(false);
     }
@@ -616,7 +660,7 @@
       await backend.finalizeWeeklyTournaments();
       await showMatch(await backend.getMatchContext(matchId), params);
     } catch (error) {
-      showError(error);
+      if (!window.picRivalsReturnFromRemovedMatch(error)) showError(error);
     } finally {
       setBusy(false);
     }
@@ -699,6 +743,22 @@
     window.BATTLE_PICZ_MATCH = nextContext;
     return resultContext;
   };
+
+  let checkingRemovedMatch = false;
+  document.addEventListener('visibilitychange', async () => {
+    const matchId = matchContext?.match?.id;
+    if (document.hidden || !matchId || panel.classList.contains('show') || checkingRemovedMatch) return;
+    checkingRemovedMatch = true;
+    try {
+      if (await backend.hasRemovedMatchNotice(matchId) && matchContext?.match?.id === matchId) {
+        window.picRivalsReturnFromRemovedMatch({code:'OPPONENT_ACCOUNT_DELETED'});
+      }
+    } catch {
+      // Connection recovery remains with the next game action.
+    } finally {
+      checkingRemovedMatch = false;
+    }
+  });
 
   function startApplication() {
     if (applicationStarted) return;

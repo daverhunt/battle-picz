@@ -300,11 +300,20 @@ async function run() {
               getProfile:async()=>({coins:503,display_name:'Dave',power_bomb:2,power_remove:10,power_reveal:5}),
               createChallenge:async()=>{await new Promise(r=>setTimeout(r,1100));return {match_id:'test-match',invite_code:'ABCDEF',share_url:location.origin+'/?challenge=ABCDEF'};},
               getMatch:async()=>({id:'test-match',seed:'test-seed',status:'waiting'}),
-              getMatchContext:async()=>{
+              getMatchContext:async id=>{
+                if(id==='deleted-fixture'){
+                  sessionStorage.setItem('removed-fixture','shown');
+                  throw Object.assign(new Error('Opponent account deleted'),{code:'OPPONENT_ACCOUNT_DELETED'});
+                }
                 await new Promise(r=>setTimeout(r,1300));
                 return {match:{id:'test-match',seed:'test-seed',status:'waiting'},me:{user_id:'test-player',profiles:{display_name:'Test',power_bomb:5,power_remove:5,power_reveal:5}},opponent:null,roundResults:[],currentRound:1,canChoose:true,canPlay:false,roundConfig:null};
               },
-              rpc:async name=>name==='list_categories'?{coins:503,categories:[{id:'FOOD',name:'Food',price:0,owned:true,pictureCount:100}]}:null
+              rpc:async name=>{
+                if(name==='removed_match_notices') return sessionStorage.getItem('removed-fixture')==='shown' ? [{match_id:'deleted-fixture'}] : [];
+                if(name==='remove_ended_match') return sessionStorage.setItem('removed-fixture','removed');
+                if(name==='list_categories') return {coins:503,categories:[{id:'FOOD',name:'Food',price:0,owned:true,pictureCount:100}]};
+                return null;
+              }
             });
           })();`;
         await r.fulfill({contentType:'text/javascript',body:original+'\n'+stub});
@@ -489,6 +498,16 @@ async function run() {
       await startPage.locator('.snap-invite-card').waitFor();
       assert.equal(await saveDialog.count(),0);
       assert.equal(await startPage.evaluate(()=>window.__submitCalls),1,'confirm a saved turn without submitting it again');
+      await startPage.goto(url+'?matchId=deleted-fixture',{waitUntil:'domcontentloaded'});
+      await startPage.waitForURL(url);
+      const removalNotice = startPage.locator('.match-card-removed');
+      await removalNotice.getByText('Your opponent deleted their account.').waitFor();
+      assert.equal(await removalNotice.locator('.match-card-meta,.match-card-score').count(),0);
+      await removalNotice.getByRole('button',{name:'Remove',exact:true}).click();
+      await removalNotice.waitFor({state:'hidden'});
+      await startPage.reload();
+      await startPage.locator('.match-card-score').waitFor();
+      assert.equal(await removalNotice.isVisible(),false);
       assert.deepEqual(startErrors,[],'mock multiplayer start must not throw');
       await startPage.close();
       await context.close();

@@ -75,6 +75,8 @@
             onlineContext.roundConfig = await saveCategoryRound(key);
             if (onlineContext.roundConfig?.category) roundCategory = onlineContext.roundConfig.category;
           } catch (error) {
+            if (await window.battlePiczBackend.hasRemovedMatchNotice?.(MATCH_ID).catch(() => false) &&
+                window.picRivalsReturnFromRemovedMatch?.({code:"OPPONENT_ACCOUNT_DELETED"})) return;
             $("chooserPlayer").textContent = error.message;
             return;
           }
