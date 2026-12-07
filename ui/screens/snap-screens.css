@@ -55,7 +55,6 @@
 #game .category-chooser #chooserPlayer {
   display: block; margin: 2px 4px 11px; color: #405a7c; text-align: left;
 }
-#game.match-booting .category-chooser #chooserPlayer { display: none; }
 #game .category-chooser .category-random .category-card-badge {
   flex: 1; max-width: none; min-height: 35px; font-size: 14px;
 }

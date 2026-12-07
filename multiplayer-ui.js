@@ -121,7 +121,7 @@
   const inviteBanner = panel.querySelector('.invite-banner');
   const inviteCodeLabel = panel.querySelector('.invite-banner-code');
   const joinButton = panel.querySelector('.invite-join');
-  panel.querySelector('.matches-shop').onclick = () => window.openPicRivalsShop?.();
+  panel.querySelector('.matches-shop').onclick = event => window.openPicRivalsShop?.(event.currentTarget);
   // Category chooser uses the exact same controls/behaviour as the lobby.
   // Keep one shared shop implementation and one native-IAP modal.
   document.querySelector('.category-add-coins')?.addEventListener('click', () => panel.querySelector('.matches-add-coins')?.click());
@@ -361,12 +361,19 @@
   function notifyAboutNudges() { /* Background push handles delivery. */ }
 
   let finishBusy = () => {};
+  let refreshOnOpen = false;
   function setBusy(value, message, button) {
     finishBusy();
     busy = value;
     panel.classList.toggle('is-busy', value);
     list.setAttribute('aria-busy', String(value));
-    if (!value) return;
+    if (!value) {
+      if (refreshOnOpen) {
+        refreshOnOpen = false;
+        void loadMatches();
+      }
+      return;
+    }
     if (button) {
       finishBusy = window.PicRivalsInlineWait.begin(button);
       return;
@@ -409,7 +416,8 @@
     panel.classList.add('show');
     window.picRivalsRevealMatchScreen?.();
     trigger.hidden = true;
-    loadMatches();
+    if (busy) refreshOnOpen = true;
+    else loadMatches();
   }
 
   function close() {
@@ -497,23 +505,26 @@
     showWeeklySummary(currentWeek, true);
   };
   const continueWeek = panel.querySelector('.weekly-continue');
-  weeklySummary.querySelector('.snap-dialog-close').onclick = () => continueWeek.click();
-  continueWeek.onclick = async () => {
+  const closeWeek = weeklySummary.querySelector('.snap-dialog-close');
+  async function dismissWeek(event) {
+    if (weeklySummary.querySelector('[data-pending="true"]')) return;
     const acknowledged = shownSummaryKey;
-    weeklySummary.hidden = true;
     shownSummaryKey = '';
-    if (!acknowledged) return;
-    const key = `battle-picz.week-summary.${acknowledged}`;
-    localStorage.setItem(key, 'shown');
-    const weekStart = acknowledged.slice(-10);
-    try {
-      await backend.acknowledgeWeeklySummary(weekStart);
-    } catch (error) {
-      console.warn('Will retry syncing weekly summary acknowledgement', error);
+    if (acknowledged) {
+      const key = `battle-picz.week-summary.${acknowledged}`;
+      localStorage.setItem(key, 'shown');
+      try {
+        await window.PicRivalsInlineWait.run(event.currentTarget, () =>
+          backend.acknowledgeWeeklySummary(acknowledged.slice(-10)));
+      } catch (error) {
+        console.warn('Will retry syncing weekly summary acknowledgement', error);
+      }
     }
-  };
+    weeklySummary.hidden = true;
+  }
+  closeWeek.onclick = continueWeek.onclick = dismissWeek;
 
-  window.PicRivalsInitStartGame({panel, backend, isBusy: () => busy, setBusy, showError, matchUrl});
+  window.PicRivalsInitStartGame({panel, backend, isBusy: () => busy, setBusy, showError, openMatch});
 
   list.onclick = async event => {
     const button = event.target.closest('button[data-action]');
@@ -522,12 +533,13 @@
     if (!item) return;
     const action = button.dataset.action;
     if (action === 'share') return shareChallenge(shareUrl(item));
-    if (action === 'play' || action === 'choose' || (action === 'result' && item.bucket !== 'completed')) return window.PicRivalsInlineWait.navigate(button,()=>location.assign(matchUrl(item)));
-    setBusy(true, action === 'rematch' ? 'Creating rematch…' : 'Accepting challenge…',button);
+
+    setBusy(true, undefined, button);
     try {
+      if (['play', 'choose', 'result'].includes(action)) return await openMatch(item, item.resultRound);
       if (action === 'accept') {
         await backend.acceptMatch(item.id);
-        return location.assign(matchUrl(item));
+        return await openMatch(item);
       }
       if (action === 'nudge') {
         await backend.sendNudge(item.id);
@@ -540,8 +552,7 @@
       }
       if (action === 'rematch') {
         const rematch = await backend.createRematch(item.id);
-        const match = await backend.getMatch(rematch.match_id);
-        return location.assign(matchUrl({ id: rematch.match_id, match }));
+        return await openMatch({ id: rematch.match_id });
       }
     } catch (error) {
       showError(error);
@@ -561,7 +572,8 @@
       setBusy(true, 'Joining challenge…',joinButton);
       try {
         const match = await backend.joinChallenge(inviteCode);
-        location.assign(matchUrl({ id: match.id, match }));
+        await openMatch({ id: match.id });
+        inviteBanner.hidden = true;
       } catch (error) {
         showError(error);
       } finally { setBusy(false); }
@@ -569,100 +581,115 @@
     loadMatches();
   }
 
-  async function initialiseMatch() {
-    const notificationParams = new URLSearchParams(location.search);
-    const matchId = notificationParams.get('matchId');
-    if (!matchId) {
-      open();
-      return;
+  async function openMatch(item, requestedRound) {
+    await backend.finalizeWeeklyTournaments();
+    const context = await backend.getMatchContext(item.id);
+    const url = new URL(matchUrl({ id: item.id, match: context.match }));
+    url.searchParams.delete('screen');
+    url.searchParams.delete('round');
+    if (requestedRound) {
+      url.searchParams.set('screen', 'results');
+      url.searchParams.set('round', requestedRound);
     }
+    history.pushState(history.state, '', url);
+    window.addEventListener('popstate', () => location.reload(), { once: true });
+    MATCH_ID = item.id;
+    MATCH_SEED = context.match.seed;
+    ROUND_MS = LIVE_ROUND_MS;
+    await showMatch(context, url.searchParams);
+  }
+
+  async function initialiseMatch() {
+    const params = new URLSearchParams(location.search);
+    const matchId = params.get('matchId');
+    if (!matchId) return open();
+    panel.classList.add('show');
+    setBusy(true, 'Connecting…');
     try {
       await backend.finalizeWeeklyTournaments();
-      matchContext = await backend.getMatchContext(matchId);
-      window.BATTLE_PICZ_MATCH = matchContext;
-      const ownNameValue = matchContext.me?.profiles?.display_name || 'YOU';
-      const opponentNameValue = matchContext.opponent?.profiles?.display_name || 'OPPONENT';
-      const ownLabel = document.querySelector('.pname.me');
-      const opponentLabel = document.querySelector('.pname.opp');
-      if (ownLabel) { ownLabel.textContent = ownNameValue; ownLabel.title = ownNameValue; ownLabel.setAttribute("aria-label", ownNameValue); }
-      if (opponentLabel) { opponentLabel.textContent = opponentNameValue; opponentLabel.title = opponentNameValue; opponentLabel.setAttribute("aria-label", opponentNameValue); }
-      const summaryOwnLabel = document.querySelector('.summary-players > span:first-child');
-      const summaryOpponentLabel = document.querySelector('.summary-players > span:last-child');
-      if (summaryOwnLabel) summaryOwnLabel.textContent = ownNameValue;
-      if (summaryOpponentLabel) summaryOpponentLabel.textContent = opponentNameValue;
-      const seenRoundKey = `battle-picz.seen-round.${matchId}`;
-      const lastCompletedRound = matchContext.roundResults.length;
-      const lastSeenRound = Number(localStorage.getItem(seenRoundKey) || 0);
-      const requestedRound = Number(notificationParams.get('round'));
-      if (notificationParams.get('screen') === 'results' &&
-          Number.isSafeInteger(requestedRound) && requestedRound > 0 &&
-          requestedRound <= lastCompletedRound) {
-        const resultContext = backend.contextForRound(matchContext, requestedRound);
-        if (resultContext.ownTurn && resultContext.opponentTurn) {
-          window.BATTLE_PICZ_MATCH = resultContext;
-          window.BATTLE_PICZ_NEXT_CONTEXT = matchContext;
-          close();
-          window.showBattlePiczMatchResult?.(resultContext);
-          return;
-        }
-      }
-      // A turn notification targets the currently playable round. If it is stale,
-      // use the normal results/waiting flow rather than replaying a submitted turn.
-      if (notificationParams.get('screen') === 'game' &&
-          ((matchContext.canChoose && !matchContext.roundConfig) || matchContext.canPlay)) {
-        close();
-        window.startBattlePicz?.(matchContext);
-      } else if (lastCompletedRound > lastSeenRound) {
-        const nextContext = matchContext;
-        const resultContext = backend.contextForRound(matchContext, lastCompletedRound);
-        window.BATTLE_PICZ_MATCH = resultContext;
-        window.BATTLE_PICZ_NEXT_CONTEXT = nextContext;
-        window.showBattlePiczMatchResult?.(resultContext);
-      } else if (matchContext.match.status === 'complete') {
-        window.BATTLE_PICZ_MATCH = matchContext;
-        window.showBattlePiczMatchResult?.(matchContext);
-      } else if (matchContext.ownTurn) {
-        window.BattlePiczProgress?.clear(localStorage, matchId, matchContext.currentRound || 1);
-        if (matchContext.opponentTurn) {
-          window.showBattlePiczMatchResult?.(matchContext);
-        } else {
-          open('waiting');
-          state.hidden = false;
-          state.className = 'matches-state success';
-          state.textContent = matchContext.opponent
-            ? 'Round saved. Your friend’s turn now.'
-            : 'Round saved. Send the invite link and wait for your friend.';
-        }
-      } else if ((matchContext.canChoose && !matchContext.roundConfig) || matchContext.canPlay) {
-        close();
-        window.startBattlePicz?.(matchContext);
-      } else {
-        open('waiting');
-      }
+      await showMatch(await backend.getMatchContext(matchId), params);
     } catch (error) {
-      panel.classList.add('show');
-      window.picRivalsRevealMatchScreen?.();
-      trigger.hidden = true;
       showError(error);
+    } finally {
+      setBusy(false);
     }
   }
 
-  window.battlePiczSaveRound = async payload => {
-    if (!matchContext) throw new Error('Match is not ready');
-    const matchId = matchContext.match.id;
-    let nextContext;
-    try {
-      await backend.submitTurn(matchId, payload.roundNo, payload.score,
-        payload.answers, payload.ghostTimeline, false);
-    } catch (error) {
-      nextContext = await backend.getMatchContext(matchId).catch(() => null);
-      if (!nextContext || !backend.contextForRound(nextContext, payload.roundNo).ownTurn) throw error;
+  async function showMatch(context, notificationParams) {
+    matchContext = context;
+    const matchId = context.match.id || MATCH_ID;
+    window.BATTLE_PICZ_MATCH = matchContext;
+    const ownNameValue = matchContext.me?.profiles?.display_name || 'YOU';
+    const opponentNameValue = matchContext.opponent?.profiles?.display_name || 'OPPONENT';
+    const ownLabel = document.querySelector('.pname.me');
+    const opponentLabel = document.querySelector('.pname.opp');
+    if (ownLabel) { ownLabel.textContent = ownNameValue; ownLabel.title = ownNameValue; ownLabel.setAttribute("aria-label", ownNameValue); }
+    if (opponentLabel) { opponentLabel.textContent = opponentNameValue; opponentLabel.title = opponentNameValue; opponentLabel.setAttribute("aria-label", opponentNameValue); }
+    const summaryOwnLabel = document.querySelector('.summary-players > span:first-child');
+    const summaryOpponentLabel = document.querySelector('.summary-players > span:last-child');
+    if (summaryOwnLabel) summaryOwnLabel.textContent = ownNameValue;
+    if (summaryOpponentLabel) summaryOpponentLabel.textContent = opponentNameValue;
+    const seenRoundKey = `battle-picz.seen-round.${matchId}`;
+    const lastCompletedRound = matchContext.roundResults.length;
+    const lastSeenRound = Number(localStorage.getItem(seenRoundKey) || 0);
+    const requestedRound = Number(notificationParams.get('round'));
+    if (notificationParams.get('screen') === 'results' &&
+        Number.isSafeInteger(requestedRound) && requestedRound > 0 &&
+        requestedRound <= lastCompletedRound) {
+      const resultContext = backend.contextForRound(matchContext, requestedRound);
+      if (resultContext.ownTurn && resultContext.opponentTurn) {
+        window.BATTLE_PICZ_MATCH = resultContext;
+        window.BATTLE_PICZ_NEXT_CONTEXT = matchContext;
+        close();
+        window.showBattlePiczMatchResult?.(resultContext);
+        return;
+      }
     }
-    nextContext ||= await backend.getMatchContext(matchId);
+    // A turn notification targets the currently playable round. If it is stale,
+    // use the normal results/waiting flow rather than replaying a submitted turn.
+    if (notificationParams.get('screen') === 'game' &&
+        ((matchContext.canChoose && !matchContext.roundConfig) || matchContext.canPlay)) {
+      await window.startBattlePicz?.(matchContext);
+      close();
+    } else if (lastCompletedRound > lastSeenRound) {
+      const nextContext = matchContext;
+      const resultContext = backend.contextForRound(matchContext, lastCompletedRound);
+      window.BATTLE_PICZ_MATCH = resultContext;
+      window.BATTLE_PICZ_NEXT_CONTEXT = nextContext;
+      close();
+      window.showBattlePiczMatchResult?.(resultContext);
+    } else if (matchContext.match.status === 'complete') {
+      window.BATTLE_PICZ_MATCH = matchContext;
+      close();
+      window.showBattlePiczMatchResult?.(matchContext);
+    } else if (matchContext.ownTurn) {
+      window.BattlePiczProgress?.clear(localStorage, matchId, matchContext.currentRound || 1);
+      if (matchContext.opponentTurn) {
+        close();
+        window.showBattlePiczMatchResult?.(matchContext);
+      } else {
+        open('waiting');
+        state.hidden = false;
+        state.className = 'matches-state success';
+        state.textContent = matchContext.opponent
+          ? 'Round saved. Your friend’s turn now.'
+          : 'Round saved. Send the invite link and wait for your friend.';
+      }
+    } else if ((matchContext.canChoose && !matchContext.roundConfig) || matchContext.canPlay) {
+      await window.startBattlePicz?.(matchContext);
+      close();
+    } else {
+      open('waiting');
+    }
+  }
+
+  window.battlePiczSaveRound = async (payload, setMessage) => {
+    if (!matchContext) throw new Error('Match is not ready');
+    const nextContext = await window.picRivalsPersistRound(backend, matchContext.match.id, payload, setMessage);
     const resultContext = backend.contextForRound(nextContext, payload.roundNo);
     matchContext = nextContext;
     window.BATTLE_PICZ_NEXT_CONTEXT = nextContext;
-    window.BATTLE_PICZ_MATCH = matchContext;
+    window.BATTLE_PICZ_MATCH = nextContext;
     return resultContext;
   };
 

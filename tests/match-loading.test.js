@@ -22,22 +22,12 @@ function setup(match = false) {
   }
   return {window,loading,status,advance,timers,classes};
 }
-test('quick match navigation never flashes the loading inline indicator',()=>{
+test('opening a match URL never starts a standalone loading view',()=>{
   const s=setup(true);
-  s.advance(499);assert.equal(s.loading.hidden,true);
-  assert.equal(s.classes.has('match-booting-slow'),false);
-  s.window.picRivalsRevealMatchScreen();
-  s.advance(1000);assert.equal(s.loading.hidden,true);
-  assert.equal(s.classes.size,0);assert.equal(s.timers.size,0);
-});
-test('slow match bootstrap shows inline feedback, never the picture inline indicator',()=>{
-  const s=setup(true);
-  s.advance(499);assert.equal(s.loading.hidden,true);
-  assert.equal(s.classes.has('match-booting-slow'),false);
-  s.advance(1);assert.equal(s.classes.has('match-booting-slow'),true);
-  s.advance(5000);assert.equal(s.loading.hidden,true);
-  s.window.picRivalsRevealMatchScreen();
-  assert.equal(s.classes.size,0);assert.equal(s.timers.size,0);
+  s.advance(5000);
+  assert.equal(s.loading.hidden,true);
+  assert.equal(s.classes.size,0);
+  assert.equal(s.timers.size,0);
 });
 test('picture loading has its own half-second deadline, independent of bootstrap',()=>{
   const s=setup(true);s.advance(1200);

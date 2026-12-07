@@ -7,7 +7,7 @@ test('empty power-ups open paused shop; stocked and inactive inputs do not', () 
   const code = shop.slice(shop.indexOf('      function powerUpNeedsShop'), shop.indexOf('      async function showPowerUpShop'));
   for (const [count, inactive] of [[0,false],[1,false],[0,true]]) {
     const calls=[];
-    const c={intro:inactive,ended:false,powerUpBusy:false,powerUps:{bomb:count},document:{querySelector:()=>({click:()=>calls.push('pause')})},showPowerUpShop:type=>calls.push(type)};
+    const c={intro:inactive,ended:false,powerUpBusy:false,powerUps:{bomb:count},document:{querySelector:()=>({click:()=>calls.push('pause')})},pauseDialog:{querySelector:()=>({})},openPausedShop:(_button,type)=>calls.push(type)};
     vm.runInNewContext(code,c);
     assert.equal(c.powerUpNeedsShop('bomb'),inactive || count===0);
     assert.deepEqual(calls,count===0 && !inactive ? ['pause','bomb'] : []);

@@ -1,4 +1,4 @@
-window.PicRivalsInitStartGame = function ({panel, backend, isBusy, setBusy, showError, matchUrl}) {
+window.PicRivalsInitStartGame = function ({panel, backend, isBusy, setBusy, showError, openMatch}) {
   const startGameMenu = panel.querySelector('.start-game-menu');
   const closeStartGameMenu = () => {
     if (isBusy()) return;
@@ -22,16 +22,18 @@ window.PicRivalsInitStartGame = function ({panel, backend, isBusy, setBusy, show
   errorStatus.setAttribute('role','status');
   startGameMenu.querySelector('.start-game-card').append(errorStatus);
   function showStartError(error) { errorStatus.textContent=error?.message || 'Connection lost. Please try again.'; showError(error); }
+  let pendingChallenge, pendingRandom;
   panel.querySelector('.matches-new').onclick = async event => {
     if (isBusy()) return;
     errorStatus.textContent='';
     setBusy(true, 'Creating your challenge…',event.currentTarget);
     try {
-      const challenge = await backend.createChallenge({ version: 1 });
+      const challenge = pendingChallenge ||= await backend.createChallenge({ version: 1 });
       sessionStorage.setItem('battle-picz.pending-share-url', challenge.share_url);
       sessionStorage.setItem('battle-picz.pending-share-code', challenge.invite_code);
-      const match = await backend.getMatch(challenge.match_id);
-      location.assign(matchUrl({ id: challenge.match_id, match }));
+      await openMatch({ id: challenge.match_id });
+      pendingChallenge = undefined;
+      startGameMenu.hidden = true;
     } catch (error) {
       showStartError(error);
     } finally {
@@ -44,9 +46,10 @@ window.PicRivalsInitStartGame = function ({panel, backend, isBusy, setBusy, show
     errorStatus.textContent='';
     setBusy(true, 'Finding a random opponent…',event.currentTarget);
     try {
-      const result = await backend.findRandomChallenge();
-      const match = await backend.getMatch(result.match_id);
-      location.assign(matchUrl({id:result.match_id, match}));
+      const result = pendingRandom ||= await backend.findRandomChallenge();
+      await openMatch({ id: result.match_id });
+      pendingRandom = undefined;
+      startGameMenu.hidden = true;
     } catch (error) {
       showStartError(error);
     } finally {setBusy(false);}
@@ -74,6 +77,7 @@ window.PicRivalsInitStartGame = function ({panel, backend, isBusy, setBusy, show
     codeInput.value = '';
     joinStatus.hidden = true;
     startGameMenu.hidden = true;
+    joinDialog.returnValue = "";
     joinDialog.showModal();
     codeInput.focus();
   };
@@ -81,6 +85,7 @@ window.PicRivalsInitStartGame = function ({panel, backend, isBusy, setBusy, show
     if (!isBusy()) joinDialog.close();
   };
   joinDialog.addEventListener('close', () => {
+    if (joinDialog.returnValue === 'joined') return;
     startGameMenu.hidden = false;
     codeButton.focus({ preventScroll: true });
   });
@@ -95,7 +100,8 @@ window.PicRivalsInitStartGame = function ({panel, backend, isBusy, setBusy, show
     setBusy(true, 'Joining challenge…', submit);
     try {
       const match = await backend.joinChallenge(code);
-      location.assign(matchUrl({ id: match.id, match }));
+      await openMatch({ id: match.id });
+      joinDialog.close('joined');
     } catch (error) {
       joinStatus.textContent = error?.message || 'Connection lost. Please try again.';
       joinStatus.hidden = false;

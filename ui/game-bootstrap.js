@@ -40,9 +40,9 @@
         } else await loadPowerUps();
         if (context?.canPlay && context?.roundConfig) {
           roundCategory = context.roundConfig.category;
-          chooseDifficulty(context.roundConfig.difficulty);
+          await chooseDifficulty(context.roundConfig.difficulty);
         } else if (context?.canChoose && !context?.roundConfig)
-          showCategoryChooser();
+          await showCategoryChooser();
       };
       if (!MATCH_ID) {
         window.addEventListener("DOMContentLoaded", () => {

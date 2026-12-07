@@ -47,8 +47,8 @@ const initialise=uiSource.slice(uiSource.indexOf('  async function initialiseMat
 for(const [screen,round,canPlay,expected] of [['results',1,true,'result:1'],['game',2,true,'game'],['game',1,false,'result:2']]) {
  test(`notification route ${screen} round ${round}, playable=${canPlay}`, async()=>{
   const calls=[];
-  const current={me:{},opponent:{},match:{status:'active'},roundResults:[{},{}],currentRound:3,canPlay,roundConfig:{},ownTurn:null};
-  const context={URLSearchParams,location:{search:`?matchId=one&screen=${screen}&round=${round}`},backend:{finalizeWeeklyTournaments:async()=>{},getMatchContext:async()=>current,contextForRound:(ctx,r)=>({...ctx,roundNo:r,ownTurn:{},opponentTurn:{}})},window:{showBattlePiczMatchResult:c=>calls.push('result:'+c.roundNo),startBattlePicz:()=>calls.push('game')},document:{querySelector:()=>null},localStorage:{getItem:()=> '0'},close:()=>{},open:()=>calls.push('lobby'),showError:e=>{throw e;}};
+  const current={me:{},opponent:{},match:{id:'one',status:'active'},roundResults:[{},{}],currentRound:3,canPlay,roundConfig:{},ownTurn:null};
+  const context={panel:{classList:{add(){}}},setBusy(){},URLSearchParams,location:{search:`?matchId=one&screen=${screen}&round=${round}`},backend:{finalizeWeeklyTournaments:async()=>{},getMatchContext:async()=>current,contextForRound:(ctx,r)=>({...ctx,roundNo:r,ownTurn:{},opponentTurn:{}})},window:{showBattlePiczMatchResult:c=>calls.push('result:'+c.roundNo),startBattlePicz:()=>calls.push('game')},document:{querySelector:()=>null},localStorage:{getItem:()=> '0'},close:()=>{},open:()=>calls.push('lobby'),showError:e=>{throw e;}};
   vm.createContext(context);vm.runInContext(`let matchContext; ${initialise}`,context);
   await vm.runInContext('initialiseMatch()',context);
   assert.deepEqual(calls,[expected]);

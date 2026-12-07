@@ -1,15 +1,16 @@
       const QUESTION_BANKS = window.BATTLE_PICZ_QUESTIONS;
       let qs = [];
-      const SEARCH_PARAMS = new URLSearchParams(location.search),
-        MATCH_ID = SEARCH_PARAMS.get("matchId"),
+      const SEARCH_PARAMS = new URLSearchParams(location.search);
+      const LIVE_ROUND_MS = 120000;
+      let MATCH_ID = SEARCH_PARAMS.get("matchId"),
         // Live matches share their timer and score validation with production.
-        ROUND_MS = MATCH_ID ? 120000 : 30000,
-        ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        ROUND_MS = MATCH_ID ? LIVE_ROUND_MS : 30000,
         MATCH_SEED =
           SEARCH_PARAMS.get("match") ||
           (crypto.randomUUID
             ? crypto.randomUUID()
-            : Date.now() + "-" + Math.random()),
+            : Date.now() + "-" + Math.random());
+      const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
         DIFFICULTIES = {
           easy: {
             label: "EASY",
@@ -572,19 +573,9 @@
         url.searchParams.delete("challenge");
         url.searchParams.delete("match");
         url.searchParams.delete("matchId");
+        url.searchParams.delete("screen");
+        url.searchParams.delete("round");
         location.replace(url);
-      }
-      async function saveRoundWithRetry(payload, attempt = 0) {
-        try {
-          return await window.battlePiczSaveRound(payload);
-        } catch (error) {
-          let delay = Math.min(15000, 1000 * 2 ** attempt);
-          $("cat").textContent = navigator.onLine ? "SAVE FAILED" : "OFFLINE";
-          $("msg").textContent =
-            "RETRYING SAVE IN " + Math.ceil(delay / 1000) + "s";
-          await new Promise((resolve) => setTimeout(resolve, delay));
-          return saveRoundWithRetry(payload, attempt + 1);
-        }
       }
       function endRound() {
         $("cat").textContent = "ROUND " + roundNo + " COMPLETE";
@@ -596,9 +587,9 @@
           showRoundSummary();
           return;
         }
-        $("cat").textContent = "SAVING ROUND…";
-        $("msg").textContent = "";
-        saveRoundWithRetry(multiplayerRoundPayload()).then((context) => {
+        const save = window.PicRivalsInlineWait.block($("game"), "Saving round…");
+        window.battlePiczSaveRound(multiplayerRoundPayload(), save.setMessage).then((context) => {
+          save.close();
           clearProgress();
           onlineContext = context;
           if (window.BattlePiczBackend.isRoundComparisonReady(context)) {
@@ -609,6 +600,8 @@
             { ...context, currentRound: 1 }, returnToLobby
           )) return;
           returnToLobby();
+        }, (error) => {
+          save.showError(error.message || "Could not save the round.", returnToLobby);
         });
       }
       function beginNextRound() {

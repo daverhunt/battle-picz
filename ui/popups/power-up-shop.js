@@ -1,19 +1,43 @@
       const shopItems = { bomb: ["Scatter Bomb", 9], remove: ["Remove Letter", 3], reveal: ["Reveal Letter", 6] };
       let shopBusy = false, shopVersion = 0, lobbyShopOpen = false;
-      window.openPicRivalsShop = () => {
-        if (pauseDialog.open) return;
+      window.openPicRivalsShop = async button => {
+        if (pauseDialog.open || button.dataset.pending) return;
+        const profile = await loadShopProfile(button);
+        if (!profile) return;
         lobbyShopOpen = true;
         pauseDialog.showModal();
-        showPowerUpShop();
+        showPowerUpShop(undefined, "", profile);
       };
+      async function loadShopProfile(button) {
+        try {
+          return await window.PicRivalsInlineWait.run(button, () => window.battlePiczBackend.getProfile());
+        } catch (error) {
+          if (pauseDialog.open) {
+            const detail = pauseDialog.querySelector(".pause-detail");
+            detail.hidden = false;
+            detail.textContent = error.message || "Shop unavailable. Please try again.";
+          } else {
+            const status = document.querySelector(".matches-state");
+            status.hidden = false;
+            status.className = "matches-state error";
+            status.textContent = error.message || "Shop unavailable. Please try again.";
+          }
+        }
+      }
+      async function openPausedShop(button, selected) {
+        if (button.dataset.pending) return;
+        const version = shopVersion;
+        const profile = await loadShopProfile(button);
+        if (profile && pauseDialog.open && version === shopVersion) showPowerUpShop(selected, "", profile);
+      }
       function powerUpNeedsShop(type) {
         if (intro || ended || powerUpBusy) return true;
         if (powerUps[type] > 0) return false;
         document.querySelector(".pause").click();
-        showPowerUpShop(type);
+        void openPausedShop(pauseDialog.querySelector('[data-pause="shop"]'), type);
         return true;
       }
-      async function showPowerUpShop(selected, notice = "", purchase = null) {
+      async function showPowerUpShop(selected, notice = "", suppliedProfile = null) {
         const version = ++shopVersion;
         pauseDialog.querySelector(".pause-menu").hidden = true;
         pauseDialog.querySelector('[data-pause="back"]').hidden = false;
@@ -25,9 +49,9 @@
         const finish = window.PicRivalsInlineWait.begin(detail,{status:true,show:()=>{detail.textContent="Loading coins…";}});
         try {
           if ((!MATCH_ID && !lobbyShopOpen) || !window.battlePiczBackend) throw new Error("The coin shop is available in online games.");
-          const profile = purchase || await window.battlePiczBackend.getProfile();
+          const profile = suppliedProfile || await window.battlePiczBackend.getProfile();
           if (version !== shopVersion || !pauseDialog.open) return;
-          powerUps = normalisePowerUps(purchase || {bomb: profile.power_bomb, remove: profile.power_remove, reveal: profile.power_reveal});
+          powerUps = normalisePowerUps({bomb: profile.bomb ?? profile.power_bomb, remove: profile.remove ?? profile.power_remove, reveal: profile.reveal ?? profile.power_reveal});
           renderPowerUps();
           detail.replaceChildren();
           if (lobbyShopOpen) window.dispatchEvent(new CustomEvent("battle-picz:balance", {detail: profile.coins}));

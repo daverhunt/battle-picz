@@ -38,7 +38,8 @@ window.PicRivalsCreateAlertsPrompt = function ({backend, game}) {
       if (requiresInstall) { done(); return; }
       const allow = dialog.querySelector('.pic-alert-intro-allow');
       // The permission request must start synchronously from this tap on iOS.
-      const result = push.enable();
+      if (allow.disabled) return;
+      const result = window.PicRivalsInlineWait.run(allow, () => push.enable());
       allow.disabled = true;
       const status = dialog.querySelector('.pic-alert-intro-status');
       Promise.resolve(result).then(done).catch(error => {
