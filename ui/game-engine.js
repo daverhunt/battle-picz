@@ -688,7 +688,10 @@
         start = performance.now() - Math.max(0, Number(saved?.elapsedMs) || 0);
         renderRevealAllowance();
         $("reveals").classList.remove("empty");
-        $("cat").textContent = (window.BattlePiczCategories?.catalogue.find(([id]) => id === q().cat)?.[1] || String(q().cat).replaceAll("_", " "));
+        const categoryId = q().cat;
+        const categoryName = window.BattlePiczCategories?.catalogue.find(([id]) => id === categoryId)?.[1]
+          || String(categoryId).replaceAll("_", " ");
+        $("cat").textContent = categoryName;
         const pictureReady = positionPicture();
         $("msg").textContent = saved
           ? "GAME RESTORED"
@@ -740,7 +743,7 @@
         if (saved) {
           intro = false;
           saveProgress();
-        } else if (qi === 0) runIntro();
+        } else if (qi === 0) runIntro(categoryName);
         else {
           intro = false;
           start = performance.now();

@@ -238,6 +238,16 @@ async function run() {
         await window.BattlePiczCategories.render(document.getElementById('categoryOptions'),chooseCategory);
       });
       await toolsPage.locator('#categoryOptions [data-category="TOOLS"]').click();
+      const introLabel = toolsPage.locator('#intro.show .intro-label');
+      await introLabel.waitFor({state:'visible'});
+      assert.equal(await introLabel.textContent(), 'Round 1 · Tools & DIY');
+      const badge = await introLabel.evaluate(el => {
+        const css = getComputedStyle(el);
+        const box = el.getBoundingClientRect();
+        const board = el.parentElement.getBoundingClientRect();
+        return {color:css.color, gold:css.backgroundImage.includes('255, 209, 44'), fits:box.left >= board.left && box.right <= board.right};
+      });
+      assert.deepEqual(badge,{color:'rgb(57, 34, 4)',gold:true,fits:true});
       await toolsPage.waitForFunction(()=>document.querySelectorAll('#grid .tile').length===49 && intro===false && !ended,null,{timeout:20000});
       const toolsResult=await toolsPage.evaluate(()=>({
         count:window.BATTLE_PICZ_QUESTIONS.TOOLS.length,

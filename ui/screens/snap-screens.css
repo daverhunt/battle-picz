@@ -40,8 +40,21 @@
 }
 #game .welcome-screen :is(.welcome-name-form,.welcome-email-form) input { border-color: #aac7e8; }
 
-#game #intro { border-radius: 12px; }
-#game #intro .intro-label { color: white; }
+#game #intro {
+  border-radius: 12px;
+  background: #edf8ff20;
+  backdrop-filter: blur(1px);
+}
+#game #intro .intro-label {
+  box-sizing: border-box;
+  max-inline-size: calc(100% - 20px);
+  background: var(--snap-gold);
+  border-color: #fff2ab;
+  color: #392204;
+  box-shadow: inset 0 1px #fff6bd, 0 3px #a95813, 0 5px 10px #17396845;
+  font-weight: 900;
+  text-transform: none;
+}
 #game #intro .intro-countdown { color: #ffdf72; text-shadow: 0 2px #173968; }
 #game :is(.category-shop,.settings-modal-card) { background: linear-gradient(#f4f8ff,#e0edfc); }
 #game .weekly-strip { background: linear-gradient(95deg,#c5ddfc,#c4e5df); color: var(--ink); box-shadow: none; }

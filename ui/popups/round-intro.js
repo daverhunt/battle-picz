@@ -1,5 +1,5 @@
       let introTimers = [];
-      function runIntro() {
+      function runIntro(categoryName) {
         introTimers.forEach(clearTimeout);
         introTimers = [];
         intro = true;
@@ -7,7 +7,7 @@
         layer.replaceChildren();
         const label = document.createElement("div");
         label.className = "intro-label";
-        label.textContent = "Round " + roundNo + " · " + q().cat.replaceAll("_", " ");
+        label.textContent = "Round " + roundNo + " · " + categoryName;
         const countdown = document.createElement("div");
         countdown.className = "intro-countdown";
         countdown.setAttribute("role", "status");
