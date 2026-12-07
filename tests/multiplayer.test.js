@@ -908,3 +908,11 @@ test('twenty lobby cards and weekly totals use one API request', async () => {
   assert.equal(dashboard.previous.coins,10);
   assert.equal(requests,1);
 });
+
+test('native guest builds share the public challenge link from a local app origin', () => {
+  const client = new BattlePiczBackend({
+    location: {origin:'capacitor://localhost',pathname:'/'},
+    shareOrigin: 'https://pic-rivals.vercel.app',
+  });
+  assert.equal(client.buildShareUrl('abc234'), 'https://pic-rivals.vercel.app/?challenge=ABC234');
+});

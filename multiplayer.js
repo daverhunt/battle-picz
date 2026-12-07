@@ -14,6 +14,7 @@
       this.fetch = options.fetchImpl || globalThis.fetch?.bind(globalThis);
       this.storage = options.storage || globalThis.localStorage;
       this.location = options.location || globalThis.location;
+      this.shareOrigin = options.shareOrigin;
       this.history = options.history || globalThis.history;
       this.now = options.now || (() => Date.now());
     }
@@ -623,8 +624,9 @@
 
     buildShareUrl(inviteCode) {
       const origin = this.location?.origin || '';
-      const pathname = this.location?.pathname || '/';
-      const url = new URL(pathname, origin === 'https://battle-picz-game.vercel.app' || !origin ? 'https://pic-rivals.vercel.app' : origin);
+      const pathname = this.shareOrigin ? '/' : this.location?.pathname || '/';
+      const shareOrigin = this.shareOrigin || (origin === 'https://battle-picz-game.vercel.app' || !origin ? 'https://pic-rivals.vercel.app' : origin);
+      const url = new URL(pathname, shareOrigin);
       url.searchParams.set('challenge', BattlePiczBackend.normaliseInviteCode(inviteCode));
       return url.toString();
     }

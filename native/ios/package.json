@@ -1,0 +1,16 @@
+{
+  "name": "pic-rivals-ios",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "stage": "node stage-web.mjs",
+    "prepare:ios": "npm run stage && node prepare-ios.mjs"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.4.3",
+    "@capacitor/ios": "8.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.4.3"
+  }
+}
