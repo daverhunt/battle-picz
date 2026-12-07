@@ -859,10 +859,8 @@
         lastReceivedNudge?.from_user_id === opponent?.user_id &&
         lastReceivedNudgeAt > lastOwnTurnAt;
       const nudgeCooldownMs = 6 * 60 * 60 * 1000;
-      const waitingSince = Math.max(
-        ...turns.map(turn => Date.parse(turn.completed_at) || 0),
-        Date.parse(match.started_at) || Date.parse(match.created_at) || 0
-      );
+      const lastPlayedAt = turns.reduce((latest, turn) => Math.max(latest, Date.parse(turn.completed_at) || 0), 0);
+      const waitingSince = Math.max(lastPlayedAt, Date.parse(match.started_at) || Date.parse(match.created_at) || 0);
       return {
         id: match.id, match, me, opponent, turns, ownTurn, opponentTurn,
         currentRound, roundConfig, canChoose, canPlay, bucket, action, myScore, theirScore,
@@ -876,6 +874,7 @@
         canNudge: match.status === 'active' && bucket === 'waiting' && Boolean(opponent) &&
           waitingSince > 0 && Date.now() - waitingSince >= nudgeCooldownMs &&
           (!lastSentNudge || Date.now() - new Date(lastSentNudge.created_at).getTime() >= nudgeCooldownMs),
+        lastPlayedAt,
         updatedAt: dates.length ? Math.max(...dates) : 0
       };
     }
