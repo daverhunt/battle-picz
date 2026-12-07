@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="game.css?v=screen-refactor-1" />
     <link rel="stylesheet" href="categories.css?v=inline-wait-2" />
     <link rel="stylesheet" href="ui/inline-wait.css?v=1" />
-  <link rel="stylesheet" href="playroom.css?v=inline-wait-1">
+  <link rel="stylesheet" href="playroom.css?v=stable-shop-1">
   </head>
   <body>
     <div id="game">
@@ -30,7 +30,7 @@
         </div>
         <h2 id="chooserTitle">CHOOSE CATEGORY</h2>
         <p id="chooserPlayer">Dave chooses Round 1</p>
-        <div id="matchBootStatus" role="status" aria-live="polite"><span><span class="inline-load-spinner" aria-hidden="true"></span> Loading your battle…</span><a href="/">Back to lobby</a></div>
+        <div id="matchBootStatus" role="status" aria-live="polite"><span><span class="inline-load-spinner" aria-hidden="true"></span> <span data-boot-message>Loading your battle…</span></span><a href="/">Back to lobby</a></div>
         <div class="category-options" id="categoryOptions">
 
         </div>
@@ -107,8 +107,8 @@
       <div class="msg" id="msg">REVEAL TILES THEN SPELL THE ANSWER</div>
       <div class="letters" id="letters"></div>
     </div>
-    <script src="ui/inline-wait.js?v=1"></script>
-    <script src="ui/screens/match-loading.js?v=inline-wait-2"></script>
+    <script src="ui/inline-wait.js?v=2"></script>
+    <script src="ui/screens/match-loading.js?v=offline-start-1"></script>
     <script src="questions.js"></script>
     <script src="category-pictures.js?v=tools-approved-100"></script>
     <script src="categories.js?v=launch-ten-tools"></script>
@@ -117,14 +117,14 @@
     <script src="game-state.js"></script>
     <script src="image-preloader.js?v=connection-recovery-1"></script>
     <script src="ui/game-assets.js?v=screen-refactor-1"></script>
-    <script src="ui/game-engine.js?v=inline-wait-1"></script>
+    <script src="ui/game-engine.js?v=offline-lobby-1"></script>
     <script src="ui/popups/coin-reward.js?v=screen-refactor-1"></script>
-    <script src="ui/popups/pause-menu.js?v=screen-refactor-1"></script>
-    <script src="ui/popups/power-up-shop.js?v=inline-wait-2"></script>
+    <script src="ui/popups/pause-menu.js?v=offline-lobby-1"></script>
+    <script src="ui/popups/power-up-shop.js?v=stable-shop-1"></script>
     <script src="ui/popups/round-intro.js?v=screen-refactor-1"></script>
     <script src="ui/power-ups.js?v=screen-refactor-1"></script>
     <script src="ui/screens/category-screen.js?v=inline-wait-1"></script>
-    <script src="ui/screens/round-results-screen.js?v=inline-wait-2"></script>
+    <script src="ui/screens/round-results-screen.js?v=offline-lobby-1"></script>
     <script src="ui/game-bootstrap.js?v=screen-refactor-1"></script>
     <script src="preferences.js"></script>
     <script src="sounds.js"></script>
@@ -134,7 +134,7 @@
     <script src="ui/popups/alerts-prompt.js?v=screen-refactor-1"></script>
     <script src="ui/popups/invite-friend.js?v=screen-refactor-1"></script>
     <script src="ui/popups/start-game.js?v=inline-wait-2"></script>
-    <script src="multiplayer-ui.js?v=inline-wait-2"></script>
+    <script src="multiplayer-ui.js?v=offline-start-1"></script>
     <script src="push.js"></script>
     <script src="settings-ui.js?v=inline-wait-2"></script>
   </body>

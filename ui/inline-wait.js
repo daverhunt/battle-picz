@@ -41,5 +41,23 @@
     root.addEventListener('pageshow',cleanup);
     try { action(); } catch(error) { cleanup(); throw error; }
   }
-  root.PicRivalsInlineWait = Object.freeze({DELAY_MS,begin,run,navigate});
+  function withDeadline(task, ms=12000) {
+    let timer;
+    return Promise.race([
+      Promise.resolve().then(task),
+      new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Connection timed out. Please try again.')),ms);})
+    ]).finally(()=>clearTimeout(timer));
+  }
+  function waitForOnline(ms=12000) {
+    if (root.navigator?.onLine !== false) return Promise.resolve();
+    return new Promise((resolve,reject)=>{
+      let timer;
+      const cleanup=()=>{clearTimeout(timer);root.removeEventListener('online',connected);};
+      const connected=()=>{cleanup();resolve();};
+      timer=setTimeout(()=>{cleanup();reject(new Error('No connection. Please try again when you have signal.'));},ms);
+      root.addEventListener('online',connected,{once:true});
+      if(root.navigator?.onLine!==false)connected();
+    });
+  }
+  root.PicRivalsInlineWait = Object.freeze({DELAY_MS,begin,run,navigate,withDeadline,waitForOnline});
 })(window);

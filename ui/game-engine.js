@@ -204,7 +204,9 @@
             advanced ? 0 : pauseStarted !== null ? Math.max(0, pauseStarted - start) : intro ? (picturePendingElapsed ?? 0) : Math.max(0, performance.now() - start),
         };
       }
+      let leftMatchForLobby = false;
       function saveProgress() {
+        if (leftMatchForLobby) return;
         let state = progressSnapshot();
         if (state)
           window.BattlePiczProgress?.save(
@@ -571,9 +573,29 @@
       }
       function returnToLobby() {
         let url = new URL(location.href);
-        url.searchParams.delete("challenge");
-        url.searchParams.delete("match");
-        url.searchParams.delete("matchId");
+        for (const key of ["challenge","match","matchId","screen","round"]) url.searchParams.delete(key);
+        if (window.picRivalsOpenLobby) {
+          // The pause action saves the exact snapshot before leaving. Never
+          // overwrite it later with a frozen game state from the lobby.
+          leftMatchForLobby = true;
+          intro = true;
+          ended = true;
+          pictureLoadVersion++;
+          pictureLoadController?.abort();
+          window.battlePiczSound?.setPaused(false);
+          if (pauseDialog.open) {
+            shopVersion++;
+            lobbyShopOpen = false;
+            pauseDialog.close();
+          }
+          $("categoryChooser").classList.add("hidden");
+          $("roundSummary").classList.remove("show");
+          $("resultActions").classList.remove("show");
+          history.replaceState(history.state,"",url);
+          window.picRivalsOpenLobby();
+          return;
+        }
+        // Standalone local play has no multiplayer lobby.
         location.replace(url);
       }
       async function saveRoundWithRetry(payload, attempt = 0) {

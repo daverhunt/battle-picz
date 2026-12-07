@@ -27,6 +27,7 @@
         sound.textContent = "Sound: " + (on ? "On" : "Off");
         sound.setAttribute("aria-checked", String(on));
         pauseDialog.querySelector(".pause-menu").hidden = false;
+        pauseDialog.querySelector(".pause-detail").classList.remove("power-up-shop");
         pauseDialog.querySelector(".pause-detail").hidden = true;
         pauseDialog.querySelector('[data-pause="back"]').hidden = true;
         pauseDialog.querySelector("h2").textContent = "Paused";
@@ -50,7 +51,15 @@
         if (shopBusy) return;
         const action = event.target.closest("[data-pause]")?.dataset.pause;
         if (action === "resume") resumePausedGame();
-        else if (action === "lobby") { saveProgress(); returnToLobby(); }
+        else if (action === "lobby") {
+          try {
+            saveProgress();
+            returnToLobby();
+          } catch (error) {
+            // Stay paused if local storage cannot preserve the current round.
+            pauseDialog.querySelector("h2").textContent = "Could not save progress. Try again.";
+          }
+        }
         else if (action === "back") { if (lobbyShopOpen) resumePausedGame(); else showPauseMenu(); }
         else if (action === "sound") {
           const prefs = window.battlePiczPreferences;
@@ -62,6 +71,7 @@
         else if (action === "help") {
           pauseDialog.querySelector(".pause-menu").hidden = true;
           const detail = pauseDialog.querySelector(".pause-detail");
+          detail.classList.remove("power-up-shop");
           detail.hidden = false;
           pauseDialog.querySelector('[data-pause="back"]').hidden = false;
           pauseDialog.querySelector("h2").textContent = action === "shop" ? "Power-ups" : "How to Play";
