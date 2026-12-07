@@ -5,6 +5,7 @@ const fs=require('node:fs');
 const ui=fs.readFileSync(require('node:path').join(__dirname,'../multiplayer-ui.js'),'utf8');
 const ctx={window:{},opponentAvatar:()=>'',opponentName:()=> 'Opponent',relativeTime:()=> 'Now',escapeHtml:s=>s};
 vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../categories.js'),'utf8'),ctx);
 vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../ui/player-initials.js'),'utf8'),ctx);
 vm.runInContext(ui.slice(ui.indexOf('  function cardStatus'),ui.indexOf('  function emptyMessage')),ctx);
 const item={id:'m',match:{},opponent:{},bucket:'your-turn',action:'result',currentRound:2,resultRound:2,myRoundsWon:0,theirRoundsWon:2,roundConfig:{category:'FOOD'}};
@@ -29,4 +30,9 @@ test('player initials handle single names, multiple words and accented letters',
  assert.equal(initials('Élodie 李'),'É李');
  assert.equal(initials('  '),'?');
  assert.match(ctx.renderCard(item),/class="player-initials">O</);
+});
+
+test('lobby rows show approved category names without difficulty',()=>{
+ const card=ctx.renderCard({...item,roundConfig:{category:'TOOLS',difficulty:'medium'}});
+ assert.match(card,/match-card-meta">Round 2 · Tools & DIY<\/div>/);
 });
