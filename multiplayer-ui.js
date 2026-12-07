@@ -248,10 +248,12 @@
         </div>
         <div class="match-card-scoreboard">
           ${item.resultRound ? '<div class="match-card-score">Open Results to see the score</div>' : `<div class="match-card-score"><span>You <b>${item.myRoundsWon}</b></span><span class="match-card-score-separator" aria-hidden="true">–</span><span>Them <b>${item.theirRoundsWon}</b></span></div>`}
-          ${inviteAction}
         </div>
       </div>
-      <button class="match-card-primary" data-action="${item.bucket === 'completed' ? 'rematch' : item.action}" data-id="${item.id}" ${item.action === 'waiting' ? 'disabled' : ''}>${primaryLabel(item)}</button>
+      <div class="match-card-actions">
+        <button class="match-card-primary" data-action="${item.bucket === 'completed' ? 'rematch' : item.action}" data-id="${item.id}" ${item.action === 'waiting' ? 'disabled' : ''}>${primaryLabel(item)}</button>
+        ${inviteAction}
+      </div>
     </article>`;
   }
 
