@@ -438,7 +438,7 @@ async function run() {
       }
       const saveDialog=startPage.getByRole('dialog',{name:'Saving round'});
       await saveDialog.waitFor();
-      assert.ok(await saveDialog.getByText('Reconnecting to save your round…').isVisible());
+      assert.ok(await saveDialog.getByText('Reconnecting…').isVisible());
       assert.equal(await startPage.evaluate(()=>document.querySelector('.pic-network-dialog')?.matches(':modal')),true);
       await startPage.keyboard.press('Escape');
       assert.ok(await saveDialog.isVisible());

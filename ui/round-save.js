@@ -35,7 +35,7 @@
         return nextContext;
       } catch (error) {
         if (!isRoundConnectionError(error)) throw error;
-        setMessage('Reconnecting to save your round…');
+        setMessage('Reconnecting…');
         await waitForRoundConnection(delay);
         delay = Math.min(15000, delay * 2);
       }
