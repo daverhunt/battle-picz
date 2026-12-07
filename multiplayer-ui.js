@@ -219,8 +219,12 @@
   }
 
   function renderCard(item) {
-    const category = item.roundConfig?.category || 'Challenge';
-    const difficulty = item.roundConfig?.difficulty || '';
+    const categoryKey = item.roundConfig?.category?.trim();
+    const category = categoryKey
+      ? window.BattlePiczCategories.catalogue.find(([id, name]) =>
+          id === categoryKey.toUpperCase() || name.toLowerCase() === categoryKey.toLowerCase()
+        )?.[1] || (categoryKey === categoryKey.toUpperCase() ? categoryKey.toLowerCase() : categoryKey)
+      : 'Challenge';
     const avatar = opponentAvatar(item);
     const ageAt = item.lastPlayedAt || Date.parse(item.match.created_at);
     const agePrefix = item.lastPlayedAt ? '' : 'Created ';
@@ -237,7 +241,7 @@
       <div class="match-card-main">
         <div class="match-card-details">
           <div class="match-card-top"><strong>${escapeHtml(opponentName(item))}</strong></div>
-          <div class="match-card-meta">Round ${item.currentRound} · ${escapeHtml(category)}${difficulty ? ` · ${escapeHtml(difficulty)}` : ''}</div>
+          <div class="match-card-meta">Round ${item.currentRound} · ${escapeHtml(category)}</div>
           ${age ? `<time class="match-card-age" data-age-prefix="${agePrefix}" datetime="${age.toISOString()}">${agePrefix}${relativeTime(ageAt)}</time>` : ''}
           <div class="match-card-status">${cardStatus(item)}</div>
           <div class="match-card-links">${nudgeAction}</div>
