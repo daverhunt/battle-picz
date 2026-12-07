@@ -184,6 +184,7 @@ async function run() {
       await offline.waitForFunction(()=>Number(document.getElementById('versusTimer').style.getPropertyValue('--burst-remaining'))<100);
       assert.ok(await burstTimer.locator('.burst-remaining').isVisible());
       assert.equal(await burstTimer.locator('.burst-remaining').evaluate(el=>getComputedStyle(el).stroke),'rgb(237, 38, 46)');
+      assert.equal(await burstTimer.locator('.burst-track').evaluate(el=>getComputedStyle(el).stroke),'rgb(255, 255, 255)');
       assert.equal(await offline.locator('#myscore').textContent(),'0');
       assert.equal(await offline.locator('#reveals').textContent(),'7');
       await offline.locator('#grid .tile:not(.open)').first().click();
