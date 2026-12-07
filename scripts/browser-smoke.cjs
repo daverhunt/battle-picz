@@ -184,6 +184,10 @@ async function run() {
       assert.ok(await offline.locator('.picture-countdown').isVisible());
       await offline.waitForFunction(()=>Number(document.getElementById('versusTimer').style.getPropertyValue('--burst-remaining'))<100);
       assert.ok(await burstTimer.locator('.burst-remaining').isVisible());
+      const elapsedStroke = await burstTimer.locator('.burst-track').evaluate(el=>getComputedStyle(el).stroke);
+      const remainingStroke = await burstTimer.locator('.burst-remaining').evaluate(el=>getComputedStyle(el).stroke);
+      assert.equal(elapsedStroke,'rgb(237, 38, 46)');
+      assert.equal(remainingStroke,'rgb(255, 249, 209)');
       assert.equal(await offline.locator('#myscore').textContent(),'0');
       assert.equal(await offline.locator('#reveals').textContent(),'7');
       await offline.locator('#grid .tile:not(.open)').first().click();
