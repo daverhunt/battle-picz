@@ -46,7 +46,7 @@
 #game > .game-brand-wordmark { top: 7px !important; }
 #game > .header { top: 49px !important; left: var(--snap-gutter); width: calc(100% - 2 * var(--snap-gutter)); height: 34px; z-index: 11; }
 #game > .header :is(.hl,.hr) {
-  top: 0; height: 32px; width: calc(50% - 23px); border-radius: 8px; border: 2px solid #e6f6ff;
+  top: 0; height: 32px; width: calc(50% - 16px); border-radius: 8px; border: 2px solid #e6f6ff;
   background: linear-gradient(#39a6f1,#1e58ab) !important; box-shadow: 0 2px #164480;
 }
 #game > .header .hr { background: linear-gradient(#31aa98,#10665c) !important; box-shadow: 0 2px #0b5a51; }
@@ -76,10 +76,11 @@
 #game > .qtimers .qt { width: 20px; height: 20px; border-radius: 5px; box-shadow: none; }
 #game > .qtimers .qt.active { background: #2764aa; color: white; }
 #game > .picture-countdown {
-  position: absolute; left: 50%; top: 94px; transform: translateX(-50%);
+  position: absolute; left: 50%; top: 77px; transform: translateX(-50%);
   display: none; place-items: center; width: 33px; height: 24px; border-radius: 8px; margin-top: 5px;
   background: #dceafa; border: 1px solid #8faed4;
   color: #1b4177; font: 800 14px/1 var(--round); font-variant-numeric: tabular-nums;
+  padding-top: 3px; box-sizing: border-box;
 }
 #game:has(> .qtimers .qt.active) > .picture-countdown { display: grid; }
 #game > #cat { display: block; top: 101px; left: var(--snap-gutter); width: calc(50% - 40px); text-align: left; font-size: 11px; color: #183964; }
