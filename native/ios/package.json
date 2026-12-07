@@ -1,14 +1,19 @@
 {
   "name": "pic-rivals-ios",
   "private": true,
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "stage": "node stage-web.mjs",
     "prepare:ios": "npm run stage && node prepare-ios.mjs"
   },
   "dependencies": {
+    "@capacitor/app": "8.1.2",
+    "@capacitor/browser": "8.0.5",
     "@capacitor/core": "8.4.3",
-    "@capacitor/ios": "8.4.3"
+    "@capacitor/ios": "8.4.3",
+    "@noble/hashes": "2.0.1"
   },
   "devDependencies": {
     "@capacitor/cli": "8.4.3"

@@ -374,6 +374,15 @@ async function run() {
       await settings.locator('.settings-title').waitFor({state:'visible'});
       assert.equal(await settings.locator('.snap-screen-brand img').getAttribute('alt'),'Pic Rivals');
       await settings.locator('.settings-avatar .player-initials').filter({hasText:'D'}).waitFor();
+      assert.equal(await settings.getByRole('link',{name:'Privacy Policy'}).getAttribute('href'),'/privacy.html');
+      await startPage.evaluate(()=>{
+        window.battlePiczBackend.deleteMyAccount=async()=>{throw new Error('Deletion test connection dropped');};
+      });
+      startPage.once('dialog', dialog => dialog.accept());
+      const deleteAccount=settings.getByRole('button',{name:'Delete account'});
+      await deleteAccount.click();
+      await settings.getByText('Deletion test connection dropped').waitFor();
+      assert.ok(await deleteAccount.isEnabled());
       await settings.locator('.settings-edit-name').click();
       await settings.locator('.settings-modal:not([hidden]) input').waitFor({state:'visible'});
       await settings.locator('.settings-cancel-name').click();

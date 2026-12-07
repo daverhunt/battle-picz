@@ -746,5 +746,9 @@
     }
   }
 
-  bootstrap();
+  if (backend.nativeAuthScheme) {
+    window.PicRivalsListenForNativeAuth(backend)
+      .then(redirecting => { if (!redirecting) bootstrap(); })
+      .catch(() => bootstrap());
+  } else bootstrap();
 })();

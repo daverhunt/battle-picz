@@ -6,6 +6,7 @@
   if (!game || !backend || !prefs || !settingsButton) return;
 
   const config = window.BATTLE_PICZ_SUPABASE || {};
+  const providerLabels = {apple:'Apple', google:'Google', email:'Email', facebook:'Facebook', twitter:'X'};
   const screen = document.createElement('section');
   screen.className = 'settings-screen';
   screen.hidden = true;
@@ -35,13 +36,15 @@
         </button>
       </section>
 
-      <h3 class="settings-section-title">Secure your progress</h3>
-      <section class="settings-card">
+      <h3 class="settings-section-title settings-account-linking">Secure your progress</h3>
+      <section class="settings-card settings-account-linking">
         <div class="settings-link-status">Guest games stay with this browser. Link a sign-in later to keep games, coins and XP when you change device.</div>
         <div class="settings-link-buttons">
           <button type="button" data-provider="apple">Apple</button>
           <button type="button" data-provider="google">Google</button>
           <button type="button" data-provider="email">Email</button>
+          ${['facebook', 'twitter'].filter(provider => config.authProviders?.[provider]).map(provider =>
+            `<button type="button" data-provider="${provider}">${providerLabels[provider]}</button>`).join('')}
         </div>
         <button type="button" class="settings-google-signin">Sign in to existing Google account</button>
         <div class="settings-link-status">Already played with Google? Sign in to restore that player. Linking above adds Google to this guest; it does not merge accounts.</div>
@@ -66,6 +69,9 @@
       <button type="button" class="settings-row settings-test-push">Send test alert</button>
       <button type="button" class="settings-logout">↪ LOG OUT</button>
       <p class="settings-logout-status" role="status" aria-live="polite"></p>
+      <p><a href="/privacy.html">Privacy Policy</a></p>
+      <button type="button" class="settings-logout settings-delete-account">Delete account</button>
+      <p class="settings-delete-status" role="status" aria-live="polite"></p>
       <p class="settings-version">PIC RIVALS · TEST BUILD</p>
     </div>
     <div class="settings-modal" hidden>
@@ -135,7 +141,7 @@
       const connected = providers.includes(button.dataset.provider) ||
         (button.dataset.provider === 'email' && emailLinked);
       button.classList.toggle('connected', connected);
-      button.textContent = `${button.dataset.provider === 'apple' ? 'Apple' : button.dataset.provider === 'google' ? 'Google' : 'Email'}${connected ? ' ✓' : ''}`;
+      button.textContent = `${providerLabels[button.dataset.provider]}${connected ? ' ✓' : ''}`;
       button.disabled = connected;
     });
     const avatarUrl = user.user_metadata?.avatar_url || user.user_metadata?.picture || '';
@@ -164,7 +170,7 @@
     } finally { finish(); screen.hidden = false; }
   }
 
-  const logoutButton = screen.querySelector('.settings-logout');
+  const logoutButton = screen.querySelector('.settings-logout:not(.settings-delete-account)');
   logoutButton.onclick = async () => {
     const session = backend.readSession();
     const user = session?.user || {};
@@ -172,7 +178,7 @@
     const linked = Boolean(user.email_confirmed_at) || providers.some(provider => provider !== 'anonymous');
     const message = linked
       ? 'Log out of Pic Rivals on this device? Your account, matches, coins and XP will be saved. Sign in again to restore them.'
-      : 'Log out of your guest player? Guest progress may be inaccessible afterwards unless you linked a sign-in. Consider linking Google first. Continue anyway?';
+      : 'Log out of your guest player? Guest progress may be inaccessible afterwards unless you linked a sign-in. Continue anyway?';
     if (!window.confirm(message)) return;
     logoutButton.disabled = true;
     const status = screen.querySelector('.settings-logout-status');
@@ -194,6 +200,27 @@
       status.textContent = error?.message || 'Could not log out. Please try again.';
       logoutButton.disabled = false;
     } finally { finish(); }
+  };
+
+  const deleteButton = screen.querySelector('.settings-delete-account');
+  deleteButton.onclick = async () => {
+    if (deleteButton.disabled || logoutButton.disabled) return;
+    if (!window.confirm('Permanently delete your Pic Rivals account? Your profile, coins, unlocks and shared battles will be removed. This cannot be undone.')) return;
+    const status = screen.querySelector('.settings-delete-status');
+    deleteButton.disabled = true;
+    logoutButton.disabled = true;
+    status.textContent = '';
+    try {
+      await window.PicRivalsInlineWait.run(deleteButton, () => backend.deleteMyAccount());
+      localStorage.removeItem('battle-picz.onboarding-complete');
+      sessionStorage.removeItem('battle-picz.pending-share-url');
+      sessionStorage.removeItem('battle-picz.pending-share-code');
+      location.replace(new URL('/', location.origin).toString());
+    } catch (error) {
+      status.textContent = error?.message || 'Could not confirm account deletion. Please try again.';
+      deleteButton.disabled = false;
+      logoutButton.disabled = false;
+    }
   };
 
   settingsButton.onclick = event => openSettings(event.currentTarget);
@@ -254,7 +281,7 @@
     const status = screen.querySelector('.settings-provider-status');
     status.textContent = 'Opening Google sign-in…';
     try {
-      location.assign(await window.PicRivalsInlineWait.run(screen.querySelector('.settings-google-signin'),async()=>await backend.beginOAuth('google', { link: false })));
+      await window.PicRivalsInlineWait.run(screen.querySelector('.settings-google-signin'), () => backend.openOAuth('google'));
     } catch (error) {
       status.textContent = error.message || 'Could not open Google. Please retry.';
     }
@@ -262,7 +289,7 @@
   screen.querySelectorAll('[data-provider]').forEach(button => {
     button.onclick = async () => {
       const provider = button.dataset.provider;
-      const label = provider === 'apple' ? 'Apple' : provider === 'google' ? 'Google' : 'Email';
+      const label = providerLabels[provider];
       const configured = config.authProviders?.[provider] === true;
       if (provider === 'email' && configured) {
         emailStatus.textContent = '';
@@ -272,13 +299,13 @@
         emailInput.focus({ preventScroll: true });
         return;
       }
-      if (provider === 'google' && configured) {
+      if (configured && provider !== 'email') {
         const status = screen.querySelector('.settings-provider-status');
-        status.textContent = 'Opening Google…';
+        status.textContent = `Opening ${label}…`;
         try {
-          location.assign(await window.PicRivalsInlineWait.run(button,async()=>await backend.beginOAuth('google', { link: true })));
+          await window.PicRivalsInlineWait.run(button, () => backend.openOAuth(provider, { link: true }));
         } catch (error) {
-          status.textContent = error?.message || 'Could not start Google linking.';
+          status.textContent = error?.message || `Could not start ${label} linking.`;
         }
         return;
       }

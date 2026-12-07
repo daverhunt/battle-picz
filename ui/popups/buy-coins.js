@@ -12,6 +12,10 @@ window.PicRivalsInitBuyCoins = function ({backend, panel}) {
   coinDialog.innerHTML = '<h2>Buy coins</h2><button class="snap-dialog-close" type="button" aria-label="Close buy coins">×</button><p class="coin-purchase-intro">Top up your coins to unlock more power-ups.</p><div class="coin-purchase-options"></div><p class="coin-purchase-message" role="status"></p><button class="coin-purchase-close" type="button">Close</button>';
   document.getElementById('game').append(coinDialog);
   for (const close of coinDialog.querySelectorAll('.coin-purchase-close, .snap-dialog-close')) close.onclick = () => coinDialog.close();
+  if (window.BATTLE_PICZ_SUPABASE?.nativeAuthScheme && !window.PicRivalsNativeIAP) {
+    panel.querySelector('.matches-add-coins').hidden = true;
+    return;
+  }
   panel.querySelector('.matches-add-coins').onclick = async event => {
     const opener = event.currentTarget;
     if (opener.dataset.pending) return;

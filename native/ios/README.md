@@ -2,7 +2,7 @@
 
 This project bundles the existing game client and approved assets. It uses the same Supabase configuration as the web version and leaves the Vercel deployment independent.
 
-The initial build is intended for **internal guest testing**. Enter a challenge code in the app or send the public challenge link to a web player. Native sign-in callbacks, inbound universal links, push notifications, purchases and the public App Store submission checklist are pending.
+The initial build is for **internal TestFlight**. Enter a challenge code in the app or send the public challenge link to a web player. Third-party sign-in is opt-in per build. Inbound match links and native notifications still need device validation. The build uses earnable coins and ships without paid packs.
 
 ## Prepare and archive on a Mac
 
@@ -28,3 +28,23 @@ Keep certificates, private keys and API keys in Xcode, Keychain or the selected 
 Install it from TestFlight on an iPhone. Start as a guest, set a name, create a challenge and join it with a second player on an iPhone or the live web app. Play both turns, reopen the result and test saving a round after the connection drops. Guest accounts created in the app have separate device storage from Safari. Before expanding to external testers, revisit the [store-release plan](../../docs/artwork-and-store-release-policy.md).
 
 Run `npm --prefix native/ios run stage` on Linux to validate the bundled web files. Signing, archive generation and upload require access to macOS and the Apple team.
+
+## Enable sign-in providers
+
+1. Configure each provider in the Supabase authentication dashboard for the environment you are testing. Register the Supabase provider callback URL shown there with the provider. Keep provider secrets on the server and out of the iOS bundle.
+2. Add the native app callback to the Supabase redirect allowlist using the registered bundle ID, for example `com.flatworldgames.picrivals://auth/*`. Keep the web redirects already in use. For email sign-in, verify that Supabase's email template uses the confirmation URL with the requested redirect destination.
+3. Enable the configured buttons when preparing the build.
+
+   ```sh
+   PIC_RIVALS_IOS_AUTH_PROVIDERS=google,email npm --prefix native/ios run prepare:ios
+   ```
+
+Supported values are `apple`, `google`, `email`, `facebook` and `twitter` (X). Leave the variable unset for guest play only. Test sign-in, cancellation and reopening the app for every enabled provider on an actual iPhone. Native sign-in loads the provider account. Linking an existing guest profile remains a web feature.
+
+Apple OAuth requires the Apple team, Sign in with Apple configuration, and a server-side token revocation flow for deletion. Complete and test revocation before enabling Apple on a distributed build. If any other social login ships in the App Store version, complete Apple sign-in and revocation before submission.
+
+## Account deletion and privacy
+
+Apply `supabase/migrations/202612070001_delete_own_account.sql` to a test Supabase database first. Run the rollback test in `supabase/tests/security/delete_own_account_rollback.sql`. Use a disposable guest on an iPhone to verify confirmation, successful deletion and retry after a failed request. Apply the migration to the release backend before shipping the Settings action. Shared matches involving the deleted player are removed, as are archived copies.
+
+The web client bundles and links to `privacy.html`. Review the policy against the actual release build, replace the temporary project contact with the confirmed support address, and publish the public policy URL before entering it in App Store Connect. Fill in App Privacy using the data and SDKs in the submitted build. StoreKit and server-side purchase verification can be added when paid packs are planned.

@@ -916,3 +916,65 @@ test('native guest builds share the public challenge link from a local app origi
   });
   assert.equal(client.buildShareUrl('abc234'), 'https://pic-rivals.vercel.app/?challenge=ABC234');
 });
+
+test('native OAuth exchanges a callback code only for its matching PKCE request', async () => {
+  const location = {href:'capacitor://localhost/',pathname:'/',search:'',hash:''};
+  const storage = memoryStorage();
+  const calls = [];
+  const backend = new BattlePiczBackend({
+    storage, location, nativeAuthScheme:'com.example.picrivals',
+    url:'https://example.supabase.co', publishableKey:'public',
+    fetchImpl:async (url, options) => {
+      calls.push([url,JSON.parse(options.body)]);
+      return response({access_token:'access',refresh_token:'refresh',expires_in:3600,user:{id:'player'}});
+    }
+  });
+
+  for (const provider of ['google','apple','facebook','twitter']) {
+    const request = new URL(await backend.beginOAuth(provider));
+    const pending = backend.readPendingAuth();
+    assert.equal(request.searchParams.get('provider'),provider);
+    assert.equal(request.searchParams.get('redirect_to'),'com.example.picrivals://auth/'+pending.state);
+    assert.equal(request.searchParams.get('code_challenge_method'),'s256');
+    assert.match(request.searchParams.get('code_challenge'),/^[A-Za-z0-9_-]{43}$/);
+    assert.ok(!request.href.includes(pending.verifier));
+  }
+
+  const pending = backend.readPendingAuth();
+  location.hash = '#native_code=code&native_state=wrong';
+  await assert.rejects(backend.completeAuthRedirect(),/expired/);
+  assert.equal(calls.length,0);
+  location.hash = '#native_code=code&native_state='+pending.state;
+  assert.equal((await backend.completeAuthRedirect()).user.id,'player');
+  assert.deepEqual(calls, [['https://example.supabase.co/auth/v1/token?grant_type=pkce',
+    {auth_code:'code',code_verifier:pending.verifier}]]);
+  assert.equal(backend.readPendingAuth(),null);
+});
+
+test('native email sign-in sends a PKCE challenge with its return URL', async () => {
+  const calls = [];
+  const backend = new BattlePiczBackend({
+    storage:memoryStorage(), nativeAuthScheme:'com.example.picrivals',
+    location:{href:'capacitor://localhost/'}, url:'https://example.supabase.co', publishableKey:'public',
+    fetchImpl:async (url, options) => {calls.push([new URL(url),JSON.parse(options.body)]);return response({});}
+  });
+  await backend.sendEmailSignIn('player@example.com');
+  const [[url,body]] = calls;
+  assert.equal(url.pathname,'/auth/v1/otp');
+  assert.equal(url.searchParams.get('redirect_to'),'com.example.picrivals://auth/'+backend.readPendingAuth().state);
+  assert.equal(body.email,'player@example.com');
+  assert.equal(body.code_challenge_method,'s256');
+});
+
+test('account deletion preserves the session if the server cannot confirm deletion', async () => {
+  const session = JSON.stringify({user:{id:'player'}});
+  const storage = memoryStorage({[SESSION_KEY]:session,[MATCH_KEY]:'match'});
+  const backend = new BattlePiczBackend({storage});
+  backend.rpc = async () => {throw new Error('Offline');};
+  await assert.rejects(backend.deleteMyAccount(),/Offline/);
+  assert.equal(storage.getItem(SESSION_KEY),session);
+  backend.rpc = async (...args) => assert.deepEqual(args,['delete_my_account']);
+  await backend.deleteMyAccount();
+  assert.equal(storage.getItem(SESSION_KEY),null);
+  assert.equal(storage.getItem(MATCH_KEY),null);
+});
