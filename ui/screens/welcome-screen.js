@@ -56,7 +56,7 @@ window.PicRivalsCreateWelcomeScreen = function ({config, backend, game, trigger,
             </button>
           </div>
           <p class="welcome-device-note">Guest progress stays on this device. You can link an account later to keep your games, coins and XP.</p>
-          <p class="welcome-legal">By continuing, you agree to the Terms and Privacy Policy.</p>
+          <p class="welcome-legal">Read the <a href="/privacy.html">Privacy Policy</a>.</p>
         </section>
         <section class="welcome-name-step" hidden>
           <button class="welcome-name-back" type="button">‹ BACK</button>
