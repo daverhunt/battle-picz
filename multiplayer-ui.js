@@ -256,12 +256,12 @@
     </article>`;
   }
 
-  let endedMatchIds = [];
-  function renderEndedMatch(matchId) {
+  let endedMatches = [];
+  function renderEndedMatch({matchId, opponentName}) {
     return `<article class="match-card match-card-removed">
       <div class="match-card-avatar" aria-hidden="true"><span class="player-initials">?</span></div>
       <div class="match-card-details">
-        <div class="match-card-top"><strong>Opponent</strong></div>
+        <div class="match-card-top"><strong>${escapeHtml(opponentName || 'Opponent')}</strong></div>
         <p>Your opponent deleted their account.</p>
       </div>
       <button type="button" class="match-card-primary" data-action="remove-ended" data-id="${escapeHtml(matchId)}">Remove</button>
@@ -277,14 +277,14 @@
   function render() {
     const keys = ['your-turn', 'waiting', 'completed'];
     const counts = Object.fromEntries(keys.map(key => [key, matches.filter(item => item.bucket === key).length]));
-    counts['your-turn'] += endedMatchIds.length;
+    counts['your-turn'] += endedMatches.length;
     tabs.forEach(tab => {
       tab.classList.toggle('active', tab.dataset.tab === activeTab);
       tab.querySelector('b').textContent = counts[tab.dataset.tab];
     });
     const visible = matches.filter(item => item.bucket === activeTab);
     state.hidden = true;
-    const ended = activeTab === 'your-turn' ? endedMatchIds : [];
+    const ended = activeTab === 'your-turn' ? endedMatches : [];
     if (!visible.length && !ended.length) {
       const [title, copy] = emptyMessage(activeTab);
       list.innerHTML = `<div class="matches-empty"><span>⚔</span><strong>${title}</strong><p>${copy}</p></div>`;
@@ -424,9 +424,9 @@
     try {
       const [dashboard, ended] = await Promise.all([
         backend.getWeeklyDashboard(),
-        backend.getRemovedMatchNotices().catch(() => endedMatchIds)
+        backend.getRemovedMatchNotices().catch(() => endedMatches)
       ]);
-      endedMatchIds = ended;
+      endedMatches = ended;
       matches = dashboard.matches.map(exposeUnreadRoundResult);
       currentWeek = dashboard.current;
       previousWeek = dashboard.previous;
@@ -566,8 +566,8 @@
       try {
         await backend.removeEndedMatch(matchId);
         // Fetch the next ended match when removing one from a full page.
-        if (endedMatchIds.length === 20) refreshOnOpen = true;
-        endedMatchIds = endedMatchIds.filter(id => id !== matchId);
+        if (endedMatches.length === 20) refreshOnOpen = true;
+        endedMatches = endedMatches.filter(item => item.matchId !== matchId);
         render();
       } catch (error) {
         showError(error);
