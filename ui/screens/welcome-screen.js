@@ -149,6 +149,12 @@ window.PicRivalsCreateWelcomeScreen = function ({config, backend, game, trigger,
       setWelcomeStatus('');
     };
 
+    if (config.nativeAuthScheme) {
+      for (const button of welcome.querySelectorAll('[data-provider]')) {
+        button.hidden = config.authProviders?.[button.dataset.provider] !== true;
+      }
+      moreButton.hidden = !extraOptions.querySelector('[data-provider]:not([hidden])');
+    }
     welcome.querySelectorAll('[data-provider]').forEach(button => {
       button.onclick = async () => {
         const provider = button.dataset.provider;
@@ -161,14 +167,15 @@ window.PicRivalsCreateWelcomeScreen = function ({config, backend, game, trigger,
           emailInput.focus({ preventScroll: true });
           return;
         }
-        if (provider === 'google' && configured) {
+        if (configured && provider !== 'email') {
           setWelcomeBusy(true,button);
           setWelcomeStatus('');
           try {
-            location.assign(await backend.beginOAuth('google'));
+            await backend.openOAuth(provider);
+            if (backend.nativeAuthScheme) setWelcomeBusy(false);
           } catch (error) {
             setWelcomeBusy(false);
-            setWelcomeStatus(error?.message || 'Could not start Google sign-in.', true);
+            setWelcomeStatus(error?.message || `Could not start ${label} sign-in.`, true);
           }
           return;
         }

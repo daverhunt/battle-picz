@@ -14,6 +14,8 @@
       this.fetch = options.fetchImpl || globalThis.fetch?.bind(globalThis);
       this.storage = options.storage || globalThis.localStorage;
       this.location = options.location || globalThis.location;
+      this.shareOrigin = options.shareOrigin;
+      this.nativeAuthScheme = options.nativeAuthScheme;
       this.history = options.history || globalThis.history;
       this.now = options.now || (() => Date.now());
     }
@@ -109,9 +111,40 @@
       return data?.user || data;
     }
 
+    async prepareNativeAuth(provider) {
+      const randomHex = length => Array.from(crypto.getRandomValues(new Uint8Array(length)),
+        byte => byte.toString(16).padStart(2, '0')).join('');
+      const verifier = randomHex(32);
+      const state = randomHex(16);
+      const bytes = new TextEncoder().encode(verifier);
+      // Some WKWebView custom origins expose getRandomValues but omit SubtleCrypto.
+      const hash = crypto.subtle
+        ? new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))
+        : (await import('/native-crypto/sha2.js')).sha256(bytes);
+      const challenge = btoa(String.fromCharCode(...hash))
+        .replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+      this.savePendingAuth({mode:'signin', provider, verifier, state});
+      return {
+        redirectTo: `${this.nativeAuthScheme}://auth/${state}`,
+        code_challenge: challenge,
+        code_challenge_method: 's256'
+      };
+    }
+
+    async openOAuth(provider, options) {
+      const url = await this.beginOAuth(provider, options);
+      if (this.nativeAuthScheme) await globalThis.Capacitor.Plugins.Browser.open({url});
+      else this.location.assign(url);
+    }
+
     async beginOAuth(provider, { link = false, redirectTo = this.authRedirectUrl() } = {}) {
       if (!['google', 'apple', 'facebook', 'twitter'].includes(provider)) {
         throw new Error('Unknown sign-in provider');
+      }
+      if (this.nativeAuthScheme && link) throw new Error('Account linking is currently available on the web.');
+      if (this.nativeAuthScheme) {
+        const {redirectTo: callback, ...pkce} = await this.prepareNativeAuth(provider);
+        return `${this.url}/auth/v1/authorize?${new URLSearchParams({provider, redirect_to: callback, ...pkce})}`;
       }
       const session = link ? await this.ensureSession() : null;
       if (link && !session?.user?.id) throw new Error('Your guest account is not ready yet');
@@ -173,11 +206,19 @@
     async sendEmailSignIn(value, redirectTo = this.authRedirectUrl()) {
       const email = BattlePiczBackend.normaliseEmail(value);
       if (!email) throw new Error('Enter a valid email address');
-      this.savePendingAuth({ mode: 'signin', provider: 'email', expectedUserId: null });
+      let pkce = {};
+      if (this.nativeAuthScheme) {
+        const {redirectTo: callback, ...challenge} = await this.prepareNativeAuth('email');
+        redirectTo = callback;
+        pkce = challenge;
+      } else {
+        this.savePendingAuth({ mode: 'signin', provider: 'email', expectedUserId: null });
+      }
       try {
         await this.authRequest(`otp?redirect_to=${encodeURIComponent(redirectTo)}`, {
           email,
-          create_user: true
+          create_user: true,
+          ...pkce
         });
       } catch (error) {
         this.clearPendingAuth();
@@ -191,10 +232,36 @@
       this.history.replaceState(null, '', `${this.location.pathname || '/'}${this.location.search || ''}`);
     }
 
+    async completeNativeAuth(params) {
+      const pending = this.readPendingAuth();
+      this.clearAuthRedirect();
+      if (!pending?.verifier || pending.state !== params.get('native_state') ||
+          this.now() - pending.startedAt > 60 * 60 * 1000) {
+        throw new Error('This sign-in request has expired. Start again in Pic Rivals.');
+      }
+      const error = params.get('native_error');
+      const code = params.get('native_code');
+      if (error || !code) {
+        this.clearPendingAuth();
+        throw new Error(error || 'The sign-in response was incomplete');
+      }
+      const session = await this.authRequest('token?grant_type=pkce', {
+        auth_code: code, code_verifier: pending.verifier
+      });
+      if (!session?.access_token || !session?.refresh_token || !session?.user?.id) {
+        throw new Error('The sign-in response was incomplete');
+      }
+      const expiresAt = session.expires_at || Math.floor(this.now() / 1000) + Number(session.expires_in || 3600);
+      this.saveSession({ ...session, expires_at: expiresAt });
+      this.clearPendingAuth();
+      return { linked: false, provider: pending.provider, user: session.user };
+    }
+
     async completeAuthRedirect() {
       const hash = String(this.location?.hash || '').replace(/^#/, '');
       if (!hash) return null;
       const params = new URLSearchParams(hash);
+      if (this.nativeAuthScheme) return params.has('native_state') ? this.completeNativeAuth(params) : null;
       const hasAuthResult = params.has('access_token') || params.has('error') || params.has('error_description');
       if (!hasAuthResult) return null;
       const pending = this.readPendingAuth();
@@ -659,8 +726,9 @@
 
     buildShareUrl(inviteCode) {
       const origin = this.location?.origin || '';
-      const pathname = this.location?.pathname || '/';
-      const url = new URL(pathname, origin === 'https://battle-picz-game.vercel.app' || !origin ? 'https://pic-rivals.vercel.app' : origin);
+      const pathname = this.shareOrigin ? '/' : this.location?.pathname || '/';
+      const shareOrigin = this.shareOrigin || (origin === 'https://battle-picz-game.vercel.app' || !origin ? 'https://pic-rivals.vercel.app' : origin);
+      const url = new URL(pathname, shareOrigin);
       url.searchParams.set('challenge', BattlePiczBackend.normaliseInviteCode(inviteCode));
       return url.toString();
     }
