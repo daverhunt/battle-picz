@@ -650,7 +650,7 @@
       if (matchId && !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(matchId)) return [];
       try {
         const rows = await this.rpc('removed_match_notices', {p_match_id:matchId});
-        return Array.isArray(rows) ? rows.map(row => row.match_id) : [];
+        return Array.isArray(rows) ? rows.map(row => ({matchId:row.match_id, opponentName:row.opponent_display_name || null})) : [];
       } catch (error) {
         // During rollout the notice RPC may be absent from the backend.
         if (error?.status === 404) return [];
