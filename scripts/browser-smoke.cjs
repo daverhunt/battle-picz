@@ -309,7 +309,7 @@ async function run() {
                 return {match:{id:'test-match',seed:'test-seed',status:'waiting'},me:{user_id:'test-player',profiles:{display_name:'Test',power_bomb:5,power_remove:5,power_reveal:5}},opponent:null,roundResults:[],currentRound:1,canChoose:true,canPlay:false,roundConfig:null};
               },
               rpc:async name=>{
-                if(name==='removed_match_notices') return sessionStorage.getItem('removed-fixture')==='shown' ? [{match_id:'deleted-fixture'}] : [];
+                if(name==='removed_match_notices') return sessionStorage.getItem('removed-fixture')==='shown' ? [{match_id:'deleted-fixture',opponent_display_name:'Gemma & Co.'}] : [];
                 if(name==='remove_ended_match') return sessionStorage.setItem('removed-fixture','removed');
                 if(name==='list_categories') return {coins:503,categories:[{id:'FOOD',name:'Food',price:0,owned:true,pictureCount:100}]};
                 return null;
@@ -501,6 +501,7 @@ async function run() {
       await startPage.goto(url+'?matchId=deleted-fixture',{waitUntil:'domcontentloaded'});
       await startPage.waitForURL(url);
       const removalNotice = startPage.locator('.match-card-removed');
+      await removalNotice.getByText('Gemma & Co.',{exact:true}).waitFor();
       await removalNotice.getByText('Your opponent deleted their account.').waitFor();
       assert.equal(await removalNotice.locator('.match-card-meta,.match-card-score').count(),0);
       await removalNotice.getByRole('button',{name:'Remove',exact:true}).click();
