@@ -311,7 +311,7 @@ async function run() {
               rpc:async name=>{
                 if(name==='removed_match_notices') return sessionStorage.getItem('removed-fixture')==='shown' ? [{match_id:'deleted-fixture',opponent_display_name:'Gemma & Co.'}] : [];
                 if(name==='remove_ended_match') return sessionStorage.setItem('removed-fixture','removed');
-                if(name==='round_boosts') return {bomb:1,remove:2,reveal:2,penalties:[0,0,0]};
+                if(name==='round_boosts') return {bomb:1,remove:3,reveal:2,penalties:[0,0,0]};
                 if(name==='list_categories') return {coins:503,categories:[{id:'FOOD',name:'Food',price:0,owned:true,pictureCount:100}]};
                 return null;
               }
@@ -482,7 +482,7 @@ async function run() {
         };
       });
       await startPage.waitForFunction(()=>document.querySelectorAll('#grid .tile').length===49 && intro===false);
-      assert.deepEqual(await startPage.locator('.powers button b').allTextContents(),['1','2','2']);
+      assert.deepEqual(await startPage.locator('.powers button b').allTextContents(),['1','3','2']);
       await startPage.locator('.pause').click();
       const pauseMenu=startPage.locator('.pause-dialog[open]');
       await pauseMenu.getByRole('button',{name:'How to Play'}).click();
