@@ -816,7 +816,7 @@ test('alternates the category chooser for unlimited rounds', () => {
 test('reads and spends boosts for one player round using an idempotent request', async () => {
   const client = new BattlePiczBackend();
   const calls = [];
-  client.rpc = async (...args) => { calls.push(args); return {bomb:0,remove:2,reveal:2,penalties:[250,0,0]}; };
+  client.rpc = async (...args) => { calls.push(args); return {bomb:0,remove:3,reveal:2,penalties:[250,0,0]}; };
   await client.getRoundBoosts('match', 2);
   const result = await client.useRoundBoost('match', 2, 0, 'bomb', 'request');
   assert.deepEqual(calls, [
