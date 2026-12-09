@@ -34,7 +34,7 @@
             offset: 14,
           },
         },
-        ROUND_BOOSTS = { bomb: 1, remove: 2, reveal: 2 };
+        ROUND_BOOSTS = { bomb: 1, remove: 3, reveal: 2 };
       let qi = 0,
         picked = [],
         letterPool = [],
