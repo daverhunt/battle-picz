@@ -178,6 +178,14 @@ async function run() {
           burst.width >= 50 && scoreClearance && overlapsPlates && overlapsTimer;
       });
       assert.ok(aligned,'matchup, power-ups and keyboard share safe side gutters');
+      const boostIcons = await offline.locator('.powers .pu').evaluateAll(buttons => buttons.map(button => {
+        const icon = getComputedStyle(button, '::before');
+        return {icon:icon.content.replace(/^['\"]|['\"]$/g,''), visible:icon.display !== 'none' && Number.parseFloat(icon.height) > 0, label:button.getAttribute('aria-label'), count:button.querySelector('b').textContent};
+      }));
+      assert.deepEqual(boostIcons.map(({icon,visible,count})=>({icon,visible,count})), [
+        {icon:'💣',visible:true,count:'1'}, {icon:'❌',visible:true,count:'3'}, {icon:'💡',visible:true,count:'2'}
+      ], 'active gameplay theme shows all three boost icons and counters');
+      assert.ok(boostIcons.every(({label})=>label && label.includes('remaining')), 'icon-only boosts retain accessible names');
       const pictureMarkers = offline.locator('.qtimers .qt');
       assert.deepEqual(await pictureMarkers.allTextContents(), ['1','2','3']);
       assert.equal(await pictureMarkers.first().getAttribute('aria-current'),'step');
