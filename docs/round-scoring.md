@@ -1,6 +1,6 @@
 # Pic Rivals scoring
 
-Each player gets one Bomb, two Removes and two Reveals for the whole three-picture round. The allowance refreshes for the next round. Boosts cannot be purchased or carried forward.
+Each player gets one Bomb, three Removes and two Reveals for the whole three-picture round. The allowance refreshes for the next round. Using all six boosts costs 875 points before per-picture score floors. Boosts cannot be purchased or carried forward.
 
 | Part | Points per picture |
 | --- | --- |
