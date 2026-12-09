@@ -19,11 +19,11 @@ begin
   cfg := public.set_round_config(battle_id,1,'FOOD','easy');
 
   state := public.round_boosts(battle_id,1);
-  if state <> '{"bomb":1,"remove":2,"reveal":2,"penalties":[0,0,0]}'::jsonb then
+  if state <> '{"bomb":1,"remove":3,"reveal":2,"penalties":[0,0,0]}'::jsonb then
     raise exception 'Unexpected starting allowance';
   end if;
   state := public.use_round_boost(battle_id,1,0,'bomb',request_id);
-  if state <> '{"bomb":0,"remove":2,"reveal":2,"penalties":[250,0,0]}'::jsonb
+  if state <> '{"bomb":0,"remove":3,"reveal":2,"penalties":[250,0,0]}'::jsonb
     or public.use_round_boost(battle_id,1,0,'bomb',request_id) <> state then
     raise exception 'Bomb was not charged exactly once';
   end if;
@@ -37,7 +37,14 @@ begin
   perform public.use_round_boost(battle_id,1,2,'reveal',gen_random_uuid());
   perform public.use_round_boost(battle_id,1,1,'remove',gen_random_uuid());
   perform public.use_round_boost(battle_id,1,1,'remove',gen_random_uuid());
-  if public.round_boosts(battle_id,1) <> '{"bomb":0,"remove":0,"reveal":0,"penalties":[375,250,125]}'::jsonb then
+  perform public.use_round_boost(battle_id,1,1,'remove',gen_random_uuid());
+  begin
+    perform public.use_round_boost(battle_id,1,1,'remove',gen_random_uuid());
+    raise exception 'A fourth Remove was allowed';
+  exception when raise_exception then
+    if sqlerrm <> 'No more of that boost this round' then raise; end if;
+  end;
+  if public.round_boosts(battle_id,1) <> '{"bomb":0,"remove":0,"reveal":0,"penalties":[375,375,125]}'::jsonb then
     raise exception 'Boosts were not charged to the correct picture at their individual prices';
   end if;
 
@@ -47,11 +54,11 @@ begin
   into answers from jsonb_array_elements(cfg->'questions') with ordinality x(q,i);
   perform public.submit_turn(battle_id,1,points * 3,answers,'[]',false);
   if not exists(select 1 from public.match_turns where match_id = battle_id and user_id = one
-    and score = points * 3 - 750 and (match_turns.answers#>>'{0,breakdown,boost_penalty}')::integer = 375
-    and (match_turns.answers#>>'{1,breakdown,boost_penalty}')::integer = 250
+    and score = points * 3 - 875 and (match_turns.answers#>>'{0,breakdown,boost_penalty}')::integer = 375
+    and (match_turns.answers#>>'{1,breakdown,boost_penalty}')::integer = 375
     and (match_turns.answers#>>'{2,breakdown,boost_penalty}')::integer = 125
     and (ghost_timeline#>>'{0,score}')::integer = points - 375
-    and (ghost_timeline#>>'{1,score}')::integer = points - 250
+    and (ghost_timeline#>>'{1,score}')::integer = points - 375
     and (ghost_timeline#>>'{2,score}')::integer = points - 125) then
     raise exception 'Saved score or replay excluded the boost penalty';
   end if;
@@ -59,7 +66,7 @@ begin
   insert into public.match_players(match_id,user_id,player_no) values (battle_id,two,2);
   perform set_config('request.jwt.claim.sub',two::text,true);
   perform set_config('request.jwt.claims',jsonb_build_object('sub',two)::text,true);
-  if public.round_boosts(battle_id,1) <> '{"bomb":1,"remove":2,"reveal":2,"penalties":[0,0,0]}'::jsonb then
+  if public.round_boosts(battle_id,1) <> '{"bomb":1,"remove":3,"reveal":2,"penalties":[0,0,0]}'::jsonb then
     raise exception 'The other player shared the depleted allowance';
   end if;
 
