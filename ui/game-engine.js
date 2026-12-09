@@ -34,8 +34,7 @@
             offset: 14,
           },
         },
-        POWER_UP_STORAGE = "battle-picz.power-ups",
-        POWER_UP_DEFAULTS = { bomb: 5, remove: 5, reveal: 5 };
+        ROUND_BOOSTS = { bomb: 1, remove: 2, reveal: 2 };
       let qi = 0,
         picked = [],
         letterPool = [],
@@ -59,6 +58,7 @@
         onlineContext = null,
         hiddenAt = 0,
         powerUps = { bomb: 0, remove: 0, reveal: 0 },
+        roundBoostPenalties = [0, 0, 0],
         powerUpBusy = false;
       if (MATCH_ID)
         document.getElementById("categoryChooser").classList.add("hidden");
@@ -154,7 +154,7 @@
               s.tabIndex = 0;
               s.setAttribute("aria-label", "Remove letter " + (i + 1));
               s.onclick = () => {
-                if (intro || ended) return;
+                if (intro || ended || powerUpBusy) return;
                 const [removed] = picked.splice(i, 1);
                 removed?.b.classList.remove("used");
                 ans();
@@ -248,7 +248,7 @@
           b.style.backgroundImage = `url(${TILE_ASSETS[key] || TILE_ASSETS.base})`;
           b.setAttribute("aria-label", `Reveal tile ${i + 1}`);
           b.onclick = () => {
-            if (intro || ended || b.classList.contains("open")) return;
+            if (intro || ended || powerUpBusy || b.classList.contains("open")) return;
             if (rev - freeBombReveals >= difficulty.reveals) {
               highlightPowerUps();
               return;
@@ -315,7 +315,7 @@
         s.className = "ctrl skip";
         s.setAttribute("aria-label", "Pass picture");
         s.onclick = () => {
-          if (!intro && !ended) { window.battlePiczSound?.play("skip"); finish(false, true); }
+          if (!intro && !ended && !powerUpBusy) { window.battlePiczSound?.play("skip"); finish(false, true); }
         };
         $("letters").appendChild(s);
       }
@@ -324,6 +324,7 @@
         if (
           intro ||
           ended ||
+          powerUpBusy ||
           b.classList.contains("used") ||
           picked.length >= answerLetters().length
         )
@@ -348,7 +349,8 @@
                 revealBonus = revealBonusFor(rev - freeBombReveals, difficulty.reveals),
                 timeBonus = timeBonusFor(t),
                 answerBonus = 500 + tries * 250,
-                sc = answerBonus + revealBonus + timeBonus,
+                penalty = roundBoostPenalties[qi] || 0,
+                sc = Math.max(0, answerBonus + revealBonus + timeBonus - penalty),
                 old = my;
               my += sc;
               currentResult = {
@@ -362,6 +364,7 @@
                   elapsed: t,
                   tiles: rev,
                   reveals: revealBonus,
+                  penalty,
                 },
               };
               streak++;
@@ -398,14 +401,14 @@
       }
 
       function del() {
-        if (intro || ended) return;
+        if (intro || ended || powerUpBusy) return;
         let x = picked.pop();
         if (x) { x.b.classList.remove("used"); window.battlePiczSound?.play("delete"); }
         ans();
         saveProgress();
       }
       function clearLetters() {
-        if (intro || ended) return;
+        if (intro || ended || powerUpBusy) return;
         if (picked.length) window.battlePiczSound?.play("delete");
         picked.forEach((x) => x.b.classList.remove("used"));
         picked = [];
@@ -539,17 +542,19 @@
         roundPictures = window.BattlePiczImages.preloadRound(qs);
       }
       function multiplayerRoundPayload() {
+        // Supabase validates the base scores and deducts the recorded costs itself.
+        const baseScore = result => result.myBreak.answer + result.myBreak.time + result.myBreak.reveals;
         return {
           roundNo,
           score: roundResults.reduce(
-            (total, result) => total + result.myScore,
+            (total, result) => total + baseScore(result),
             0,
           ),
           answers: roundResults.map((result, index) => ({
             question_index: index,
             answer: result.answer,
             correct: result.correct,
-            score: result.myScore,
+            score: baseScore(result),
             elapsed_ms: Math.round(result.myBreak.elapsed),
             tiles_used: result.myBreak.tiles,
             breakdown: {
@@ -562,7 +567,7 @@
             .map((result, index) => ({
               question_index: index,
               elapsed_ms: Math.round(result.myBreak.elapsed),
-              score: result.myScore,
+              score: baseScore(result),
             }))
             .filter((event) => event.score > 0),
         };

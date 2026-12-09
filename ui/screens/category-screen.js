@@ -83,6 +83,7 @@
         }
         // A retried save may return an already-created round. Respect its grid.
         key = onlineContext?.roundConfig?.difficulty || key;
+        await loadRoundBoosts();
         prepareQuestions(key);
         let saved = loadProgress(key);
         if (saved) {

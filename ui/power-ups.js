@@ -10,62 +10,61 @@
           let type = button.dataset.power,
             count = powerUps[type] || 0;
           button.querySelector("b").textContent = count;
-          button.disabled = powerUpBusy;
+          button.disabled = powerUpBusy || count < 1;
           button.classList.toggle("empty", count < 1);
           button.setAttribute(
             "aria-label",
-            type + " power-up, " + count + " remaining" + (count < 1 ? ", open shop" : ""),
+            type + " power-up, " + count + " remaining" + ", costs 250 points",
           );
         });
       }
-      function readOfflinePowerUps() {
+      async function loadRoundBoosts() {
         try {
-          return normalisePowerUps(
-            JSON.parse(localStorage.getItem(POWER_UP_STORAGE)) ||
-              POWER_UP_DEFAULTS,
-          );
-        } catch {
-          return { ...POWER_UP_DEFAULTS };
-        }
-      }
-      async function loadPowerUps() {
-        try {
-          powerUps =
-            MATCH_ID && window.battlePiczBackend
-              ? normalisePowerUps(await window.battlePiczBackend.getPowerUps())
-              : readOfflinePowerUps();
+          const allowance = MATCH_ID
+            ? await window.battlePiczBackend.getRoundBoosts(MATCH_ID, roundNo)
+            : ROUND_BOOSTS;
+          powerUps = normalisePowerUps(allowance);
+          roundBoostPenalties = allowance?.penalties || [0, 0, 0];
         } catch (error) {
-          powerUps = { bomb: 0, remove: 0, reveal: 0 };
-          $("msg").textContent = "POWER-UPS UNAVAILABLE";
+          if (window.picRivalsReturnFromRemovedMatch?.(error)) throw error;
+          throw new Error("Could not load round boosts. Please try again.", {cause:error});
         }
         renderPowerUps();
       }
       async function consumePowerUp(type, effect) {
         if (intro || ended || powerUpBusy || powerUps[type] < 1) return;
-        const online = MATCH_ID && window.battlePiczBackend;
-        const finish = online
-          ? window.PicRivalsInlineWait.begin(document.querySelector('[data-power="' + type + '"]'))
-          : () => {};
-        let waitStarted = performance.now();
+        const picture = qi;
+        const waitStarted = performance.now();
         powerUpBusy = true;
+        const button = document.querySelector('[data-power="' + type + '"]');
+        const finish = MATCH_ID ? window.PicRivalsInlineWait.begin(button) : () => {};
         renderPowerUps();
         try {
-          if (online)
-            powerUps = normalisePowerUps(
-              await window.battlePiczBackend.consumePowerUp(type),
-            );
-          else {
+          if (MATCH_ID) {
+            const requestId = crypto.randomUUID();
+            const spend = () => window.battlePiczBackend.useRoundBoost(MATCH_ID, roundNo, picture, type, requestId);
+            const allowance = await spend().catch(error => {
+              if (isRoundConnectionError(error)) return spend();
+              throw error;
+            });
+            powerUps = normalisePowerUps(allowance);
+            roundBoostPenalties = allowance.penalties;
+          } else {
             powerUps[type]--;
-            localStorage.setItem(POWER_UP_STORAGE, JSON.stringify(powerUps));
+            roundBoostPenalties[picture] += 250;
           }
-          if (!intro && !ended) start += performance.now() - waitStarted;
-          window.battlePiczSound?.play(type);
-          effect();
-          saveProgress();
+          powerUpBusy = false;
+          if (qi === picture && !intro && !ended) {
+            start += performance.now() - waitStarted;
+            window.battlePiczSound?.play(type);
+            $("msg").textContent = "BOOST USED · −250 POINTS";
+            effect();
+            saveProgress();
+          }
         } catch (error) {
-          if (!intro && !ended) start += performance.now() - waitStarted;
-          $("msg").textContent = error.message || "POWER-UP FAILED";
-          await loadPowerUps();
+          $("msg").textContent = error.message || "BOOST FAILED";
+          try { if (MATCH_ID) await loadRoundBoosts(); } catch { /* Keep the last confirmed allowance. */ }
+          if (qi === picture && !intro && !ended) start += performance.now() - waitStarted;
         } finally {
           finish();
           powerUpBusy = false;
@@ -73,7 +72,7 @@
         }
       }
       document.querySelector("[data-power=bomb]").onclick = () => {
-        if (powerUpNeedsShop("bomb")) return;
+        if (intro || ended || powerUpBusy || powerUps.bomb < 1) return;
         let tiles = [...document.querySelectorAll(".tile:not(.open)")];
         for (let i = tiles.length - 1; i > 0; i--) {
           let j = Math.floor(Math.random() * (i + 1));
@@ -91,7 +90,7 @@
           });
       };
       document.querySelector("[data-power=remove]").onclick = () => {
-        if (powerUpNeedsShop("remove")) return;
+        if (intro || ended || powerUpBusy || powerUps.remove < 1) return;
         let letters = [...document.querySelectorAll(".letter")]
           .filter(
             (x) =>
@@ -106,7 +105,7 @@
           );
       };
       document.querySelector("[data-power=reveal]").onclick = () => {
-        if (powerUpNeedsShop("reveal")) return;
+        if (intro || ended || powerUpBusy || powerUps.reveal < 1) return;
         let need = [...answerLetters()].find((ch, i) => !picked[i] || picked[i].l !== ch),
           b = [...document.querySelectorAll(".letter")].find(
             (x) =>
