@@ -813,39 +813,17 @@ test('alternates the category chooser for unlimited rounds', () => {
   assert.equal(BattlePiczBackend.describeMatch(match, players, throughRoundThree, 'two').action, 'choose');
 });
 
-test('loads persistent power-up inventory from the player profile', async () => {
+test('reads and spends boosts for one player round using an idempotent request', async () => {
+  const client = new BattlePiczBackend();
   const calls = [];
-  const session = { access_token: 'token', expires_at: 9_999_999_999, user: { id: 'me' } };
-  const backend = new BattlePiczBackend({
-    url: 'https://example.supabase.co', publishableKey: 'public',
-    storage: memoryStorage({ [SESSION_KEY]: JSON.stringify(session) }),
-    fetchImpl: async (url) => {
-      calls.push(url);
-      return response([{ power_bomb: 1, power_remove: 8, power_reveal: 3 }]);
-    }
-  });
-
-  assert.deepEqual(await backend.getPowerUps(), { bomb: 1, remove: 8, reveal: 3 });
-  assert.match(calls[0], /power_bomb,power_remove,power_reveal/);
-});
-
-test('consumes one server-owned power-up and rejects unknown types', async () => {
-  const calls = [];
-  const session = { access_token: 'token', expires_at: 9_999_999_999, user: { id: 'me' } };
-  const backend = new BattlePiczBackend({
-    url: 'https://example.supabase.co', publishableKey: 'public',
-    storage: memoryStorage({ [SESSION_KEY]: JSON.stringify(session) }),
-    fetchImpl: async (url, options) => {
-      calls.push({ url, options });
-      return response({ bomb: 1, remove: 10, reveal: 5 });
-    }
-  });
-
-  assert.deepEqual(await backend.consumePowerUp('bomb'), { bomb: 1, remove: 10, reveal: 5 });
-  assert.match(calls[0].url, /\/rest\/v1\/rpc\/consume_power_up$/);
-  assert.deepEqual(JSON.parse(calls[0].options.body), { p_power_up: 'bomb' });
-  await assert.rejects(() => backend.consumePowerUp('free-money'), /Unknown power-up/);
-  assert.equal(calls.length, 1);
+  client.rpc = async (...args) => { calls.push(args); return {bomb:0,remove:2,reveal:2,penalties:[250,0,0]}; };
+  await client.getRoundBoosts('match', 2);
+  const result = await client.useRoundBoost('match', 2, 0, 'bomb', 'request');
+  assert.deepEqual(calls, [
+    ['round_boosts',{p_match_id:'match',p_round_no:2}],
+    ['use_round_boost',{p_match_id:'match',p_round_no:2,p_picture_index:0,p_boost:'bomb',p_request_id:'request'}]
+  ]);
+  assert.deepEqual(result.penalties,[250,0,0]);
 });
 
 for (const [name, google, expected] of [['Player', true, 'Google Dave'], ['Dave', true, 'Dave'], ['Player', false, 'Player']]) {

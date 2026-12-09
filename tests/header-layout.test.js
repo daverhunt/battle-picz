@@ -31,7 +31,7 @@ test('category header keeps coins and logo but omits shop and settings',()=>{
   assert.match(category,/id="categoryTopCoins"/);
   assert.match(category,/category-add-coins/);
   assert.doesNotMatch(category,/category-shop|category-settings/);
-  assert.match(lobbyHeader,/matches-shop/);
+  assert.doesNotMatch(lobbyHeader,/matches-shop/);
   assert.match(lobbyHeader,/matches-settings/);
   assert.ok(lobby.includes(".category-add-coins')?.addEventListener('click'"));
 });

@@ -493,30 +493,15 @@
       return rows[0];
     }
 
-    async getPowerUps() {
-      const profile = await this.getProfile();
-      return {
-        bomb: Number(profile?.power_bomb || 0),
-        remove: Number(profile?.power_remove || 0),
-        reveal: Number(profile?.power_reveal || 0)
-      };
+    getRoundBoosts(matchId, roundNo) {
+      return this.rpc('round_boosts', {p_match_id:matchId, p_round_no:roundNo});
     }
 
-    async consumePowerUp(powerUp) {
-      if (!['bomb', 'remove', 'reveal'].includes(powerUp)) {
-        throw new Error('Unknown power-up');
-      }
-      const result = await this.rpc('consume_power_up', { p_power_up: powerUp });
-      return {
-        bomb: Number(result?.bomb || 0),
-        remove: Number(result?.remove || 0),
-        reveal: Number(result?.reveal || 0)
-      };
-    }
-
-    purchasePowerUp(powerUp) {
-      if (!['bomb', 'remove', 'reveal'].includes(powerUp)) throw new Error('Unknown power-up');
-      return this.rpc('purchase_power_up', { p_power_up: powerUp });
+    useRoundBoost(matchId, roundNo, pictureIndex, boost, requestId) {
+      return this.rpc('use_round_boost', {
+        p_match_id:matchId, p_round_no:roundNo, p_picture_index:pictureIndex,
+        p_boost:boost, p_request_id:requestId
+      });
     }
 
     finalizeWeeklyTournaments() {

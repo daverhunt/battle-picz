@@ -311,6 +311,7 @@ async function run() {
               rpc:async name=>{
                 if(name==='removed_match_notices') return sessionStorage.getItem('removed-fixture')==='shown' ? [{match_id:'deleted-fixture',opponent_display_name:'Gemma & Co.'}] : [];
                 if(name==='remove_ended_match') return sessionStorage.setItem('removed-fixture','removed');
+                if(name==='round_boosts') return {bomb:1,remove:2,reveal:2,penalties:[0,0,0]};
                 if(name==='list_categories') return {coins:503,categories:[{id:'FOOD',name:'Food',price:0,owned:true,pictureCount:100}]};
                 return null;
               }
@@ -401,11 +402,7 @@ async function run() {
       await buyCoins.waitFor({state:'visible'});
       assert.equal(await buyCoins.locator('.coin-purchase-pack').count(),3);
       await buyCoins.getByRole('button',{name:'Close buy coins'}).click();
-      await startPage.locator('.matches-shop').click();
-      const shop=startPage.locator('.pause-dialog[open]');
-      await shop.locator('.shop-items .shop-item').first().waitFor({state:'visible'});
-      assert.equal(await shop.locator('.shop-items .shop-item').count(),3);
-      await shop.getByRole('button',{name:'Close pause menu'}).click();
+      assert.equal(await startPage.locator('.matches-shop').count(),0);
       await startPage.evaluate(()=>{
         window.showPicRivalsInvitePopup({match:{id:'invite-fixture',mode:'challenge',status:'waiting',invite_code:'ABCDEF'},currentRound:1});
       });
@@ -485,6 +482,14 @@ async function run() {
         };
       });
       await startPage.waitForFunction(()=>document.querySelectorAll('#grid .tile').length===49 && intro===false);
+      assert.deepEqual(await startPage.locator('.powers button b').allTextContents(),['1','2','2']);
+      await startPage.locator('.pause').click();
+      const pauseMenu=startPage.locator('.pause-dialog[open]');
+      await pauseMenu.getByRole('button',{name:'How to Play'}).click();
+      await pauseMenu.getByRole('heading',{name:'Scoring'}).waitFor();
+      assert.ok(await pauseMenu.getByText(/deducts 250 points/).isVisible());
+      assert.ok(await pauseMenu.getByText(/Remove and Reveal deduct 125 points each/).isVisible());
+      await pauseMenu.getByRole('button',{name:'Close pause menu'}).click();
       for (let picture=0;picture<3;picture++) {
         await startPage.getByRole('button',{name:'Pass picture'}).click();
         if (picture<2) await startPage.waitForFunction(index=>qi===index && intro===false,picture+1);

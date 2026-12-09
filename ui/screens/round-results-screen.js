@@ -44,6 +44,7 @@
           brk.tiles +
           " · +" +
           brk.reveals.toLocaleString() +
+          (brk.penalty ? "<br>BOOSTS −" + brk.penalty.toLocaleString() : "") +
           "</span></button>"
         );
       }
@@ -105,6 +106,7 @@
           elapsed: Number(answer?.elapsed_ms || ROUND_MS),
           tiles: Number(answer?.tiles_used || 0),
           reveals: Number(breakdown.reveals || 0),
+          penalty: Number(breakdown.boost_penalty || 0),
         };
       }
       window.showBattlePiczMatchResult = (context) => {

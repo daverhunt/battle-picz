@@ -10,7 +10,7 @@
       });
       window.addEventListener("pagehide", saveProgress);
       setInterval(() => {
-        if (qi >= qs.length || ended || intro || document.hidden) return;
+        if (qi >= qs.length || ended || intro || powerUpBusy || document.hidden) return;
         let elapsed = performance.now() - start,
           remain = Math.max(0, 1 - elapsed / ROUND_MS);
         const secondsLeft = Math.ceil(Math.max(0, ROUND_MS - elapsed) / 1000);
@@ -33,11 +33,6 @@
         onlineContext = context;
         roundNo = context?.currentRound || 1;
         chooserIndex = (roundNo - 1) % 2;
-        const inventory = context?.me?.profiles;
-        if (inventory?.power_bomb != null) {
-          powerUps = normalisePowerUps({bomb: inventory.power_bomb, remove: inventory.power_remove, reveal: inventory.power_reveal});
-          renderPowerUps();
-        } else await loadPowerUps();
         if (context?.canPlay && context?.roundConfig) {
           roundCategory = context.roundConfig.category;
           await chooseDifficulty(context.roundConfig.difficulty);
@@ -46,6 +41,6 @@
       };
       if (!MATCH_ID) {
         window.addEventListener("DOMContentLoaded", () => {
-          if (!window.battlePiczBackend?.configured && !window.PicRivalsPractice?.showLobby) loadPowerUps().finally(showCategoryChooser);
+          if (!window.battlePiczBackend?.configured && !window.PicRivalsPractice?.showLobby) showCategoryChooser();
         }, {once: true});
       }
