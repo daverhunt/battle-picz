@@ -105,8 +105,14 @@
   flex: 1 1 0; min-width: 0; max-width: 115px; height: 39px; background: linear-gradient(#f5fbff,#d5e8fb);
   color: #173460; display: flex; flex-direction: row; align-items: center; justify-content: space-between; padding: 4px 8px;
 }
-#game > .powers .pu::before { display: none; }
-#game > .powers .pu::after { display: block; font-size: 11px; order: -1; }
+#game > .powers .pu::before {
+  display: grid; place-items: center; flex: 1 1 auto; min-width: 0; width: auto; height: 28px;
+  background: none; font: 24px/1 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;
+}
+#game > .powers .pu.bomb::before { content: '💣'; }
+#game > .powers .pu.remove::before { content: '❌'; }
+#game > .powers .pu.reveal::before { content: '💡'; }
+#game > .powers .pu::after { display: none; }
 #game > .powers .pu b {
   position: static; flex: none; min-width: 24px; height: 24px; line-height: 24px;
   border: 0; border-radius: 5px; background: #092e61; color: white; font-size: 15px;
