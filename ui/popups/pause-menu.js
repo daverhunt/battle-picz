@@ -61,6 +61,6 @@
             <p>A correct guess earns 1,250 points on the first try, 1,000 on the second or 750 on the third. Faster answers earn up to 1,750 bonus points. Using fewer tile reveals earns up to 2,000 more.</p>
             <h3>Round boosts</h3>
             <p>Each player gets 1 Bomb, 2 Removes and 2 Reveals across the three pictures. Bomb uncovers up to five tiles without spending reveals. Remove hides up to three spare letters. Reveal supplies a letter.</p>
-            <p>Each boost deducts 250 points from that picture’s score. Skips, time-outs and unsolved pictures earn zero. The three picture scores add up to your round score.</p>`;
+            <p>Bomb deducts 250 points; Remove and Reveal deduct 125 points each from that picture’s score. Skips, time-outs and unsolved pictures earn zero. The three picture scores add up to your round score.</p>`;
         }
       });

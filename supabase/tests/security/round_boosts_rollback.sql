@@ -35,6 +35,11 @@ begin
   end;
   perform public.use_round_boost(battle_id,1,0,'reveal',gen_random_uuid());
   perform public.use_round_boost(battle_id,1,2,'reveal',gen_random_uuid());
+  perform public.use_round_boost(battle_id,1,1,'remove',gen_random_uuid());
+  perform public.use_round_boost(battle_id,1,1,'remove',gen_random_uuid());
+  if public.round_boosts(battle_id,1) <> '{"bomb":0,"remove":0,"reveal":0,"penalties":[375,250,125]}'::jsonb then
+    raise exception 'Boosts were not charged to the correct picture at their individual prices';
+  end if;
 
   select jsonb_agg(jsonb_build_object('question_index',i-1,'answer',q->>'a','correct',true,
     'score',points,'elapsed_ms',60000,'tiles_used',1,
@@ -42,8 +47,12 @@ begin
   into answers from jsonb_array_elements(cfg->'questions') with ordinality x(q,i);
   perform public.submit_turn(battle_id,1,points * 3,answers,'[]',false);
   if not exists(select 1 from public.match_turns where match_id = battle_id and user_id = one
-    and score = points * 3 - 750 and (match_turns.answers#>>'{0,breakdown,boost_penalty}')::integer = 500
-    and (ghost_timeline#>>'{0,score}')::integer = points - 500) then
+    and score = points * 3 - 750 and (match_turns.answers#>>'{0,breakdown,boost_penalty}')::integer = 375
+    and (match_turns.answers#>>'{1,breakdown,boost_penalty}')::integer = 250
+    and (match_turns.answers#>>'{2,breakdown,boost_penalty}')::integer = 125
+    and (ghost_timeline#>>'{0,score}')::integer = points - 375
+    and (ghost_timeline#>>'{1,score}')::integer = points - 250
+    and (ghost_timeline#>>'{2,score}')::integer = points - 125) then
     raise exception 'Saved score or replay excluded the boost penalty';
   end if;
 

@@ -18,6 +18,34 @@ test('practice resets its round allowance and depleted buttons stay disabled', a
   assert.equal(JSON.stringify(context.roundBoostPenalties),'[0,0,0]');
   assert.ok(icons.every(icon=>!icon.disabled));
   assert.match(icons[0]['aria-label'],/costs 250 points/);
+  assert.match(icons[1]['aria-label'],/costs 125 points/);
+  assert.match(icons[2]['aria-label'],/costs 125 points/);
+});
+
+test('practice charges each boost to its picture and cannot spend a depleted boost', async () => {
+  const message = {};
+  let effects = 0, saves = 0;
+  const context = {
+    document:{querySelectorAll:()=>[],querySelector:()=>({})},
+    MATCH_ID:null, intro:false, ended:false, qi:0, start:0,
+    performance:{now:()=>100}, window:{}, $:()=>message,
+    powerUpBusy:false, powerUps:{bomb:1,remove:2,reveal:2}, roundBoostPenalties:[0,0,0],
+    saveProgress:()=>saves++,
+  };
+  vm.runInNewContext(inventory.slice(0,inventory.indexOf('      document.querySelector("[data-power=bomb]")')),context);
+  await context.consumePowerUp('bomb',()=>effects++);
+  assert.equal(message.textContent,'BOOST USED · −250 POINTS');
+  await context.consumePowerUp('bomb',()=>effects++);
+  assert.equal(effects,1);
+  context.qi=1;
+  await context.consumePowerUp('remove',()=>effects++);
+  assert.equal(message.textContent,'BOOST USED · −125 POINTS');
+  context.qi=2;
+  await context.consumePowerUp('reveal',()=>effects++);
+  assert.deepEqual(context.roundBoostPenalties,[250,125,125]);
+  assert.deepEqual(context.powerUps,{bomb:0,remove:1,reveal:1});
+  assert.equal(effects,3);
+  assert.equal(saves,3);
 });
 
 test('inline and extracted scripts parse',()=>{

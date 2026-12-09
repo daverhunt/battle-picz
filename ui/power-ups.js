@@ -1,3 +1,4 @@
+      const ROUND_BOOST_COSTS = Object.freeze({ bomb: 250, remove: 125, reveal: 125 });
       function normalisePowerUps(value) {
         return {
           bomb: Math.max(0, Number(value?.bomb) || 0),
@@ -14,7 +15,7 @@
           button.classList.toggle("empty", count < 1);
           button.setAttribute(
             "aria-label",
-            type + " power-up, " + count + " remaining" + ", costs 250 points",
+            type + " power-up, " + count + " remaining, costs " + ROUND_BOOST_COSTS[type] + " points",
           );
         });
       }
@@ -51,13 +52,13 @@
             roundBoostPenalties = allowance.penalties;
           } else {
             powerUps[type]--;
-            roundBoostPenalties[picture] += 250;
+            roundBoostPenalties[picture] += ROUND_BOOST_COSTS[type];
           }
           powerUpBusy = false;
           if (qi === picture && !intro && !ended) {
             start += performance.now() - waitStarted;
             window.battlePiczSound?.play(type);
-            $("msg").textContent = "BOOST USED · −250 POINTS";
+            $("msg").textContent = "BOOST USED · −" + ROUND_BOOST_COSTS[type] + " POINTS";
             effect();
             saveProgress();
           }

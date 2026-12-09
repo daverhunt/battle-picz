@@ -25,9 +25,9 @@ begin
       'remove', 2 - count(*) filter (where boost = 'remove'),
       'reveal', 2 - count(*) filter (where boost = 'reveal'),
       'penalties', array[
-        250 * count(*) filter (where picture_index = 0),
-        250 * count(*) filter (where picture_index = 1),
-        250 * count(*) filter (where picture_index = 2)
+        coalesce(sum(case when boost = 'bomb' then 250 else 125 end) filter (where picture_index = 0), 0),
+        coalesce(sum(case when boost = 'bomb' then 250 else 125 end) filter (where picture_index = 1), 0),
+        coalesce(sum(case when boost = 'bomb' then 250 else 125 end) filter (where picture_index = 2), 0)
       ])
     from private.round_boost_uses
     where match_id = p_match_id and round_no = p_round_no and user_id = caller
@@ -121,7 +121,7 @@ begin
        'boost_penalty',least((a->>'score')::integer,boost_cost.cost))$replacement$);
   source := replace(source,result_line,$replacement$  into p_answers from jsonb_array_elements(p_answers) a
   cross join lateral (
-    select (250 * count(*))::integer as cost
+    select coalesce(sum(case when boost = 'bomb' then 250 else 125 end), 0)::integer as cost
     from private.round_boost_uses
     where match_id = p_match_id and round_no = p_round_no and user_id = caller
       and picture_index = (a->>'question_index')::integer

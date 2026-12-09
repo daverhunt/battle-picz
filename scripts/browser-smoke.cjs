@@ -488,6 +488,7 @@ async function run() {
       await pauseMenu.getByRole('button',{name:'How to Play'}).click();
       await pauseMenu.getByRole('heading',{name:'Scoring'}).waitFor();
       assert.ok(await pauseMenu.getByText(/deducts 250 points/).isVisible());
+      assert.ok(await pauseMenu.getByText(/Remove and Reveal deduct 125 points each/).isVisible());
       await pauseMenu.getByRole('button',{name:'Close pause menu'}).click();
       for (let picture=0;picture<3;picture++) {
         await startPage.getByRole('button',{name:'Pass picture'}).click();
