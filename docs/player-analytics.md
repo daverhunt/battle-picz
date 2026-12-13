@@ -7,7 +7,7 @@ All date boundaries use UTC. Analytics starts when the migration is applied. No 
 | Registrations | Current player profiles grouped by creation date. A guest receives a profile. |
 | Active players | Distinct player IDs with an authenticated visit or a submitted turn during the window. |
 | D1 / D7 / D30 | Share of a registration cohort active on that exact UTC day after registration. Cohorts must have reached that day before entering the denominator. |
-| First-game completion | First submitted turn as a practical measure of completing the first playable round. Full match completions are tracked separately. |
+| First-game completion | Share of registrations in the selected window who completed at least one full match by the time of the report. First-round completion separately measures a submitted playable round. |
 | Game starts and joins | Distinct server-created games and the second participant joining. Challenge joins count as invite conversions. |
 | Completed and abandoned | A persisted match status transition to complete or cancelled. Closing the browser alone is not an abandonment. |
 | Rematches and matchmaking | Rematch creation and seconds between creation and activation of random matches. Earlier queue events are not reconstructed. |
