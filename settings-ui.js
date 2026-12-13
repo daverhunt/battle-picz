@@ -39,7 +39,6 @@
       <section class="settings-card">
         <div class="settings-link-status">Guest games stay with this browser. Link a sign-in later to keep games, coins and XP when you change device.</div>
         <div class="settings-link-buttons">
-          <button type="button" data-provider="apple">Apple</button>
           <button type="button" data-provider="google">Google</button>
           <button type="button" data-provider="email">Email</button>
         </div>
@@ -169,6 +168,7 @@
 
   const logoutButton = screen.querySelector('.settings-logout:not(.settings-delete-account)');
   logoutButton.onclick = async () => {
+    if (logoutButton.disabled || deleteButton.disabled) return;
     const session = backend.readSession();
     const user = session?.user || {};
     const providers = (user.identities || []).map(identity => identity.provider);
