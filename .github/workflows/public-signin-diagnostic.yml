@@ -1,0 +1,22 @@
+name: Public sign-in diagnostic
+on:
+  push:
+    branches: [diagnose/public-signin]
+permissions: {}
+jobs:
+  public-response:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compare public production entry points
+        run: |
+          for host in picrivals.flatworldgames.com pic-rivals.vercel.app pic-rivals-c0sscppio-flatworldgames.vercel.app; do
+            echo "Checking $host"
+            getent ahostsv4 "$host" | head -3
+            if curl -sSL --max-time 12 -o /tmp/picz.html -w '%{http_code} %{url_effective}\n' "https://$host/"; then
+              sed -nE 's/.*src="([^"]*welcome-screen\.js[^"]*)".*/\1/p' /tmp/picz.html
+              script=$(sed -nE 's/.*src="([^"]*welcome-screen\.js[^"]*)".*/\1/p' /tmp/picz.html | head -1)
+              if [[ "$script" == ui/screens/welcome-screen.js* ]]; then
+                curl -sSfL --max-time 12 "https://$host/$script" | grep -Ei 'continue with (google|email|apple)|play as guest|more sign-in options' || true
+              fi
+            fi
+          done
