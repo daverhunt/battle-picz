@@ -51,8 +51,15 @@
     const reg = await ready();
     const sub = await reg.pushManager.getSubscription();
     if (sub) {
-      await backend().rpc('unregister_web_push', { p_endpoint: sub.endpoint });
-      await sub.unsubscribe();
+      // A server error must not leave the old player's subscription on this device.
+      const [remote, local] = await Promise.allSettled([
+        backend().rpc('unregister_web_push', { p_endpoint: sub.endpoint }),
+        sub.unsubscribe()
+      ]);
+      if (local.status === 'rejected' || local.value === false) {
+        throw new Error('Could not turn off alerts on this device. Please retry.');
+      }
+      if (remote.status === 'rejected') console.warn('Local push subscription removed; server cleanup pending');
     }
     registeredSubscription = undefined;
     subscribed = false;
