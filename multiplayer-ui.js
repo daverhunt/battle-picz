@@ -6,6 +6,7 @@
   window.battlePiczBackend = backend;
   if (!backend.configured && !practice?.showLobby) return;
 
+  const track = practice ? () => {} : window.PicRivalsAnalytics(backend);
   const game = document.getElementById('game');
   const ONBOARDING_KEY = 'battle-picz.onboarding-complete';
   const providerNames = {
@@ -761,6 +762,7 @@
   function startApplication() {
     if (applicationStarted) return;
     applicationStarted = true;
+    track('activity');
     if (inviteCode) prepareInvite();
     else initialiseMatch();
     setTimeout(offerAlertsAfterLogin, 600);
@@ -788,9 +790,13 @@
       const pendingInvite = backend.readPendingAuth?.()?.inviteCode;
       authResult = await backend.completeAuthRedirect();
       if (authResult?.user && !inviteCode) inviteCode = pendingInvite;
-      if (authResult?.user) localStorage.setItem(ONBOARDING_KEY, 'linked');
+      if (authResult?.user) {
+        localStorage.setItem(ONBOARDING_KEY, 'linked');
+        track('auth_return', ['google','email'].includes(authResult.provider) ? authResult.provider : 'account');
+      }
     } catch (error) {
       authError = error;
+      track('auth_failure','account');
     }
     const onboarded = Boolean(localStorage.getItem(ONBOARDING_KEY));
     if (onboarded) startApplication();
