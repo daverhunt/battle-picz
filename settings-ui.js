@@ -168,6 +168,7 @@
 
   const logoutButton = screen.querySelector('.settings-logout:not(.settings-delete-account)');
   logoutButton.onclick = async () => {
+    if (logoutButton.disabled || deleteButton.disabled) return;
     const session = backend.readSession();
     const user = session?.user || {};
     const providers = (user.identities || []).map(identity => identity.provider);
