@@ -33,6 +33,12 @@ The cloud environment returned HTTP 403 when reaching the Supabase project. The 
 
 6. Publish the compatible frontend after migration verification in the same release window. Verify ordinary-user denial and authorised reporting at `/admin/`, and confirm no ads appear in normal play.
 
+## Technical audit findings
+
+The existing score RPC checks turn order, the configured picture, score bounds and the submitted scoring breakdown. Boost deductions use server-recorded usage. The browser still supplies timing and guess outcomes. That leaves a competitive-integrity gap before public ranked or prize play. Any stronger verification must preserve the agreed scoring rules and reconnect behavior.
+
+Existing database permissions restrict profile writes to the player's display name. Balance and boost changes use server-side transactions. Verify that grants and functions on production match the repository before treating that review as complete. Thread-level and on-device tests still need to cover simultaneous actions and reconnects against a real Supabase backend.
+
 ## Closed-testing checks
 
 - [ ] On real Android devices, verify guest, Google, and email sign-in, guest linking into a supported provider, reload session persistence and logout. Confirm account deletion and the remaining player's ability to remove a deleted opponent.
