@@ -914,3 +914,22 @@ test('match lookup distinguishes a removed opponent from an unknown match', asyn
   client.rpc = async () => [];
   await assert.rejects(client.getMatchContext(matchId), /Match not found/);
 });
+
+test('logout revokes the newest token after an in-flight rotation and clears local identity', async () => {
+  const storage = memoryStorage({[SESSION_KEY]:JSON.stringify({access_token:'old'})});
+  const requests = [];
+  const backend = new BattlePiczBackend({
+    storage, url:'https://example.supabase.co', publishableKey:'public',
+    fetchImpl:async (_url, options) => { requests.push(options.headers.Authorization); }
+  });
+  let finishRotation;
+  backend.sessionPromise = new Promise(resolve => {finishRotation = resolve;})
+    .then(() => backend.saveSession({access_token:'rotated'}))
+    .finally(() => {backend.sessionPromise = null;});
+  const logout = backend.signOut();
+  await assert.rejects(backend.ensureSession(),/Sign-out is in progress/);
+  finishRotation();
+  await logout;
+  assert.deepEqual(requests,['Bearer rotated']);
+  assert.equal(backend.readSession(),null);
+});

@@ -126,9 +126,9 @@ test("gates first launch behind guest onboarding with honest provider states", (
   assert.match(ui, /battle-picz\.onboarding-complete/);
   assert.match(welcome, /welcome\.className = 'welcome-screen'/);
   assert.match(welcome, /data-auth="guest"/);
-  assert.match(welcome, /data-provider="apple"/);
+  assert.doesNotMatch(welcome, /data-provider="(?:apple|facebook|twitter)"/);
   assert.match(welcome, /data-provider="google"/);
-  assert.match(welcome, /MORE SIGN-IN OPTIONS/);
+  assert.match(welcome, /data-provider="email"/);
   assert.match(welcome, /await backend\.updateDisplayName\(displayName\)/);
   assert.match(welcome, /localStorage\.setItem\(ONBOARDING_KEY, 'guest'\)/);
   assert.match(ui, /authResult = await backend\.completeAuthRedirect\(\)/);

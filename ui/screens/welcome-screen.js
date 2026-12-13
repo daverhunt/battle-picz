@@ -25,30 +25,10 @@ window.PicRivalsCreateWelcomeScreen = function ({config, backend, game, trigger,
               <strong>PLAY AS GUEST</strong>
               <small>FASTEST</small>
             </button>
-            <button class="welcome-auth welcome-apple" type="button" data-provider="apple">
-              <span class="welcome-auth-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M21.2 16.7c0-3.1 2.5-4.6 2.6-4.7-1.4-2.1-3.7-2.4-4.5-2.4-1.9-.2-3.7 1.1-4.7 1.1-1 0-2.6-1.1-4.2-1.1-2.1 0-4.1 1.2-5.2 3.1-2.2 3.9-.6 9.6 1.6 12.8 1.1 1.5 2.3 3.2 4 3.1 1.6-.1 2.2-1 4.2-1s2.5 1 4.2 1c1.7 0 2.8-1.5 3.9-3.1 1.2-1.8 1.7-3.5 1.8-3.6-.1 0-3.6-1.4-3.6-5.8zM18.1 7.6c.9-1.1 1.5-2.7 1.3-4.2-1.3.1-2.9.9-3.8 2-.8 1-1.6 2.6-1.4 4.1 1.5.1 3-.8 3.9-1.9z"/></svg></span>
-              <strong>CONTINUE WITH APPLE</strong>
-              <span></span>
-            </button>
             <button class="welcome-auth welcome-google" type="button" data-provider="google">
               <span class="welcome-auth-icon welcome-google-icon" aria-hidden="true">G</span>
               <strong>CONTINUE WITH GOOGLE</strong>
               <span></span>
-            </button>
-            <button class="welcome-auth welcome-more" type="button" aria-expanded="false">
-              <span class="welcome-auth-icon" aria-hidden="true">＋</span>
-              <strong>MORE SIGN-IN OPTIONS</strong>
-              <span aria-hidden="true">⌄</span>
-            </button>
-          </div>
-          <div class="welcome-extra-options" hidden>
-            <button class="welcome-auth welcome-facebook" type="button" data-provider="facebook">
-              <span class="welcome-auth-icon" aria-hidden="true">f</span>
-              <strong>CONTINUE WITH FACEBOOK</strong><span></span>
-            </button>
-            <button class="welcome-auth welcome-x" type="button" data-provider="twitter">
-              <span class="welcome-auth-icon" aria-hidden="true">X</span>
-              <strong>CONTINUE WITH X</strong><span></span>
             </button>
             <button class="welcome-auth welcome-email" type="button" data-provider="email">
               <span class="welcome-auth-icon" aria-hidden="true">@</span>
@@ -94,8 +74,6 @@ window.PicRivalsCreateWelcomeScreen = function ({config, backend, game, trigger,
     const nameForm = welcome.querySelector('.welcome-name-form');
     const emailForm = welcome.querySelector('.welcome-email-form');
     const status = welcome.querySelector('.welcome-status');
-    const moreButton = welcome.querySelector('.welcome-more');
-    const extraOptions = welcome.querySelector('.welcome-extra-options');
     const authButtons = [...welcome.querySelectorAll('button')];
 
     let finishWelcome = () => {};
@@ -113,15 +91,6 @@ window.PicRivalsCreateWelcomeScreen = function ({config, backend, game, trigger,
       status.classList.toggle('error', isError);
     }
 
-    moreButton.onclick = () => {
-      const expanded = moreButton.getAttribute('aria-expanded') === 'true';
-      moreButton.setAttribute('aria-expanded', String(!expanded));
-      extraOptions.hidden = expanded;
-      moreButton.querySelector('strong').textContent = expanded
-        ? 'MORE SIGN-IN OPTIONS' : 'FEWER SIGN-IN OPTIONS';
-      moreButton.lastElementChild.textContent = expanded ? '⌄' : '⌃';
-      setWelcomeStatus('');
-    };
 
     welcome.querySelector('[data-auth="guest"]').onclick = () => {
       options.hidden = true;
