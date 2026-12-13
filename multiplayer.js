@@ -175,14 +175,14 @@
       }
     }
 
-    async sendEmailSignIn(value, redirectTo = this.authRedirectUrl()) {
+    async sendEmailSignIn(value, redirectTo = this.authRedirectUrl(), {createUser = true} = {}) {
       const email = BattlePiczBackend.normaliseEmail(value);
       if (!email) throw new Error('Enter a valid email address');
       this.savePendingAuth({ mode: 'signin', provider: 'email', expectedUserId: null });
       try {
         await this.authRequest(`otp?redirect_to=${encodeURIComponent(redirectTo)}`, {
           email,
-          create_user: true
+          create_user: createUser
         });
       } catch (error) {
         this.clearPendingAuth();

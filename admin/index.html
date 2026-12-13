@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Pic Rivals administration · Flat World Games</title>
+  <link rel="stylesheet" href="admin.css">
+  <script defer src="../supabase-config.js"></script>
+  <script defer src="../multiplayer.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><p>Flat World Games</p><h1>Pic Rivals administration</h1></div>
+      <button id="logout" type="button" hidden>Sign out</button>
+    </header>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="sign-in" hidden>
+      <h2>Sign in</h2>
+      <button id="google" type="button">Continue with Google</button>
+      <form id="email-form">
+        <label for="email">Email address</label>
+        <input id="email" type="email" required autocomplete="email">
+        <button type="submit">Send sign-in link</button>
+      </form>
+    </section>
+    <div id="dashboard" hidden>
+      <section aria-labelledby="metrics-title">
+        <div class="section-header">
+          <h2 id="metrics-title">Player metrics</h2>
+          <label>Date range <select id="range">
+            <option value="today">Today</option><option value="7d">Last 7 days</option>
+            <option value="30d" selected>Last 30 days</option><option value="90d">Last 90 days</option>
+            <option value="all">All available data</option>
+          </select></label>
+        </div>
+        <dl id="metrics" class="cards"></dl>
+        <div class="tables">
+          <div><h3>New players by day</h3><div id="new-by-day"></div></div>
+          <div><h3>Category popularity</h3><div id="categories"></div></div>
+          <div><h3>Advertising, application and game activity</h3><div id="events"></div></div>
+        </div>
+      </section>
+      <section aria-labelledby="ads-title">
+        <h2 id="ads-title">Advertising settings</h2>
+        <p>Changes apply after the next configuration refresh. This release supports test mode only.</p>
+        <label>Platform <select id="platform" disabled></select></label>
+        <form id="ad-settings"></form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
