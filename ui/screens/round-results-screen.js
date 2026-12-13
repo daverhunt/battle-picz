@@ -97,6 +97,9 @@
           coins = result === "draw" ? 2 : result === "won" ? 3 : 1;
         window.battlePiczSound?.play(result);
         showCoinReward(coins, title);
+        if (onlineContext?.match?.status === "complete") {
+          void window.PicRivalsAds?.completedGame(onlineContext.match.id);
+        }
       }
       function storedBreak(answer) {
         let breakdown = answer?.breakdown || {};
