@@ -152,7 +152,7 @@
     const button = event.currentTarget.querySelector('button');
     if (button.disabled) return;
     button.disabled = true;
-    try { await backend.sendEmailSignIn($('email').value); status('Check your email for the sign-in link.'); }
+    try { await backend.sendEmailSignIn($('email').value, undefined, {createUser:false}); status('Check your email for the sign-in link.'); }
     catch (error) { safeError(error); }
     finally {button.disabled = false;}
   };
