@@ -36,6 +36,9 @@
     }
 
     async signOut() {
+      this.signingOut = true;
+      // Let an existing token rotation finish so we revoke the latest session.
+      await this.sessionPromise?.catch(() => {});
       const session = this.readSession();
       // Revoke the session at Supabase, then remove only device auth state.
       // Do not delete profiles, game progress, or user data.
@@ -43,6 +46,7 @@
         try {
           await this.fetch(`${this.url}/auth/v1/logout`, {
             method: 'POST',
+            signal: AbortSignal.timeout(6000),
             headers: { apikey: this.publishableKey, Authorization: `Bearer ${session.access_token}` }
           });
         } catch (error) {
@@ -53,6 +57,7 @@
       this.storage?.removeItem(SESSION_KEY);
       this.storage?.removeItem(MATCH_KEY);
       this.storage?.removeItem(AUTH_PENDING_KEY);
+      this.signingOut = false;
     }
 
     async authRequest(path, body) {
@@ -231,6 +236,7 @@
     }
 
     async ensureSession() {
+      if (this.signingOut) throw new Error('Sign-out is in progress');
       if (!this.configured) throw new Error('Supabase is not configured');
       const saved = this.readSession();
       if (saved?.access_token && Number(saved.expires_at) * 1000 > this.now() + 60_000) return saved;
@@ -259,7 +265,7 @@
         } catch (error) {
           const authExpired = [400, 401, 403].includes(error.status);
           throw new Error(authExpired
-            ? 'Your session has expired. Open Settings and sign in to your existing Google account. Your player has been kept.'
+            ? 'Your session has expired. Sign in again with Google or email to restore your saved player.'
             : 'Connection lost. Your player has been kept. Check your connection and retry.');
         }
       };
