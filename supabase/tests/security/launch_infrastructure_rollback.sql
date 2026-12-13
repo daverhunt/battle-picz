@@ -4,15 +4,15 @@ begin;
 do $$
 declare
   admin_id uuid := gen_random_uuid();
-  player_id uuid := gen_random_uuid();
+  test_player uuid := gen_random_uuid();
   settings jsonb;
   changed jsonb;
   metrics jsonb;
 begin
-  insert into auth.users(id,raw_user_meta_data) values (admin_id,'{}'),(player_id,'{}');
+  insert into auth.users(id,raw_user_meta_data) values (admin_id,'{}'),(test_player,'{}');
   insert into private.studio_title_admins(title,user_id) values ('pic-rivals',admin_id);
-  perform set_config('request.jwt.claim.sub',player_id::text,true);
-  perform set_config('request.jwt.claims',jsonb_build_object('sub',player_id,'role','authenticated')::text,true);
+  perform set_config('request.jwt.claim.sub',test_player::text,true);
+  perform set_config('request.jwt.claims',jsonb_build_object('sub',test_player,'role','authenticated')::text,true);
 
   if has_table_privilege('authenticated','private.studio_ad_settings','update')
     or has_table_privilege('authenticated','private.pic_rivals_metrics','select')
@@ -37,7 +37,7 @@ begin
   end;
   perform public.record_pic_rivals_client_metric('activity','');
   perform public.record_pic_rivals_client_metric('activity','');
-  if (select count(*) from private.pic_rivals_metrics m where m.player_id = player_id and event = 'activity') <> 1 then
+  if (select count(*) from private.pic_rivals_metrics m where m.player_id = test_player and event = 'activity') <> 1 then
     raise exception 'Daily activity was counted twice';
   end if;
 

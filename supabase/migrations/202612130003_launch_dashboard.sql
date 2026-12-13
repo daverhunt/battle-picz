@@ -16,7 +16,7 @@ begin
   start_at := start_day::timestamp at time zone 'UTC';
 
   with activity as materialized (
-    select distinct player_id, (occurred_at at time zone 'UTC')::date day
+    select distinct player_id, (occurred_at at time zone 'UTC')::date as active_day
     from private.pic_rivals_metrics
     where event in ('activity','turn_completed') and occurred_at >= start_at - interval '30 days'
   ), selected as materialized (
@@ -26,14 +26,14 @@ begin
     select id, (created_at at time zone 'UTC')::date cohort_day
     from public.profiles where created_at >= start_at
   ), daily as (
-    select cohort_day day,count(*) players from cohorts group by cohort_day
+    select cohort_day as "day",count(*) players from cohorts group by cohort_day
   ), retention as (
     select offsets.days,
       count(*) filter (where c.cohort_day + offsets.days < today) eligible,
       count(*) filter (where c.cohort_day + offsets.days < today and a.player_id is not null) returned
     from (values (1),(7),(30)) as offsets(days)
     left join cohorts c on true
-    left join activity a on a.player_id = c.id and a.day = c.cohort_day + offsets.days
+    left join activity a on a.player_id = c.id and a.active_day = c.cohort_day + offsets.days
     group by offsets.days
   ), categories as (
     select dimension category, count(*) turns from selected
@@ -46,11 +46,11 @@ begin
   )
   select jsonb_build_object(
     'total_players',(select count(*) from public.profiles),
-    'dau',(select count(distinct player_id) from activity where day = today),
-    'wau',(select count(distinct player_id) from activity where day >= today-6),
-    'mau',(select count(distinct player_id) from activity where day >= today-29),
+    'dau',(select count(distinct player_id) from activity where active_day = today),
+    'wau',(select count(distinct player_id) from activity where active_day >= today-6),
+    'mau',(select count(distinct player_id) from activity where active_day >= today-29),
     'new_players',(select count(*) from cohorts),
-    'new_by_day',(select coalesce(jsonb_agg(to_jsonb(daily) order by day),'[]') from daily),
+    'new_by_day',(select coalesce(jsonb_agg(to_jsonb(daily) order by daily.day),'[]') from daily),
     'games_started',(select count(*) from selected where event = 'game_created'),
     'games_completed',(select count(distinct event_key) from selected where event = 'game_completed'),
     'first_game_players',(select count(distinct c.id) from cohorts c
