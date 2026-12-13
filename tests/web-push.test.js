@@ -131,3 +131,22 @@ test('approved user-uploaded icon paths are current across PWA and notifications
  assert.match(worker,/app-icon-512\.png\?v=user-uploaded-final-5/);
  assert.match(worker,/app-icon-192\.png\?v=user-uploaded-final-5/);
 });
+
+test('turning off push removes the browser subscription when server cleanup fails', async () => {
+  let stopped = false;
+  const subscription = {endpoint:'https://push.example/device',unsubscribe:async()=>{stopped=true;return true;}};
+  const reg = {pushManager:{getSubscription:async()=>subscription}};
+  const window = {
+    Notification:{permission:'default'}, PushManager:{}, battlePiczPreferences:{},
+    battlePiczBackend:{readSession:()=>null,rpc:async()=>{throw new Error('Offline');}},
+    dispatchEvent(){}, addEventListener(){}
+  };
+  vm.runInNewContext(fs.readFileSync('push.js','utf8'),{
+    window, Notification:window.Notification, document:{addEventListener(){}},
+    navigator:{serviceWorker:{register:async()=>({...reg,update:async()=>{}}),ready:Promise.resolve(reg)}},
+    CustomEvent:class{}, console:{warn(){}}
+  });
+  await window.BattlePiczPush.disable();
+  assert.ok(stopped);
+  assert.equal(window.battlePiczPreferences.notificationsEnabled,false);
+});
