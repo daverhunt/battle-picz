@@ -46,17 +46,17 @@ create table private.studio_ad_settings_audit (
 
 create function public.studio_ad_config(p_title text, p_platform text)
 returns jsonb language sql stable security definer set search_path = '' as $$
-  select (to_jsonb(platform) - 'revision') || jsonb_build_object(
-    'ads_enabled', master.ads_enabled and platform.ads_enabled,
-    'rewarded_ads_enabled', master.rewarded_ads_enabled and platform.rewarded_ads_enabled,
-    'interstitial_ads_enabled', master.interstitial_ads_enabled and platform.interstitial_ads_enabled,
-    'banner_ads_enabled', master.banner_ads_enabled and platform.banner_ads_enabled,
-    'ads_test_mode', master.ads_test_mode or platform.ads_test_mode
+  select (to_jsonb(specific) - 'revision') || jsonb_build_object(
+    'ads_enabled', master.ads_enabled and specific.ads_enabled,
+    'rewarded_ads_enabled', master.rewarded_ads_enabled and specific.rewarded_ads_enabled,
+    'interstitial_ads_enabled', master.interstitial_ads_enabled and specific.interstitial_ads_enabled,
+    'banner_ads_enabled', master.banner_ads_enabled and specific.banner_ads_enabled,
+    'ads_test_mode', master.ads_test_mode or specific.ads_test_mode
   )
   from private.studio_ad_settings master
-  join private.studio_ad_settings platform on platform.title = master.title
+  join private.studio_ad_settings specific on specific.title = master.title
   where master.title = p_title and master.platform = 'global'
-    and platform.platform = p_platform and p_platform in ('android','ios','web');
+    and specific.platform = p_platform and p_platform in ('android','ios','web');
 $$;
 
 create function public.studio_admin_ad_settings(p_title text)
