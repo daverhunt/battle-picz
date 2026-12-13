@@ -89,5 +89,8 @@
       }
     };
   }
-  return {create,validConfig};
+  function createTestAdapter({load, show}) {
+    return Object.freeze({testOnly:true,load,show});
+  }
+  return {create,validConfig,createTestAdapter};
 });
