@@ -11,19 +11,12 @@ jobs:
       matrix:
         host: [picrivals.flatworldgames.com, pic-rivals.vercel.app, pic-rivals-c0sscppio-flatworldgames.vercel.app]
     steps:
-      - name: Fetch public homepage
-        env:
-          PUBLIC_HOST: ${{ matrix.host }}
-        run: curl -fsSL --max-time 12 "https://$PUBLIC_HOST/" -o /tmp/picz.html
-      - name: Find sign-in release script
-        run: grep -F 'welcome-screen.js?v=launch-signin-2' /tmp/picz.html
-      - name: Confirm served email option and absence of Apple
-        if: always()
+      - name: Report served build metadata
         env:
           PUBLIC_HOST: ${{ matrix.host }}
         run: |
-          script=$(sed -nE 's/.*src="([^"]*welcome-screen\.js[^"]*)".*/\1/p' /tmp/picz.html | head -1)
-          [[ "$script" == ui/screens/welcome-screen.js* ]]
-          curl -fsSL --max-time 12 "https://$PUBLIC_HOST/$script" -o /tmp/picz-auth.js
-          grep -Fi 'continue with email' /tmp/picz-auth.js
-          ! grep -Fi 'continue with apple' /tmp/picz-auth.js
+          curl -sSL --max-time 12 -o /tmp/picz.html -w '%{http_code} %{url_effective}' "https://$PUBLIC_HOST/" > /tmp/response
+          page_title=$(grep -ioE '<title>[^<]{0,80}' /tmp/picz.html | head -1 | tr -cd '[:alnum:] <>/.-')
+          script=$(grep -oE 'ui/screens/welcome-screen[.]js[?a-zA-Z0-9=._-]*' /tmp/picz.html | head -1)
+          echo "::error::Response $(cat /tmp/response) $page_title $script"
+          exit 1
