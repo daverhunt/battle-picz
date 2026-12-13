@@ -13,7 +13,7 @@ Project `mvatgmgjkbyztdshlwbi` · [Production game](https://picrivals.flatworldg
 
 ## Production database handoff
 
-The cloud environment returned HTTP 403 when reaching the Supabase project. The combined frontend passed 143 JavaScript tests. All four migrations and both rollback suites ran in an isolated PostgreSQL-compatible PGlite fixture. It models the dependent schema, so validate the release branch against a full Supabase staging database before applying it to production. Keep the four files and matching frontend together as one release.
+The cloud environment returned HTTP 403 when reaching the Supabase project. The combined frontend passed 144 JavaScript tests and the mobile browser gameplay suite at 320px and 393px. All four migrations and both rollback suites ran in an isolated PostgreSQL-compatible PGlite fixture. It models the dependent schema, so validate the release branch against a full Supabase staging database before applying it to production. Keep the four files and matching frontend together as one release.
 
 1. Assemble PRs #67, #68 and #69 on the current main branch and resolve shared script changes. Run the existing release checks and the rollback suites against the assembled code and staging database. Confirm staging uses the migrations already recorded in production.
 2. In the authorised Supabase connection, confirm the selected project is `mvatgmgjkbyztdshlwbi`, inspect migration history and confirm a recoverable backup. Preserve all player data. Leave migration `202612070001_delete_own_account.sql` alone because it was already applied.
