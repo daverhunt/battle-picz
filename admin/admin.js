@@ -50,7 +50,8 @@
       ['WAU',values.wau],['MAU',values.mau],
       ['New players',values.new_players],['Games started',values.games_started],
       ['Games completed',values.games_completed],
-      ['First-round completion',percent(values.first_game_players,values.new_players)],
+      ['First-game completion',percent(values.first_game_players,values.new_players)],
+      ['First-round completion',percent(values.first_round_players,values.new_players)],
       ['Average completed games per participating player',values.participating_players
         ? (values.participations / values.participating_players).toFixed(1) : '—'],
       ...values.retention.map(row=>['Day ' + row.days + ' retention',percent(row.returned,row.eligible)]),

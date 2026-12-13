@@ -54,6 +54,8 @@ begin
     'games_started',(select count(*) from selected where event = 'game_created'),
     'games_completed',(select count(distinct event_key) from selected where event = 'game_completed'),
     'first_game_players',(select count(distinct c.id) from cohorts c
+      join selected s on s.player_id = c.id and s.event = 'game_completed'),
+    'first_round_players',(select count(distinct c.id) from cohorts c
       join selected s on s.player_id = c.id and s.event = 'turn_completed'),
     'participations',(select count(*) from selected where event = 'game_completed'),
     'participating_players',(select count(distinct player_id) from selected where event = 'game_completed'),
