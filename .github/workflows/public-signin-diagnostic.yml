@@ -9,14 +9,24 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        host: [picrivals.flatworldgames.com, pic-rivals.vercel.app, pic-rivals-c0sscppio-flatworldgames.vercel.app]
+        host: [picrivals.flatworldgames.com, pic-rivals.vercel.app, www.flatworldgames.com]
     steps:
       - name: Report served build metadata
         env:
           PUBLIC_HOST: ${{ matrix.host }}
         run: |
           curl -sSL --max-time 12 -o /tmp/picz.html -w '%{http_code} %{url_effective}' "https://$PUBLIC_HOST/" > /tmp/response
-          page_title=$(grep -ioE '<title>[^<]{0,80}' /tmp/picz.html | head -1 | tr -cd '[:alnum:] <>/.-')
-          script=$(grep -oE 'ui/screens/welcome-screen[.]js[?a-zA-Z0-9=._-]*' /tmp/picz.html | head -1)
-          echo "::error::Response $(cat /tmp/response) $page_title $script"
-          exit 1
+          if [[ "$PUBLIC_HOST" == www.flatworldgames.com ]]; then
+            grep -qi 'Flat World Games' /tmp/picz.html
+            exit
+          fi
+          script=$(grep -oE 'ui/screens/welcome-screen[.]js[?a-zA-Z0-9=._-]*' /tmp/picz.html | head -1 || true)
+          if [[ -z "$script" ]]; then echo "::error::No game script on homepage"; exit 1; fi
+          curl -fsSL --max-time 12 "https://$PUBLIC_HOST/$script" -o /tmp/picz-auth.js
+          for label in 'play as guest' 'continue with google' 'continue with email'; do
+            if ! grep -Fqi "$label" /tmp/picz-auth.js; then echo "::error::Missing $label in $script"; exit 1; fi
+          done
+          if grep -Eqi 'continue with apple|more sign-in options' /tmp/picz-auth.js; then
+            echo "::error::Old sign-in options served by $script"
+            exit 1
+          fi
