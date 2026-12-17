@@ -63,6 +63,7 @@
     async authRequest(path, body) {
       const response = await this.fetch(`${this.url}/auth/v1/${path}`, {
         method: 'POST',
+        ...(path.startsWith('token?') ? {signal: AbortSignal.timeout(8000)} : {}),
         headers: {
           apikey: this.publishableKey,
           'Content-Type': 'application/json'
@@ -235,6 +236,48 @@
       return { linked: pending?.mode === 'link', provider: pending?.provider || 'account', user, session };
     }
 
+    // Validate before starting the lobby. Never create a guest during this check.
+    async checkSavedPlayer() {
+      const saved = this.readSession();
+      if (!saved?.access_token && !saved?.refresh_token) return 'welcome';
+      const unchanged = () => {
+        const current = this.readSession();
+        return current?.access_token === saved.access_token &&
+          current?.refresh_token === saved.refresh_token;
+      };
+      const forget = deleted => {
+        if (!unchanged()) return 'retry';
+        if (deleted) this.clearLocalGameData();
+        for (const key of [SESSION_KEY, MATCH_KEY, 'battle-picz.onboarding-complete']) {
+          this.storage.removeItem(key);
+        }
+        return 'welcome';
+      };
+      try {
+        if (saved.access_token && Number(saved.expires_at) * 1000 > this.now() + 60000) {
+          const response = await this.fetch(this.url + '/auth/v1/user', {
+            cache: 'no-store', signal: AbortSignal.timeout(8000),
+            headers: {apikey: this.publishableKey, Authorization: 'Bearer ' + saved.access_token}
+          });
+          if (response.ok) {
+            const user = await response.json();
+            return user?.id && user.id === saved.user?.id && unchanged() ? 'valid' : 'retry';
+          }
+          if (![401,403,404].includes(response.status)) return 'retry';
+          const reason = await response.json();
+          if (reason?.code === 'user_not_found') return forget(true);
+          if (response.status !== 401 && reason?.code !== 'session_not_found') return 'retry';
+        }
+        if (!saved.refresh_token) return forget(false);
+        const session = await this.recoverSession();
+        return session?.access_token && session.user?.id && session.user.id === saved.user?.id
+          ? 'valid' : 'retry';
+      } catch (error) {
+        if (error.sessionRejected) return forget(error.deletedPlayer);
+        return 'retry';
+      }
+    }
+
     async ensureSession() {
       if (this.signingOut) throw new Error('Sign-out is in progress');
       if (!this.configured) throw new Error('Supabase is not configured');
@@ -259,14 +302,20 @@
             Number(saved?.expires_at) * 1000 > this.now() + 60_000) return saved;
         if (!saved?.refresh_token) throw new Error('Please sign in again to restore your player. Your saved account has been kept.');
         try {
-          return this.saveSession(await this.authRequest('token?grant_type=refresh_token', {
+          const renewed = await this.authRequest('token?grant_type=refresh_token', {
             refresh_token: saved.refresh_token
-          }));
+          });
+          if (this.readSession()?.refresh_token !== saved.refresh_token || !renewed?.access_token)
+            throw new Error('Session changed');
+          return this.saveSession(renewed);
         } catch (error) {
           const authExpired = [400, 401, 403].includes(error.status);
-          throw new Error(authExpired
+          const failure = new Error(authExpired
             ? 'Your session has expired. Sign in again with Google or email to restore your saved player.'
             : 'Connection lost. Your player has been kept. Check your connection and retry.');
+          failure.sessionRejected = authExpired && ['refresh_token_not_found','refresh_token_already_used','session_not_found','user_not_found','invalid_grant'].includes(error.code);
+          failure.deletedPlayer = error.code === 'user_not_found';
+          throw failure;
         }
       };
       this.sessionPromise = (globalThis.navigator?.locks
@@ -285,6 +334,7 @@
         const message = data?.message || data?.msg || data?.error_description || data?.error || text;
         const error = new Error(message || `Supabase request failed (${response.status})`);
         error.status = response.status;
+        error.code = data?.code || data?.error_code || data?.error;
         throw error;
       }
       return data;

@@ -799,6 +799,28 @@
       track('auth_failure','account');
     }
     const onboarded = Boolean(localStorage.getItem(ONBOARDING_KEY));
+    if (!authResult?.user && (onboarded || backend.readSession())) {
+      const state = await backend.checkSavedPlayer();
+      if (state === 'retry') {
+        window.picRivalsRevealMatchScreen?.();
+        const dialog = document.createElement('dialog');
+        const message = document.createElement('p');
+        message.textContent = 'Couldn’t check your player. Your saved game is still on this device.';
+        const retry = document.createElement('button');
+        retry.textContent = 'Try again';
+        retry.onclick = () => location.reload();
+        dialog.oncancel = event => event.preventDefault();
+        dialog.append(message, retry);
+        document.body.append(dialog);
+        dialog.showModal();
+        return;
+      }
+      if (state === 'welcome') {
+        localStorage.removeItem(ONBOARDING_KEY);
+        showWelcomeScreen(authError?.message || '');
+        return;
+      }
+    }
     if (onboarded) startApplication();
     else showWelcomeScreen(authError?.message || '');
     if (onboarded && (authResult || authError)) {
