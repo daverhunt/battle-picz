@@ -5,7 +5,7 @@ self.addEventListener('push', event => {
   let data = {};
   try { data = event.data?.json() || {}; } catch {}
   event.waitUntil(self.registration.showNotification((data.title || 'Pic Rivals').replace(/battle[\s_-]*picz/gi, 'Pic Rivals'), {
-    body: (data.body || 'Open Pic Rivals to see your latest battles.').replace(/battle[\s_-]*picz/gi, 'Pic Rivals'),
+    body: (data.body || 'Open Pic Rivals to see your latest games.').replace(/battle[\s_-]*picz/gi, 'Pic Rivals'),
     icon: '/assets/app-icon-512.png?v=user-uploaded-final-5', badge: '/assets/app-icon-192.png?v=user-uploaded-final-5',
     tag: data.tag || 'pic-rivals', data: { url: data.url || '/' }
   }));

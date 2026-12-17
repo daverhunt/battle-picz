@@ -50,8 +50,8 @@ Deno.serve(async req => {
           results_ready: ['Results ready', `${name} has finished. Open Pic Rivals to reveal the result.`],
           nudge: ['Ready to play?', `${name} gave you a nudge. It’s your turn.`],
           challenge_received: ['New challenge', `${name} challenged you to Pic Rivals.`],
-          challenge_accepted: ['Challenge accepted', `${name} joined your battle.`],
-          match_found: ['Opponent found', 'Your new battle is ready.'],
+          challenge_accepted: ['Challenge accepted', `${name} joined your game.`],
+          match_found: ['Opponent found', 'Your new game is ready.'],
           weekly_summary: ['Weekly results', 'Your weekly Pic Rivals results are ready.']
         };
         const [title, body] = event.payload?.test ? ['Pic Rivals test alert', 'Notifications are working on this device.'] : event.payload?.reminder ? ['Your turn is waiting', 'It’s been over 48 hours. Jump back into Pic Rivals and take your turn!'] : copy[event.event_type];
