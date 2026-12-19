@@ -1,0 +1,10 @@
+{
+  "appId": "com.flatworldgames.picrivals",
+  "appName": "Pic Rivals",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "automatic",
+    "allowsLinkPreview": false
+  },
+  "backgroundColor": "#071253"
+}

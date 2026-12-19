@@ -1,0 +1,52 @@
+workflows:
+  ios-simulator:
+    name: Pic Rivals iPhone simulator
+    instance_type: mac_mini_m2
+    environment:
+      node: 24
+      xcode: latest
+    scripts:
+      - &prepare
+        name: Package the game and generate the iOS project
+        script: |
+          set -eu
+          cd mobile
+          npm ci --ignore-scripts
+          npm run ios
+          plutil -lint ios/App/App/Info.plist
+      - name: Build without signing
+        script: |
+          set -eu
+          cd mobile
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          test -f build/Build/Products/Debug-iphonesimulator/App.app/public/index.html
+          ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/App.app PicRivals-Simulator.zip
+    artifacts:
+      - mobile/PicRivals-Simulator.zip
+  ios-testflight:
+    name: Pic Rivals TestFlight upload
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: PicRivalsApple
+    environment:
+      node: 24
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.flatworldgames.picrivals
+    scripts:
+      - *prepare
+      - name: Sign and archive
+        script: |
+          set -eu
+          cd mobile
+          xcode-project use-profiles
+          xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - mobile/build/ios/ipa/*.ipa
+      - mobile/build/ios/archive/*.xcarchive
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false
