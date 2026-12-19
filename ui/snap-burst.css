@@ -100,14 +100,13 @@
 #game > .qtimers .qt.done.correct { border-bottom-color: #24846b; }
 #game > .qtimers .qt.done::after { content: none; }
 #game > .qtimers .qt.active { background: #2764aa; color: white; }
-#game > .picture-countdown {
-  position: absolute; left: 50%; top: 77px; transform: translateX(-50%);
-  display: none; place-items: center; width: 33px; height: 24px; border-radius: 8px; margin-top: 5px;
-  background: #dceafa; border: 1px solid #8faed4;
-  color: #1b4177; font: 800 14px/1 var(--round); font-variant-numeric: tabular-nums;
-  padding-top: 3px; box-sizing: border-box;
+#game .vs .picture-countdown {
+  position: absolute; inset: 0; display: none; place-items: center;
+  color: #102650; font: 900 16px/1 Arial,sans-serif; font-variant-numeric: tabular-nums;
+  z-index: 2; pointer-events: none;
 }
-#game:has(> .qtimers .qt.active) > .picture-countdown { display: grid; }
+#game:has(> .qtimers .qt.active) > .header .vs::after { content: none; }
+#game:has(> .qtimers .qt.active) .vs .picture-countdown { display: grid; }
 #game > #cat { display: block; top: 101px; left: var(--snap-gutter); width: calc(50% - 40px); text-align: left; font-size: 11px; color: #183964; }
 #game > .pause {
   z-index: 12; top: 9px; left: auto; right: 7px; width: 44px; height: 44px;
