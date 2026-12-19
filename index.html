@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="categories.css?v=inline-wait-3" />
     <link rel="stylesheet" href="ui/inline-wait.css?v=network-spinner-3" />
   <link rel="stylesheet" href="playroom.css?v=boost-emoji-1">
-    <link rel="stylesheet" href="ui/snap-burst.css?v=16">
+    <link rel="stylesheet" href="ui/snap-burst.css?v=17">
     <link rel="stylesheet" href="ui/screens/snap-screens.css?v=round-heading-1">
     <link rel="stylesheet" href="ui/popups/snap-dialogs.css?v=2">
   </head>
@@ -69,7 +69,7 @@
       <div class="header">
         <div class="hl"></div>
         <div class="hr"></div>
-        <div class="vs" aria-label="Versus">
+        <div class="vs">
           <svg id="versusTimer" viewBox="0 0 52 44" aria-hidden="true">
             <defs>
               <linearGradient id="burstGold" x2="0%" y2="100%">
@@ -82,6 +82,7 @@
             <use href="#burstShape" class="burst-track" />
             <use href="#burstShape" class="burst-remaining" />
           </svg>
+          <div class="picture-countdown" role="timer" aria-label="Seconds remaining"><span id="pictureSeconds">30</span></div>
         </div>
         
         <div class="avatar meav"></div>
@@ -91,7 +92,6 @@
         <div class="pname opp">Carly S</div>
         <div class="score opp roundscore" id="opscore">0</div>
       </div>
-      <div class="picture-countdown" role="timer" aria-label="Seconds remaining"><span id="pictureSeconds">30</span></div>
       <div class="qtimers" role="group" aria-label="Picture progress">
         <div class="qt active" aria-current="step"><span>1</span></div>
         <div class="qt"><span>2</span></div>
@@ -137,7 +137,7 @@
     <script src="game-state.js"></script>
     <script src="image-preloader.js?v=connection-recovery-1"></script>
     <script src="ui/game-assets.js?v=screen-refactor-1"></script>
-    <script src="ui/game-engine.js?v=fair-boosts-3"></script>
+    <script src="ui/game-engine.js?v=round-time-1"></script>
     <script src="ui/popups/coin-reward.js?v=screen-refactor-1"></script>
     <script src="ui/popups/pause-menu.js?v=boost-emoji-1"></script>
     <script src="ui/popups/round-intro.js?v=bright-intro-1"></script>

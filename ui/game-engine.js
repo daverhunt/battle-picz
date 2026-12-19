@@ -495,6 +495,9 @@
       }
       let roundPictures = [];
       function prepareQuestions(key) {
+        // Existing deals retain their original limit for both players and replays.
+        ROUND_MS = !MATCH_ID || onlineContext?.roundConfig?.picture_ms === 30000
+          ? 30000 : LIVE_ROUND_MS;
         difficultyKey = key;
         difficulty = DIFFICULTIES[key];
         let bank = (QUESTION_BANKS[roundCategory] || []).map((x) => ({
