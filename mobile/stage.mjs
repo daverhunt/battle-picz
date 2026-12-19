@@ -1,0 +1,32 @@
+import {readFileSync,writeFileSync,cpSync,mkdirSync,existsSync,rmSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {Script} from 'node:vm';
+process.chdir(fileURLToPath(new URL('.',import.meta.url)));
+const read=p=>readFileSync('../'+p,'utf8');
+const put=(p,c)=>{if(p.endsWith('.js')) new Script(c,{filename:p}); writeFileSync('www/'+p,c)};
+const change=(s,a,b)=>{if(!s.includes(a)) throw Error('Missing integration point: '+a);return s.replace(a,b)};
+let html=read('index.html');
+html=html.replace(/<link rel="manifest"[^>]*>/,'').replace(/<script src="push\.js[^"]*"><\/script>/,'');
+html=change(html,'<script src="supabase-config.js"></script>','$&<script src="beta.js"></script>');
+if(html.includes('src="push.js')) throw Error('Web push should not load in iOS');
+rmSync('www',{recursive:true,force:true});
+mkdirSync('www');
+cpSync('../assets','www/assets',{recursive:true});
+put('index.html',html);
+put('privacy.html',read('privacy.html'));
+put('beta.js',read('mobile/beta.js'));
+for(const [,p] of html.matchAll(/(?:src|href)="\/?([\w./-]+\.(?:js|css))(?:\?[^"]*)?"/g)){
+ if(p==='beta.js')continue;
+ if(!/^(?:ui\/([\w-]+\/)*)?[\w.-]+\.(css|js)$/.test(p))throw Error(p);
+ mkdirSync('www/'+p.split('/').slice(0,-1).join('/'),{recursive:true});
+ let s=read(p);
+ if(p==='multiplayer.js')s=change(s,"const origin = this.location?.origin || '';","const origin = 'https://picrivals.flatworldgames.com';");
+ if(p==='multiplayer-ui.js')s=s.replace('new URL(value, location.origin)',"new URL(value, 'https://picrivals.flatworldgames.com')");
+ if(p==='settings-ui.js')s=change(s,"new URL('/', location.origin)","new URL('/', location.href)").replaceAll("new URL('/', location.origin)","new URL('/', location.href)").replace(/Log out of your guest player\?[^']+/, 'Logging out will disconnect this guest permanently. Continue?').replace('Secure your progress','TestFlight beta').replace(/Guest games stay with this browser\.[^<]+/,'Guest progress stays on this device. Deleting the app can disconnect your player.');
+ if(p==='ui/screens/welcome-screen.js')s=change(s,'Guest progress stays on this device. You can link an account later to keep your games, coins and XP.','TestFlight beta · Guest progress stays on this device.');
+ if(p==='ui/popups/invite-friend.js')s=change(s,'if (navigator.share) {','if (window.Capacitor?.isPluginAvailable("Share")) {\n      try { await window.Capacitor.Plugins.Share.share({title:"Pic Rivals", text:"Can you beat my score on Pic Rivals?",url}); return; } catch { return; }\n    }\n    if (navigator.share) {');
+ put(p,s);
+}
+for(const [,p] of html.matchAll(/(?:src|href)="\/?([^"?#]+)/g))if(!existsSync('www/'+p))throw Error('Missing: '+p);
+for(const p of ['assets/app-icon-512.png','assets/images/pic-rivals-wordmark-final.webp','multiplayer.js','settings-ui.js','ui/screens/welcome-screen.js'])if(!existsSync('www/'+p))throw Error(p);
+console.log('Staged Pic Rivals iOS bundle');

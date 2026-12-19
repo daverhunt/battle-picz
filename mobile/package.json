@@ -1,0 +1,15 @@
+{
+  "name": "pic-rivals-ios",
+  "version": "1.0.0",
+  "dependencies": {
+    "@capacitor/cli": "8.7.1",
+    "@capacitor/core": "8.7.1",
+    "@capacitor/ios": "8.7.1",
+    "@capacitor/share": "8.0.3"
+  },
+  "private": true,
+  "scripts": {
+    "stage": "node stage.mjs",
+    "ios": "npm run stage && cap add ios && node configure.mjs && cap sync ios"
+  }
+}
