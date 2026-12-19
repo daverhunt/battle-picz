@@ -76,7 +76,7 @@
   background: none !important;
 }
 #game > .header .vs svg { display: block; width: 100%; height: 100%; overflow: visible; }
-#game .burst-track { fill: url(#burstGold); stroke: #ed262e; stroke-width: 2.5; stroke-linejoin: round; }
+#game .burst-track { fill: url(#burstGold); stroke: none; }
 #game .burst-remaining {
   fill: none; stroke: #fff9d1; stroke-width: 2;
   stroke-linejoin: round; stroke-linecap: round;
@@ -92,14 +92,26 @@
 #game > .header .score { font-size: 16px; width: 54px; max-width: none; }
 #game > .header .score.me { left: calc(50% - 83px); text-align: right; }
 #game > .header .score.opp { right: calc(50% - 83px); text-align: left; }
-#game > .qtimers { top: 94px !important; height: 34px; padding-right: var(--snap-gutter); justify-content: flex-end; gap: 4px; }
-#game > .qtimers .qt { width: 20px; height: 20px; border-radius: 5px; box-shadow: none; }
+/* Align the category and picture progress as a single row below the scores. */
+#game > .qtimers {
+  top: 94px !important; left: var(--snap-gutter); width: calc(100% - 2 * var(--snap-gutter));
+  height: 36px; padding: 4px; justify-content: flex-end; align-items: center; gap: 5px;
+  border-radius: 11px; background: #eef7ff66; box-shadow: inset 0 1px #ffffff66;
+  pointer-events: none;
+}
+#game > .qtimers .qt {
+  width: 28px; height: 28px; border-radius: 8px; background: #f2f8ff;
+  color: #27466d; box-shadow: 0 1px 1px #153c6d30;
+}
 #game > .qtimers .qt.done {
   background: #eaf3ff; border-bottom: 3px solid #c94a55; color: #234878;
 }
 #game > .qtimers .qt.done.correct { border-bottom-color: #24846b; }
 #game > .qtimers .qt.done::after { content: none; }
-#game > .qtimers .qt.active { background: #2764aa; color: white; }
+#game > .qtimers .qt.active {
+  background: linear-gradient(#3382e6,#1552ae); color: white;
+  box-shadow: inset 0 1px #ffffff55, 0 2px 0 #133e87;
+}
 #game .vs .picture-countdown {
   position: absolute; inset: 0; display: none; place-items: center;
   color: #102650; font: 900 16px/1 Arial,sans-serif; font-variant-numeric: tabular-nums;
@@ -107,7 +119,12 @@
 }
 #game:has(> .qtimers .qt.active) > .header .vs::after { content: none; }
 #game:has(> .qtimers .qt.active) .vs .picture-countdown { display: grid; }
-#game > #cat { display: block; top: 101px; left: var(--snap-gutter); width: calc(50% - 40px); text-align: left; font-size: 11px; color: #183964; }
+#game > #cat {
+  display: flex; align-items: center; top: 94px; height: 36px;
+  left: calc(var(--snap-gutter) + 11px); width: calc(100% - 2 * var(--snap-gutter) - 116px);
+  text-align: left; font: 900 clamp(14px, 4.2vw, 17px)/1.05 var(--round);
+  letter-spacing: -.25px; color: #123667; overflow-wrap: anywhere;
+}
 #game > .pause {
   z-index: 12; top: 9px; left: auto; right: 7px; width: 44px; height: 44px;
   border: 0; background: transparent; box-shadow: none;
@@ -177,7 +194,7 @@
 #game > .qtimers { box-sizing: border-box; }
 #game > .qtimers .qt { padding: 0; }
 #game > .qtimers .qt::before { content: none; }
-#game > .qtimers .qt span { width: 100%; height: 100%; border-radius: inherit; font-size: 11px; }
+#game > .qtimers .qt span { width: 100%; height: 100%; border-radius: inherit; font-size: 15px; }
 #game .letters .ctrl.skip::after { mask: none; }
 #game .letters .ctrl.del::after { content: ''; width: 20px; height: 20px; background: white; }
 
@@ -207,3 +224,33 @@
   color: #294973;
   font: 800 11px/1.35 var(--round);
 }
+
+/* Floating tiles, stacked scores and Ice Blue boosts */
+#game > .qtimers{background:transparent;box-shadow:none;padding:0;gap:10px}
+#game > #cat{left:var(--snap-gutter);width:calc(100% - 2 * var(--snap-gutter) - 112px);border-left:4px solid #1864ad;padding-left:8px;height:22px;top:101px;box-sizing:border-box}
+#game > .qtimers .qt:not(.done):not(.active){border:2px solid #effaff;color:#29547e;background:#d1e7f7;border-radius:9px;box-shadow:0 2px 0 #34699448}
+#game > .qtimers .qt:not(.done):not(:last-child)::after{content:"";position:absolute;right:-12px;width:10px;top:11px;height:3px;background:#effaff}
+#game > .qtimers .qt.active{border-color:#fff;color:white;background:linear-gradient(#18aba1,#047369);box-shadow:0 2px 0 #055b65}
+#game > .header :is(.hl,.hr){height:44px;top:-2px;border-radius:24px;transform:none}
+#game > .header .vs{top:-2px}
+#game > .header :is(.score,.pname){width:calc(50% - 30px);text-align:center;text-shadow:0 2px #05245166}
+#game > .header :is(.score,.pname).me{left:3px;text-align:center}
+#game > .header :is(.score,.pname).opp{right:3px;text-align:center}
+#game > .header .score{top:14px;font-size:22px;line-height:25px;height:30px}
+#game > .header .pname{top:1px;font-size:12px;line-height:15px;color:#e1fbff!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#game>.header :is(.hl,.hr)::after{content:"✦";position:absolute;top:10px;left:12px;color:#ffffff90;font-size:17px}
+#game>.header .hr::after{left:auto;right:12px}
+#game > .qtimers,#game > #cat{translate:0 8px}
+#game > .board{outline:none;box-shadow:0 5px 12px #11387738}
+#game{--boost-width:max(218px,var(--snap-board-size));--boost-y:max(141px,calc(var(--snap-board-top) - var(--power-height) - 12px))}
+#game > .powers{top:var(--boost-y);left:auto;right:calc(50% - var(--boost-width)/2);width:calc(var(--boost-width) - 86px);gap:7px}
+#game > .powers .pu{flex-direction:row-reverse;background:#d9edff;border:1.5px solid #ffffffdb;box-shadow:0 3px #729fca;border-radius:9px;padding:2px 5px}
+#game > .powers .pu::before{font-size:21px;flex:1}
+#game > .powers .pu b{background:transparent;box-shadow:none;color:#204678;font-size:16px;text-shadow:none;width:19px;min-width:19px;height:19px;line-height:19px;margin:0}
+#game > #reveals{top:var(--boost-y);left:calc(50% - var(--boost-width)/2);transform:none;display:flex;align-items:center;justify-content:center;gap:8px;width:65px;height:var(--power-height);font-size:19px;padding:0}
+#game > #reveals::after{content:none}
+#game > #reveals::before{content:"";position:static;display:block;width:6px;height:6px;border-radius:1.5px;background:currentColor;color:#1263b2;box-shadow:8px 0,16px 0,0 8px,8px 8px,16px 8px,0 16px,8px 16px,16px 16px;margin:0 16px 16px 0}
+@media(max-height:630px){
+ #game{--boost-width:min(280px,calc(100vw - 34px));--snap-board-top:max(185px,calc(var(--power-top) + var(--power-height) + var(--play-gap)))}
+}
+#game{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22144%22%20height%3D%22132%22%3E%3Crect%20x%3D%2213.5%22%20y%3D%2215.5%22%20width%3D%2221%22%20height%3D%2221%22%20rx%3D%224.2%22%20transform%3D%22rotate(14%2024%2026)%22%20opacity%3D%220.22%22%20stroke%3D%22white%22%20stroke-width%3D%221.6%22%20fill%3D%22white%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2291%22%20y%3D%2236%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20transform%3D%22rotate(-13%20106%2051)%22%20opacity%3D%220.15%22%20stroke%3D%22white%22%20stroke-width%3D%221.6%22%20fill%3D%22white%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2248.5%22%20y%3D%2293.5%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%223%22%20transform%3D%22rotate(-8%2056%20101)%22%20opacity%3D%220.19%22%20stroke%3D%22white%22%20stroke-width%3D%221.6%22%20fill%3D%22white%22%20fill-opacity%3D%22.38%22%2F%3E%3C%2Fsvg%3E"),radial-gradient(ellipse,#eefcff,#9bdaf1 56%,#8eaff0)!important}

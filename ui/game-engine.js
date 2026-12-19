@@ -376,7 +376,7 @@
               showFeedback(true);
               ended = true;
               full();
-              setTimeout(() => finish(true, false), 1500);
+              setTimeout(() => finish(true, false, 1500), 1500);
             } else {
               tries--;
               streak = 0;
@@ -393,7 +393,7 @@
                 showFeedback(false);
                 ended = true;
                 full();
-                setTimeout(() => finish(false, false), 1500);
+                setTimeout(() => finish(false, false, 1500), 1500);
               }
             }
           }
@@ -435,7 +435,7 @@
         dot.setAttribute("aria-label", `Picture ${number}${answer ? ", " + answer : ""}: ${correct ? "correct" : "not solved"}`);
       }
 
-      function finish(ok, pass) {
+      function finish(ok, pass, feedbackMs = 0) {
         award();
         if (!currentResult)
           currentResult = {
@@ -490,7 +490,8 @@
               }
             }, 200);
           },
-          pass ? 1250 : 100,
+          // Include time already spent showing guess feedback. Timeouts and passes enter directly.
+          2500 - feedbackMs,
         );
       }
       let roundPictures = [];

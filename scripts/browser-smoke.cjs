@@ -197,7 +197,7 @@ async function run() {
       assert.ok(await burstTimer.locator('.burst-remaining').isVisible());
       const elapsedStroke = await burstTimer.locator('.burst-track').evaluate(el=>getComputedStyle(el).stroke);
       const remainingStroke = await burstTimer.locator('.burst-remaining').evaluate(el=>getComputedStyle(el).stroke);
-      assert.equal(elapsedStroke,'rgb(237, 38, 46)');
+      assert.equal(elapsedStroke,'none');
       assert.equal(remainingStroke,'rgb(255, 249, 209)');
       assert.equal(await offline.locator('#myscore').textContent(),'0');
       assert.equal(await offline.locator('#reveals').textContent(),'7');
