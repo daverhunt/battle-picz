@@ -446,6 +446,23 @@
           if (index !== -1) remaining.splice(index, 1);
         }
       }
+      async function rippleFlip() {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            !Element.prototype.animate || document.hidden) return;
+        // Cover the outgoing picture before swapping images. Never expose the next answer.
+        const size = difficulty.size, centre = (size - 1) / 2;
+        const animations = Array.from($("grid").children, (tile, i) => {
+          tile.classList.remove("open");
+          const distance = Math.hypot(i % size - centre, Math.floor(i / size) - centre);
+          return tile.animate([
+            {opacity: 0, transform: "perspective(220px) rotateY(95deg)"},
+            {opacity: 1, transform: "scale(1.05)", offset: 0.78},
+            {opacity: 1, transform: "none"}
+          ], {duration: 340, delay: distance * 77, fill: "backwards", easing: "cubic-bezier(.25,.65,.3,1)"});
+        });
+        await Promise.allSettled(animations.map(animation => animation.finished));
+      }
+
       function finish(ok, pass, feedbackMs = 0) {
         award();
         if (!currentResult)
@@ -484,20 +501,19 @@
         showPictureIndicator(dot, qi, q(), ok);
         if (pass) streak = 0;
         if (!ok && !feedbackMs) revealMissedAnswer();
-        let board = document.querySelector(".board");
+        const version = pictureLoadVersion;
         setTimeout(
-          () => {
-            board.classList.remove("slide-in");
-            board.classList.add("slide-out");
-            setTimeout(() => {
+          async () => {
+            if (version !== pictureLoadVersion) return;
+            if (qi + 1 < qs.length) {
+              try { await rippleFlip(); } catch { /* Fall back to an instant change. */ }
+              if (version !== pictureLoadVersion) return;
               qi++;
-              if (qi < qs.length) {
-                startQ();
-                // startQ restores the board before starting its clock.
-              } else {
-                endRound();
-              }
-            }, 200);
+              startQ();
+            } else {
+              qi++;
+              endRound();
+            }
           },
           // Include time already spent showing guess feedback. Timeouts and passes enter directly.
           2000 - feedbackMs,
