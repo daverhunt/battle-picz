@@ -339,6 +339,7 @@
         window.battlePiczSound?.play("letter");
         b.classList.add("used");
         setTimeout(() => {
+          if (ended || intro) return;
           picked.push({ l, b });
           ans();
           saveProgress();
@@ -383,13 +384,12 @@
               saveProgress();
               window.battlePiczSound?.play("wrong");
               flashAnswer(false);
-              $("msg").textContent = tries
-                ? "WRONG · " + tries + " TRIES LEFT"
-                : "ANSWER: " + q().a;
               if (tries) {
+                $("msg").textContent = "WRONG · " + tries + " TRIES LEFT";
                 showRetry();
                 // Keep the guess available for correction.
               } else {
+                revealMissedAnswer();
                 showFeedback(false);
                 ended = true;
                 full();
@@ -435,6 +435,17 @@
         dot.setAttribute("aria-label", `Picture ${number}${answer ? ", " + answer : ""}: ${correct ? "correct" : "not solved"}`);
       }
 
+      function revealMissedAnswer() {
+        $("msg").textContent = "";
+        ans(true);
+        // Rebuild the used-key state from the answer, including repeated letters.
+        const remaining = [...answerLetters()];
+        for (const key of $("letters").querySelectorAll(".letter")) {
+          const index = remaining.indexOf(key.textContent.toUpperCase());
+          key.classList.toggle("used", index !== -1);
+          if (index !== -1) remaining.splice(index, 1);
+        }
+      }
       function finish(ok, pass, feedbackMs = 0) {
         award();
         if (!currentResult)
@@ -471,18 +482,8 @@
         dot.classList.add("done", ok ? "correct" : "wrong");
         dot.removeAttribute("aria-current");
         showPictureIndicator(dot, qi, q(), ok);
-        if (pass) {
-          streak = 0;
-          $("msg").textContent = "";
-          ans(true);
-          // Rebuild the used-key state from the answer, including repeated letters.
-          const remaining = [...answerLetters()];
-          for (const key of $("letters").querySelectorAll(".letter")) {
-            const index = remaining.indexOf(key.textContent.toUpperCase());
-            key.classList.toggle("used", index !== -1);
-            if (index !== -1) remaining.splice(index, 1);
-          }
-        }
+        if (pass) streak = 0;
+        if (!ok && !feedbackMs) revealMissedAnswer();
         let board = document.querySelector(".board");
         setTimeout(
           () => {

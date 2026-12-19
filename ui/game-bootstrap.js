@@ -25,7 +25,6 @@
           }
         }
         if (elapsed >= ROUND_MS) {
-          $("msg").textContent = "TIME UP · " + q().a;
           finish(false, false);
         }
       }, 50);
