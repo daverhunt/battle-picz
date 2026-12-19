@@ -1,5 +1,5 @@
 /* Foreground transitions only. Preserve button content and the current layout. */
-button[data-pending="true"]{filter:brightness(.94);outline:2px solid #2197d2;outline-offset:-2px;pointer-events:none}
+button[data-pending="true"]{filter:brightness(.94);pointer-events:none}
 button[data-waiting="true"]:not(.category-card)::after,
 [data-waiting="true"].inline-wait-status::before,
 .inline-load-spinner,
