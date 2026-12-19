@@ -475,8 +475,13 @@
           streak = 0;
           $("msg").textContent = "";
           ans(true);
-          // letters() builds a fresh keyboard when the next picture starts.
-          $("letters").replaceChildren();
+          // Rebuild the used-key state from the answer, including repeated letters.
+          const remaining = [...answerLetters()];
+          for (const key of $("letters").querySelectorAll(".letter")) {
+            const index = remaining.indexOf(key.textContent.toUpperCase());
+            key.classList.toggle("used", index !== -1);
+            if (index !== -1) remaining.splice(index, 1);
+          }
         }
         let board = document.querySelector(".board");
         setTimeout(
