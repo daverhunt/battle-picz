@@ -6,12 +6,8 @@
         ended = true;
         $("roundSummary").classList.remove("show");
         $("resultActions").classList.remove("show");
-        $("chooserTitle").textContent = "CHOOSE CATEGORY";
-        $("chooserPlayer").textContent = MATCH_ID
-          ? "You choose Round " + roundNo
-          : (chooserIndex === 0 ? "Dave" : "Carly S") +
-            " chooses Round " +
-            roundNo;
+        $("chooserTitle").textContent = "Choose Round " + roundNo + " Category";
+        $("chooserPlayer").textContent = "";
         $("categoryOptions").style.display = "grid";
         $("categoryOptions").inert = false;
         $("categoryChooser").classList.remove("hidden");
@@ -21,6 +17,7 @@
       async function chooseCategory(cat) {
         if (categoryStarting) return;
         categoryStarting = true;
+        $("chooserPlayer").textContent = "";
         roundCategory = cat;
         $("categoryOptions").inert = true;
         try {

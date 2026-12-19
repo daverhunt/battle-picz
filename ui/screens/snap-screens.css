@@ -62,9 +62,11 @@
 #game .matches-tabs button.active { background: linear-gradient(#3b91e6,#215ac1); color: #fff; }
 #game .match-card { border-color: #8ca7d185; }
 #game .category-chooser #chooserTitle {
-  margin: 4px 0 3px; padding: 0 4px; min-height: 0;
-  background: none; box-shadow: none; font: 900 23px/1.2 var(--round); text-align: left;
+  display: block; margin: 4px 0 12px; padding: 0 4px; min-height: 0;
+  border: 0; border-radius: 0; text-transform: none; letter-spacing: -.4px;
+  background: none; box-shadow: none; font: 900 clamp(17px, 5.55vw, 23px)/1.2 var(--round); text-align: left;
 }
+#game .category-chooser #chooserPlayer:empty { display: none; }
 #game .category-chooser #chooserPlayer {
   display: block; margin: 2px 4px 11px; color: #405a7c; text-align: left;
 }
