@@ -137,7 +137,7 @@
       }
       // Spaces and punctuation are word separators, never letter tiles.
       const answerLetters = () => String(q().a || "").toUpperCase().replace(/[^A-Z]/g, "");
-      function ans() {
+      function ans(reveal = false) {
         $("answer").innerHTML = "";
         let letterIndex = 0;
         for (const character of String(q().a || "")) {
@@ -148,8 +148,8 @@
             s.setAttribute("aria-hidden", "true");
           } else {
             const i = letterIndex++;
-            s.textContent = picked[i]?.l || "";
-            if (picked[i]) {
+            s.textContent = reveal ? character.toUpperCase() : (picked[i]?.l || "");
+            if (!reveal && picked[i]) {
               s.setAttribute("role", "button");
               s.tabIndex = 0;
               s.setAttribute("aria-label", "Remove letter " + (i + 1));
@@ -473,7 +473,10 @@
         showPictureIndicator(dot, qi, q(), ok);
         if (pass) {
           streak = 0;
-          $("msg").textContent = "PASS · " + q().a;
+          $("msg").textContent = "";
+          ans(true);
+          // letters() builds a fresh keyboard when the next picture starts.
+          $("letters").replaceChildren();
         }
         let board = document.querySelector(".board");
         setTimeout(
@@ -491,7 +494,7 @@
             }, 200);
           },
           // Include time already spent showing guess feedback. Timeouts and passes enter directly.
-          2500 - feedbackMs,
+          2000 - feedbackMs,
         );
       }
       let roundPictures = [];
